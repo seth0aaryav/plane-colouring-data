@@ -1,0 +1,9 @@
+The data in this repository (the point files and solver logs in results/, results/FRONTIER.tsv, and
+lean/g773/edges.txt) is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Aaryav Seth.
+
+Not covered: lean/g773/points.txt is Chandan Shukla's 773-point graph G773 (ancillary files of arXiv:2611.06269),
+included because the Lean proof needs it. Many graphs in results/ were grown from points of Shukla's graphs, and
+results/g8168_3981_points.txt is an induced subgraph of his G8168; please also cite his paper when you use them.

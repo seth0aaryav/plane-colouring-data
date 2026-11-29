@@ -1,0 +1,6 @@
+points: 5944 (distinct) | edges: 33539 | min degree 4
+strictly inside the open disk, centre (436894/1000000, -338296/1000000), radius 11392/10000: True
+wrote results/disk11392_5944_points.cnf (23776 variables, 140103 clauses; triangle (3278, 3308, 4120) fixed)
+4-colourable according to kissat404: False   (676s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 5944 points, in the disk

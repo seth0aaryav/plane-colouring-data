@@ -1,0 +1,7 @@
+points: 4045 (distinct) | edges: 20463 | min degree 4
+strictly inside the open disk, centre (7/16, -1693/5000), radius 23/20: True
+wrote runs/core_loop/round1_4135_core.cnf (16180 variables, 85900 clauses; triangle (287, 1388, 1456) fixed)
+4-colourable according to cadical195: False   (2869s)
+every point is a point of g8168.txt: True
+the parent's published 5-colouring is proper on this graph: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 4045 points, in the disk

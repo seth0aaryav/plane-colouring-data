@@ -1,0 +1,5 @@
+points: 1872 (distinct) | edges: 9544 | min degree 4
+strictly inside the open disk, centre (0, 0), radius 6/5: True
+4-colourable according to kissat404: False   (821s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 1872 points, in the disk

@@ -1,0 +1,5 @@
+points: 2056 (distinct) | edges: 10649 | min degree 4
+strictly inside the open disk, centre (0, 0), radius 11600/10000: True
+4-colourable according to kissat404: False   (479s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 2056 points, in the disk

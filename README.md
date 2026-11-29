@@ -1,0 +1,91 @@
+# Smaller 5-chromatic unit-distance graphs in small disks
+
+Certified point files and code by Aaryav Seth (2026).
+
+## Results
+
+Every graph below was re-proved **not 4-colourable** from its point file alone by two independent SAT solvers
+(CaDiCaL 1.9.5 and Kissat 4.0.4), with all unit-distance edges and the strict disk membership decided in exact
+arithmetic, and it has a checked 5-colouring.
+
+| Open disk radius | Centre | Vertices | Edges | Point file |
+|---|---|---|---|---|
+| 117/100 = 1.17 | (0, 0) | **1,851** | 9,372 | `results/walk_1872_step_003_r1.1700_1851_points.txt` |
+| 23/20 = 1.15 | (0, 0) | **2,172** | 11,230 | `results/disk115_2172_points_grow_r115_g1911.txt` |
+| 23/20 = 1.15 (Shukla's own disk; induced subgraph of his G8168) | (7/16, -1693/5000) | **3,981** | 20,098 | `results/g8168_3981_points.txt` |
+| 114/100 = 1.14 | (0, 0) | **2,278** | 11,863 | `results/walk_2172_step_001_r1.1400_2278_points.txt` |
+| 1125/1000 = 1.125 | (0, 0) | **2,292** | 11,862 | `results/walk_1872_scout_step_003_r1.1250_2292_points.txt` |
+| 11125/10000 = 1.1125 | (0, 0) | **2,339** | 12,081 | `results/walk_1872_step_012_r1.1125_2339_points.txt` |
+| 111/100 = 1.11 | (-4/1000, 1/100) | **2,730** | 14,426 | `results/disk111shift_2730_points.txt` |
+| 11075/10000 = 1.1075 | (-0.009, 0.014) | **2,803** | 14,870 | `results/walkshift_step_002_r1.1075_c-0.0090_0.0140_2803_points.txt` |
+| 1105/1000 = 1.105 | (-0.012, 0.019) | **2,996** | 16,072 | `results/walkshift_step_003_r1.1050_c-0.0120_0.0190_2996_points.txt` |
+| 11025/10000 = 1.1025 | (-0.011, 0.020) | **3,205** | 17,273 | `results/walkshift_step_004_r1.1025_c-0.0110_0.0200_3205_points.txt` |
+| 110/100 = 1.10 | (-12/1000, 15/1000) | **3,226** | 17,459 | `results/disk110shift_3226_points.txt` |
+| 10975/10000 = 1.0975 | (-0.015, 0.016) | **3,420** | 18,565 | `results/walkshift_step_006_r1.0975_c-0.0150_0.0160_3420_points.txt` |
+| 10938/10000 = 1.0938 | (-0.017, 0.018) | **3,482** | 18,882 | `results/walkshift_step_009_r1.0938_c-0.0170_0.0180_3482_points.txt` |
+| 108/100 = 1.08 | (4376726/10^7, -3379010/10^7) | **7,097** | 39,090 | `results/disk108_7097_points.txt` |
+
+For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in open disks of radius 3/2, 5/4 and
+23/20; for every radius between 1 and 1.15 the smallest earlier example we know of is the 31,171-vertex Polymath16
+graph in a closed disk of radius 1. A graph in a disk also lies in every larger disk with the same centre.
+
+`results/` holds all graphs certified in this work (including intermediate ones), each with both solvers'
+logs (`*_cadical195.txt`, `*_kissat404.txt`); `results/FRONTIER.tsv` lists them.
+
+## Point files
+
+One point per line, 16 integers `a_0 ... a_15`, with coordinates in Q(√3, √5, √11):
+
+    x = (a_0 + a_1 √3 + a_2 √5 + a_3 √15 + a_4 √11 + a_5 √33 + a_6 √55 + a_7 √165) / 96
+    y = (a_8 + a_9 √3 + ... + a_15 √165) / 96
+
+(the format of Shukla's graphs; see `tools/udg.py`).
+
+## Checking a graph
+
+    python -I tools/certify.py results/disk115_2172_points_grow_r115_g1911.txt 0 0 23/20 --solvers cadical195 kissat404
+
+`tools/certify.py` starts from the point file only: it checks that the points are distinct and strictly inside the
+open disk, finds all pairs at distance exactly 1, runs a fresh SAT solve per solver (each must report
+unsatisfiable), and finds and checks a 5-colouring. The centre and radius arguments are exact rationals, as in the
+table. A graph with about 2,000 vertices takes from a few minutes to about half an hour per solver on a laptop.
+`--cnf out.cnf` also writes the 4-colouring formula, to re-check with any other solver and proof checker.
+
+## Requirements
+
+- Python 3.12 with the packages in `requirements.txt` (`pip install --pre -r requirements.txt`; PySAT 1.9.dev25
+  bundles CaDiCaL 1.9.5 and Kissat 4.0.4).
+- For the DRAT-proof tools: [drat-trim](https://github.com/marijnheule/drat-trim), built as `third_party/bin/drat-trim`.
+- For `lean/`: Lean 4 and the LRAT proof, which is not included (136 MB); see `lean/README.md`.
+
+`tools/hept_cegar_fast.py` also needs the compiled TabuCol local search: `cc -O3 -o tools/tabucol tools/tabucol.c`.
+
+## Main tools
+
+- `tools/udg.py` - exact arithmetic in Q(√3, √5, √11) (unit vectors, edges, disk membership).
+- `tools/certify.py` - the independent two-solver certifier used for every result.
+- `tools/radius_walk.py`, `tools/radius_walk_shift.py` - the radius walk: shrink the disk in small steps and
+  regrow from the previous graph (the second re-chooses the centre at each step).
+- `tools/cegar_disk.py` - grows a point set in a disk along given unit vectors, adding points that block the
+  solver's current 4-colouring, until no 4-colouring exists.
+- `tools/shrink.py`, `tools/radius_shrink.py` - shrink a graph by unsatisfiable cores and vertex deletion, or by
+  deleting points on the enclosing circle; `tools/drat_check.py` - proof cores from checked DRAT proofs.
+- `tools/fastcrit.py`, `tools/crit_verify.py` - vertex-criticality certificates and their independent check.
+- `tools/cyclo.py`, `tools/hept_*.py`, `tools/compfield.py` - the heptagon field Q(e^{iπ/21}) of Heule and
+  Przybocki and the compositum with Shukla's field.
+
+## Third-party data
+
+Not included (please take these from the original sources): Shukla's graphs G5713 and G8168 and the other
+ancillary files of arXiv:2611.06269 (expected under `data/shukla_2611.06269/anc/`), and Heule and Przybocki's
+449-vertex graph (arXiv:2611.28518, https://github.com/bprzybocki/G449). Some tools and the growth runs seeded from
+G773 expect these files.
+
+Included: `lean/g773/points.txt` is Shukla's 773-point graph G773 (from arXiv:2611.06269), used by the Lean proof.
+It is his data and is not covered by this repository's licence.
+
+## Licence
+
+Code (the Python tools, `tools/tabucol.c` and the Lean files): MIT, see `LICENSE`. Data (`results/`,
+`lean/g773/edges.txt`): CC BY 4.0, see `LICENSE-DATA`. Shukla's G773 points are excluded, as above. Many graphs in
+`results/` were grown from points of Shukla's graphs, so please also cite arXiv:2611.06269 when you use them.

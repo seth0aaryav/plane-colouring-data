@@ -1,0 +1,16 @@
+__pycache__/
+*.cnf
+*.drat
+*.lrat
+third_party/
+data/
+runs/
+proofs/
+*.olean
+*.ilean
+lean/G773.out
+paper/
+tools/tabucol
+*.bak
+tools/remote_setup.sh
+tools/campaign.py
