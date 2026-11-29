@@ -31,7 +31,7 @@ circle points in one open half-plane, and moving the centre a little into that h
 strictly inside a disk of radius < 1. Any S with at most two points is useless here (the centre then has at most two
 neighbours, so it can always avoid the colour of (8/9,0)).
 
-**No set of at most 3 circle points forces the pair.** `r5/circle/` holds 36 colourings of 4H4 strictly inside the
+**No set of at most 3 circle points forces the pair.** `r5/circle/` holds 37 colourings of 4H4 strictly inside the
 circle plus a set of circle points (`*_points.txt`: the added circle points, to append to `points/4H4_open.txt`;
 `*_colouring.txt`: the colouring of all points in that order), each proper on the complete graph with the pair
 separated. Every set of at most 3 circle points lies inside one of these sets, so none forces the pair (for at most 2
@@ -43,10 +43,14 @@ It rebuilds, for each colouring, the largest set of circle points that can be ad
 writes those extensions to OUTDIR to be checked with `tools/check_mono_colouring.py`, and prints the size of the
 smallest set of circle points meeting every complement (here 4).
 
-**An open question.** In each of these 36 colourings (34 extensions plus `triples_T_*`), the circle points that
-cannot be added leave no gap wider than 50.3 degrees around the circle. For the maximal sets of circle points inside an
-arc of less than 180° - θ ≈ 111.5° (22 of them up to the mirror), neither CaDiCaL nor Kissat found a separating
-colouring in 20 minutes each for the 6 tried so far. If one of them forces the pair, two copies (the second rotated by
+**An open question.** In the first 36 of these colourings (34 extensions plus `triples_T_*`), the circle points that
+cannot be added leave no gap wider than 50.3 degrees around the circle. A later one, `hitting_all_ext_fc1_*` (found by
+fixing the colours of the points farthest from the missing circle point and learning which of those patterns cannot
+extend), breaks this: it takes 36 circle points in four runs of nine consecutive points (around 8°, 98°, 188° and 278°),
+so its blocked points leave a gap of 69.6°. In particular the 7 circle points nearest 0° (the direction of (8/9, 0)) do
+not force the pair, and neither do the 7 nearest 180°; cold CaDiCaL and Kissat had not found a colouring for either in
+20 minutes. For the maximal sets of circle points inside an arc of less than 180° - θ ≈ 111.5° (22 of them up to the
+mirror), neither solver found a separating colouring in 20 minutes each for the 18 tried so far. If one of them forces the pair, two copies (the second rotated by
 θ), moved slightly, give r5 < 1. Nothing is claimed here: a solver time-out is not a proof.
 
 `colourings/*_open_centre_*.txt` are further colourings of the open gadgets (as noted above, the centre is isolated there).
