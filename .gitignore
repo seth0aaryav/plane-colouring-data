@@ -3,7 +3,8 @@ __pycache__/
 *.drat
 *.lrat
 third_party/
-data/
+data/*
+!data/polymath_4h4/
 runs/
 proofs/
 *.olean

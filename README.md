@@ -32,6 +32,14 @@ graph in a closed disk of radius 1. A graph in a disk also lies in every larger 
 `results/` holds all graphs certified in this work (including intermediate ones), each with both solvers'
 logs (`*_cadical195.txt`, `*_kissat404.txt`); `results/FRONTIER.tsv` lists them.
 
+## r5 < 1: negative results for Parts' gadget, and a check of G440
+
+`r5/` holds 4-colourings, each proper on the complete unit-distance graph of its point set, showing that Parts'
+radius-1 gadget 4H4 does not force its pair when it is cut to the lens D(c, 0.9999) ∩ D(c', 0.9999), or when only
+36 of its 54 points on the unit circle are kept (strictly inside the circle the centre has no neighbours, so the
+forcing lives on the circle); the denser 5H4, 4H5 and 4H6 behave the same way. It also explains the independent check
+of E. deNeve's G440 and G442 (`tools/verify_k21.py`). See `r5/README.md`.
+
 ## Point files
 
 One point per line, 16 integers `a_0 ... a_15`, with coordinates in Q(√3, √5, √11):
@@ -73,6 +81,9 @@ table. A graph with about 2,000 vertices takes from a few minutes to about half 
 - `tools/fastcrit.py`, `tools/crit_verify.py` - vertex-criticality certificates and their independent check.
 - `tools/cyclo.py`, `tools/hept_*.py`, `tools/compfield.py` - the heptagon field Q(e^{iπ/21}) of Heule and
   Przybocki and the compositum with Shukla's field.
+- `tools/check_mono_colouring.py` - checks a colouring of a gadget on its complete unit-distance graph (edges found
+  from scratch and proved complete); `tools/full_open_gadget.py` - builds nHm inside the open unit disk;
+  `tools/verify_k21.py` - exact check of a graph in deNeve's .k21 format against his edge list and CNF.
 
 ## Third-party data
 

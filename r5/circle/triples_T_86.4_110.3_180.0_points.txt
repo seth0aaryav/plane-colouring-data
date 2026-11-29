@@ -1,0 +1,5 @@
+# 3 circle points of 4H4; append to r5/points/4H4_open.txt
+# each line: x1 x3 x11 x33 y1 y3 y11 y33 ; x=(x1+x3*sqrt3+x11*sqrt11+x33*sqrt33)/2592, same for y
+-2592 0 0 0 0 0 0 0
+-1728 0 0 144 0 576 432 0
+-1080 0 0 216 0 1080 216 0
