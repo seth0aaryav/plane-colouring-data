@@ -4,7 +4,7 @@ Certified point files and code by Aaryav Seth (2026).
 
 **In short.** For disks of radius below 1.15, the smallest 5-chromatic unit-distance graph we know of before this
 work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
-5-chromatic unit-distance graphs with **1,851 to 7,097 vertices in open disks of radius 1.17 down to 1.08**: for
+5-chromatic unit-distance graphs with **1,811 to 7,097 vertices in open disks of radius 1.17 down to 1.08**: for
 example 2,172 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
 G8168) has 8,168, and 7,097 vertices at radius 1.08, where it is the 31,171-vertex Polymath16 graph. Every claim can
 be re-checked from the published files with one command (see [Verify it yourself](#verify-it-yourself)).
@@ -20,7 +20,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 
 | Open disk radius | Centre | Vertices | Edges | Point file |
 |---|---|---|---|---|
-| 117/100 = 1.17 | (0, 0) | **1,851** | 9,372 | `results/walk_1872_step_003_r1.1700_1851_points.txt` |
+| 117/100 = 1.17 | (0, 0) | **1,811** | 9,175 | `results/walk_1872_step_003_r1.1700_1811_core_points.txt` |
 | 23/20 = 1.15 | (0, 0) | **2,172** | 11,230 | `results/disk115_2172_points_grow_r115_g1911.txt` |
 | 23/20 = 1.15 (Shukla's own disk; induced subgraph of his G8168) | (7/16, -1693/5000) | **3,981** | 20,098 | `results/g8168_3981_points.txt` |
 | 114/100 = 1.14 | (0, 0) | **2,278** | 11,863 | `results/walk_2172_step_001_r1.1400_2278_points.txt` |
@@ -38,6 +38,10 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in open disks of radius 3/2, 5/4 and
 23/20; for every radius between 1 and 1.15 the smallest earlier example we know of is the 31,171-vertex Polymath16
 graph in a closed disk of radius 1. A graph in a disk also lies in every larger disk with the same centre.
+
+The 1,811-vertex graph is the core of a DRAT proof, checked by drat-trim, that its 1,851-vertex parent is not
+4-colourable (`results/drat/`); it was then certified on its own like every other graph (log
+`results/walk_1872_step_003_r1.1700_1811_core_points_cadical195_kissat404.txt`).
 
 `results/` holds all graphs certified in this work (including intermediate ones), each with both solvers'
 logs (`*_cadical195.txt`, `*_kissat404.txt`); `results/FRONTIER.tsv` lists them.
@@ -61,6 +65,15 @@ re-proves that no 4-colouring exists, with `tools/certify.py` starting from the 
 membership are decided exactly (`tools/udg.py`, a short file). That no 4-colouring exists rests on two independent
 SAT solvers, each run on a freshly built formula; `--cnf out.cnf` writes that formula for any other solver, and
 `tools/drat_check.py` produces a DRAT proof with CaDiCaL and replays it with the independent checker drat-trim.
+
+## The arithmetic structure of Parts' gadget
+
+Parts' gadget 4H4 lives in the field Q(√−3, √33), where 2 splits into two primes with residue field F₄. Reduction
+modulo either prime is an exact 4-colouring of the whole gadget, and shifting it by a constant on cosets of a sublattice
+(index 8) gives a finite family of "flip colourings". Theorem (CaDiCaL, Kissat and drat-trim): in **every** 4-colouring
+of 3H4 (23,083 points), the colouring around the origin is a flip colouring, so Parts' infinite lattice is locally rigid.
+The flip colourings also reproduce exactly the arcs of circle points that are known not to force Parts' pair, and a
+conjecture stated there would imply r5 < 1. Self-contained checks and details: `structure/README.md`.
 
 ## r5 < 1: negative results for Parts' gadget, and a check of G440
 

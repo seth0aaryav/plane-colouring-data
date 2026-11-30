@@ -57,7 +57,7 @@ ax.scatter([x for x, _ in ours], [n for _, n in ours], s=30, color=NEW, edgecolo
 for x, n, who in earlier:
     ax.annotate(f"{n:,} ({who})", (x, n), xytext=(7, 7), textcoords="offset points", fontsize=8.3, color=INK2)
 for x, n in ours:
-    if n in (1851, 2172, 3482, 7097):
+    if n in (1811, 2172, 3482, 7097):
         ax.annotate(f"{n:,}", (x, n), xytext=(-7, -2), textcoords="offset points", ha="right", va="top",
                     fontsize=8.5, color=INK)
 ax.set_xlim(XMIN, XMAX); ax.set_ylim(500, 6e5)

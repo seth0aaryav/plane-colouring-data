@@ -1,0 +1,24 @@
+[21:42:46] CaDiCaL 1.9.5 is solving runs/infinite_ring/B3_rigidity_public.cnf and writing its proof
+[21:43:28] solver answer: no 4-colouring (42s); proof file 0.01 GB
+[21:43:28] drat-trim is checking the proof
+
+c turning on binary mode checking
+
+c parsing input formula with 92332 variables and 694580 clauses
+
+c finished parsing, read 12668125 bytes from proof file
+
+c detected empty clause; start verification via backward checking
+
+c 137104 of 694580 clauses in core                            
+
+c 54960 of 349579 lemmas in core using 3436991 resolution steps
+
+c 0 RAT lemmas in core; 95890 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 25.447 seconds
+[21:43:53] checker finished (25s): ['VERIFIED']
+RESULT: PROOF VERIFIED by drat-trim - runs/infinite_ring/B3_rigidity_public.cnf has no solution
+core: 9822 points (9821 'has a colour' clauses, 1 fixed-colour clauses), 127282 edge clauses
