@@ -2,11 +2,21 @@
 
 Certified point files and code by Aaryav Seth (2026).
 
+**In short.** For disks of radius below 1.15, the smallest 5-chromatic unit-distance graph we know of before this
+work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
+5-chromatic unit-distance graphs with **1,851 to 7,097 vertices in open disks of radius 1.17 down to 1.08**: for
+example 2,172 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
+G8168) has 8,168, and 7,097 vertices at radius 1.08, where it is the 31,171-vertex Polymath16 graph. Every claim can
+be re-checked from the published files with one command (see [Verify it yourself](#verify-it-yourself)).
+
+![Vertices against disk radius: this repository's certified graphs and earlier constructions](results/frontier.png)
+
 ## Results
 
 Every graph below was re-proved **not 4-colourable** from its point file alone by two independent SAT solvers
 (CaDiCaL 1.9.5 and Kissat 4.0.4), with all unit-distance edges and the strict disk membership decided in exact
-arithmetic, and it has a checked 5-colouring.
+arithmetic, and it has a checked 5-colouring (stored in `results/colourings5/`). The same data in machine-readable
+form, with exact centres and radii: `results/HEADLINE.tsv`.
 
 | Open disk radius | Centre | Vertices | Edges | Point file |
 |---|---|---|---|---|
@@ -32,6 +42,26 @@ graph in a closed disk of radius 1. A graph in a disk also lies in every larger 
 `results/` holds all graphs certified in this work (including intermediate ones), each with both solvers'
 logs (`*_cadical195.txt`, `*_kissat404.txt`); `results/FRONTIER.tsv` lists them.
 
+## Verify it yourself
+
+    pip install "numpy>=2.0" "scipy>=1.11"
+    python -I tools/verify_all.py --quick      # a few seconds
+
+checks, for all 14 graphs in the table: every data file against `CHECKSUMS.sha256`; in exact arithmetic, the number
+of points, the number of pairs at distance exactly 1, and that every point lies strictly inside the stated open disk;
+and that the stored 5-colouring is proper. Then
+
+    pip install --pre -r requirements.txt
+    python -I tools/verify_all.py --graph 1    # adds CaDiCaL and Kissat on the 1,851-vertex graph (about 30 minutes)
+    python -I tools/verify_all.py --all        # all 14 graphs (many hours)
+
+re-proves that no 4-colouring exists, with `tools/certify.py` starting from the point file alone.
+
+**What has to be trusted.** Coordinates are integer vectors over Q(√3, √5, √11), and unit distances and disk
+membership are decided exactly (`tools/udg.py`, a short file). That no 4-colouring exists rests on two independent
+SAT solvers, each run on a freshly built formula; `--cnf out.cnf` writes that formula for any other solver, and
+`tools/drat_check.py` produces a DRAT proof with CaDiCaL and replays it with the independent checker drat-trim.
+
 ## r5 < 1: negative results for Parts' gadget, and a check of G440
 
 `r5/` holds 4-colourings, each proper on the complete unit-distance graph of its point set, showing that Parts'
@@ -56,7 +86,8 @@ One point per line, 16 integers `a_0 ... a_15`, with coordinates in Q(√3, √5
 `tools/certify.py` starts from the point file only: it checks that the points are distinct and strictly inside the
 open disk, finds all pairs at distance exactly 1, runs a fresh SAT solve per solver (each must report
 unsatisfiable), and finds and checks a 5-colouring. The centre and radius arguments are exact rationals, as in the
-table. A graph with about 2,000 vertices takes from a few minutes to about half an hour per solver on a laptop.
+table. On a laptop each solver took 11 to 48 minutes for the graphs with about 2,000 vertices and up to about five
+hours for the 7,097-vertex graph (the times are in the logs).
 `--cnf out.cnf` also writes the 4-colouring formula, to re-check with any other solver and proof checker.
 
 ## Requirements
@@ -72,6 +103,9 @@ table. A graph with about 2,000 vertices takes from a few minutes to about half 
 
 - `tools/udg.py` - exact arithmetic in Q(√3, √5, √11) (unit vectors, edges, disk membership).
 - `tools/certify.py` - the independent two-solver certifier used for every result.
+- `tools/verify_all.py` - re-checks everything in the results table (checksums, exact structure, 5-colourings,
+  and optionally both solvers); `tools/write_cnf.py` writes a graph's 4-colouring formula exactly as certify.py
+  builds it; `tools/plot_frontier.py` draws `results/frontier.png`.
 - `tools/radius_walk.py`, `tools/radius_walk_shift.py` - the radius walk: shrink the disk in small steps and
   regrow from the previous graph (the second re-chooses the centre at each step).
 - `tools/cegar_disk.py` - grows a point set in a disk along given unit vectors, adding points that block the
@@ -100,3 +134,16 @@ It is his data and is not covered by this repository's licence.
 Code (the Python tools, `tools/tabucol.c` and the Lean files): MIT, see `LICENSE`. Data (`results/`,
 `lean/g773/edges.txt`): CC BY 4.0, see `LICENSE-DATA`. Shukla's G773 points are excluded, as above. Many graphs in
 `results/` were grown from points of Shukla's graphs, so please also cite arXiv:2611.06269 when you use them.
+
+## Citing
+
+Please cite this repository (metadata in `CITATION.cff`; GitHub's *Cite this repository* button gives APA and BibTeX):
+
+    @misc{seth2026smalldisks,
+      author       = {Aaryav Seth},
+      title        = {Smaller 5-chromatic unit-distance graphs in small disks: certified point files and tools},
+      year         = {2026},
+      howpublished = {\url{https://github.com/seth0aaryav/plane-colouring-data}}
+    }
+
+and, for graphs grown from his, C. Shukla, arXiv:2611.06269.

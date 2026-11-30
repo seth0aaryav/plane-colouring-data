@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: >-
+  If you use these graphs or tools, please cite this repository. Many graphs in results/ were grown from points of
+  C. Shukla's graphs (arXiv:2611.06269); please cite his paper as well when you use them.
+title: "Smaller 5-chromatic unit-distance graphs in small disks: certified point files and tools"
+type: dataset
+authors:
+  - family-names: Seth
+    given-names: Aaryav
+date-released: 2026-11-30
+repository-code: "https://github.com/seth0aaryav/plane-colouring-data"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - chromatic number of the plane
+  - Hadwiger-Nelson problem
+  - unit-distance graph
+  - SAT solving

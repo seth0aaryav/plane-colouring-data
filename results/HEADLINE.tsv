@@ -1,0 +1,15 @@
+radius	centre_x	centre_y	points	edges	point_file	five_colouring
+11700/10000	0	0	1851	9372	results/walk_1872_step_003_r1.1700_1851_points.txt	results/colourings5/walk_1872_step_003_r1.1700_1851_5colouring.txt
+23/20	0	0	2172	11230	results/disk115_2172_points_grow_r115_g1911.txt	results/colourings5/disk115_2172_grow_r115_g1911_5colouring.txt
+23/20	7/16	-1693/5000	3981	20098	results/g8168_3981_points.txt	results/colourings5/g8168_3981_5colouring.txt
+11400/10000	0	0	2278	11863	results/walk_2172_step_001_r1.1400_2278_points.txt	results/colourings5/walk_2172_step_001_r1.1400_2278_5colouring.txt
+11250/10000	0	0	2292	11862	results/walk_1872_scout_step_003_r1.1250_2292_points.txt	results/colourings5/walk_1872_scout_step_003_r1.1250_2292_5colouring.txt
+11125/10000	0	0	2339	12081	results/walk_1872_step_012_r1.1125_2339_points.txt	results/colourings5/walk_1872_step_012_r1.1125_2339_5colouring.txt
+111/100	-4/1000	1/100	2730	14426	results/disk111shift_2730_points.txt	results/colourings5/disk111shift_2730_5colouring.txt
+11075/10000	-90/10000	140/10000	2803	14870	results/walkshift_step_002_r1.1075_c-0.0090_0.0140_2803_points.txt	results/colourings5/walkshift_step_002_r1.1075_c-0.0090_0.0140_2803_5colouring.txt
+11050/10000	-120/10000	190/10000	2996	16072	results/walkshift_step_003_r1.1050_c-0.0120_0.0190_2996_points.txt	results/colourings5/walkshift_step_003_r1.1050_c-0.0120_0.0190_2996_5colouring.txt
+11025/10000	-110/10000	200/10000	3205	17273	results/walkshift_step_004_r1.1025_c-0.0110_0.0200_3205_points.txt	results/colourings5/walkshift_step_004_r1.1025_c-0.0110_0.0200_3205_5colouring.txt
+110/100	-12/1000	15/1000	3226	17459	results/disk110shift_3226_points.txt	results/colourings5/disk110shift_3226_5colouring.txt
+10975/10000	-150/10000	160/10000	3420	18565	results/walkshift_step_006_r1.0975_c-0.0150_0.0160_3420_points.txt	results/colourings5/walkshift_step_006_r1.0975_c-0.0150_0.0160_3420_5colouring.txt
+10938/10000	-170/10000	180/10000	3482	18882	results/walkshift_step_009_r1.0938_c-0.0170_0.0180_3482_points.txt	results/colourings5/walkshift_step_009_r1.0938_c-0.0170_0.0180_3482_5colouring.txt
+108/100	4376726/10000000	-3379010/10000000	7097	39090	results/disk108_7097_points.txt	results/colourings5/disk108_7097_5colouring.txt
