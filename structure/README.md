@@ -83,3 +83,20 @@ in `r5/README.md`.
 We have not proved the conjecture. In the finite gadget, flips and defects reach into every neighbourhood, so it is
 not a local statement. SAT proofs at the scale of the full gadget did not finish in 2 hours: even Parts' own forcing
 theorem was still open for CaDiCaL after 2 hours.
+
+## 6. Windows: the flip half (computer-assisted)
+
+The conjecture splits into two halves for a window W of circle points. A colouring of the open gadget O plus W is
+either flip on the 16-point rings of W (together with (8/9,0)) or it is not.
+
+The first half is now a theorem for three windows: **no 4-colouring of O ∪ W that is flip on the rings of W and
+(8/9,0) gives (0,0) and (8/9,0) different colours.** This is proved for:
+- W = the 10 circle points from −33.6° to 26.4°;
+- W = the 10 circle points from 7.1° to 67.1°;
+- W = the 27 circle points from −52.9° to 120.0° (with the rings of all 54 circle points).
+
+Each formula is unsatisfiable according to CaDiCaL and Kissat, with a DRAT proof checked by drat-trim. The formulas,
+proofs and details are in `windows/README.md`.
+
+So the 10-point window forces the pair, and r5 < 1 follows, as soon as **every 4-colouring of O is flip on the 161
+points next to the window** (the ring rigidity of the gadget). That statement is open.

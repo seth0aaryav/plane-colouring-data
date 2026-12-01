@@ -1,0 +1,24 @@
+[23:21:01] CaDiCaL 1.9.5 is solving runs/mono/ring_rigidity/A_small_W10.cnf and writing its proof
+[23:21:01] solver answer: no 4-colouring (0s); proof file 0.00 GB
+[23:21:01] drat-trim is checking the proof
+
+c turning on binary mode checking
+
+c parsing input formula with 126450 variables and 10052 clauses
+
+c finished parsing, read 5968 bytes from proof file
+
+c detected empty clause; start verification via backward checking
+
+c 378 of 10052 clauses in core                            
+
+c 149 of 423 lemmas in core using 2171 resolution steps
+
+c 0 RAT lemmas in core; 6 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 0.035 seconds
+[23:21:01] checker finished (0s): ['VERIFIED']
+RESULT: PROOF VERIFIED by drat-trim - runs/mono/ring_rigidity/A_small_W10.cnf has no solution
+core: 15 points (12 'has a colour' clauses, 4 fixed-colour clauses), 361 edge clauses

@@ -75,6 +75,11 @@ of 3H4 (23,083 points), the colouring around the origin is a flip colouring, so 
 The flip colourings also reproduce exactly the arcs of circle points that are known not to force Parts' pair, and a
 conjecture stated there would imply r5 < 1. Self-contained checks and details: `structure/README.md`.
 
+For a window of ten consecutive circle points (from −33.6° to 26.4°), no 4-colouring that is flip on the 161 points next
+to the window separates Parts' pair (CaDiCaL, Kissat and drat-trim; formulas and checked proofs in `structure/windows/`,
+also for a second 10-point window and a 27-point window). So r5 < 1 would follow from one finite statement: every
+4-colouring of the open gadget is flip on those 161 points.
+
 ## r5 < 1: negative results for Parts' gadget, and a check of G440
 
 `r5/` holds 4-colourings, each proper on the complete unit-distance graph of its point set, showing that Parts'
