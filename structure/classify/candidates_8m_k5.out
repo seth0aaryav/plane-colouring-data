@@ -1,0 +1,15 @@
+5H4 (pruned to points that can still end inside the circle): 111751 points; open gadget: 111697 points (18s)
+points y of 8M in O with |y| >= 1/2: 12
+   |y| = 0.704255, angle 30.0: x = (-1728 + 576 sqrt33)/2592, y = (-576 sqrt3 + 576 sqrt11)/2592
+   |y| = 0.704255, angle 90.0: x = (0 + 0 sqrt33)/2592, y = (-1152 sqrt3 + 1152 sqrt11)/2592
+   |y| = 0.704255, angle 150.0: x = (1728 + -576 sqrt33)/2592, y = (-576 sqrt3 + 576 sqrt11)/2592
+   |y| = 0.704255, angle 210.0: x = (1728 + -576 sqrt33)/2592, y = (576 sqrt3 + -576 sqrt11)/2592
+   |y| = 0.704255, angle 270.0: x = (0 + 0 sqrt33)/2592, y = (1152 sqrt3 + -1152 sqrt11)/2592
+   |y| = 0.704255, angle 330.0: x = (-1728 + 576 sqrt33)/2592, y = (576 sqrt3 + -576 sqrt11)/2592
+   |y| = 0.888889, angle 0.0: x = (2304 + 0 sqrt33)/2592, y = (0 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 60.0: x = (1152 + 0 sqrt33)/2592, y = (1152 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 120.0: x = (-1152 + 0 sqrt33)/2592, y = (1152 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 180.0: x = (-2304 + 0 sqrt33)/2592, y = (0 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 240.0: x = (-1152 + 0 sqrt33)/2592, y = (-1152 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 300.0: x = (1152 + 0 sqrt33)/2592, y = (-1152 sqrt3 + 0 sqrt11)/2592
+RESULT: 12 candidates in the open part of 5H4 (21s)

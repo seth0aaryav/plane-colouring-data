@@ -100,3 +100,17 @@ proofs and details are in `windows/README.md`.
 
 So the 10-point window forces the pair, and r5 < 1 follows, as soon as **every 4-colouring of O is flip on the 161
 points next to the window** (the ring rigidity of the gadget). That statement is open.
+
+## Added 1 Dec 2026: all 4-colourings of Parts' lattice and the rigidity threshold
+
+- `lattice_classification_cnf.py` writes the formula "4H4 properly 4-coloured, origin colour 0, 2H4 not flip"
+  (UNSAT for CaDiCaL and Kissat, drat-trim verified: logs in `classify/`); `check_lattice_colourings.py --classify`
+  checks the counting and injectivity facts; `lattice_extras.py` checks that the kernel of the class map is 8M, counts
+  the colourings of the Cayley graph of M/8M (9120), the forced pairs, all unit vectors of M and the orbit counts.
+- `moser_ring.py`: O_K lies in M, the classes of all unit vectors ω^a η^b modulo 8 (36 classes, η of order 6), and the
+  22 essentially different colourings of the Polymath16 ring.
+- `sublattices.py`: spans of fewer unit vectors (M_3, M_2, the Moser lattice, ...): their 8-periodic colourings and the
+  local formulas; `--J=-2..2 --k 3 --j 2` is the radius-3 certificate for the 30-vector lattice (logs in `classify/`),
+  `--J=-4..4 --k 3 --j 2` the strengthened local rigidity of 3H4. `periodic16.py`, `exotic24.py`: the 24-vector case.
+- `candidates_8m.py`: the 12 points of 8M in the open gadget at distance at least 1/2 from the centre (also for 5H4).
+- `flip16/`: the 16-point set Q* and its formula.

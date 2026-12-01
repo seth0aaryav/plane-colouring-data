@@ -1,0 +1,2 @@
+16:27 flip_on_2H4_in_4H4.cnf: 890668 variables, 10393358 clauses; solving with kissat404
+16:42 RESULT: flip_on_2H4_in_4H4.cnf with kissat404: UNSATISFIABLE (pair FORCED) (883s)

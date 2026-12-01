@@ -1,0 +1,3 @@
+L_J with J = [-2, -1, 0, 1, 2]: 30 unit vectors; 4B: 14557 points; 2B: 451 points; distinct restrictions to 2B: 9120 of 9120; smallest over overlaps: 9120
+wrote runs/sublat/M2_k4_j2.cnf: 58228 variables, 590000 clauses (142614 edges, 2280 excluded colourings of 2B); injective on 2B and overlaps: True
+17:24 runs/sublat/M2_k4_j2.cnf: 58228 variables, 590000 clauses; solving with cadical195

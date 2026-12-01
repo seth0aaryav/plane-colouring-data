@@ -69,16 +69,25 @@ SAT solvers, each run on a freshly built formula; `--cnf out.cnf` writes that fo
 ## The arithmetic structure of Parts' gadget
 
 Parts' gadget 4H4 lives in the field Q(√−3, √33), where 2 splits into two primes with residue field F₄. Reduction
-modulo either prime is an exact 4-colouring of the whole gadget, and shifting it by a constant on cosets of a sublattice
-(index 8) gives a finite family of "flip colourings". Theorem (CaDiCaL, Kissat and drat-trim): in **every** 4-colouring
-of 3H4 (23,083 points), the colouring around the origin is a flip colouring, so Parts' infinite lattice is locally rigid.
-The flip colourings also reproduce exactly the arcs of circle points that are known not to force Parts' pair, and a
-conjecture stated there would imply r5 < 1. Self-contained checks and details: `structure/README.md`.
+modulo either prime is an exact 4-colouring, and shifting it by a constant on cosets of a sublattice (index 8) gives a
+finite family of "flip colourings". All results below are certified by CaDiCaL and Kissat with drat-trim-checked proofs.
 
-For a window of ten consecutive circle points (from −33.6° to 26.4°), no 4-colouring that is flip on the 161 points next
-to the window separates Parts' pair (CaDiCaL, Kissat and drat-trim; formulas and checked proofs in `structure/windows/`,
-also for a second 10-point window and a 27-point window). So r5 < 1 would follow from one finite statement: every
-4-colouring of the open gadget is flip on those 161 points.
+- **All 4-colourings of Parts' lattice.** The lattice M spanned by the 54 unit vectors of H4 has exactly **9120**
+  4-colourings, namely the flip colourings; every one is invariant under translation by 8M, and the 54 vectors are all
+  the unit vectors in M. Two points of M share a colour in every 4-colouring exactly when their difference lies in 8M.
+  The same 9120 colourings are all the 4-colourings of every larger span M_m (m ≥ 2) and of the Polymath16 ring
+  Z[ω, ω₃]; this gives a checked proof of a count found by computer by T. Hubai (Polymath16, 2018).
+- **Rigidity threshold.** The Moser lattice (span of 1, ω, ω₃, ωω₃) has uncountably many 4-colourings, while the Moser
+  lattice together with its mirror image (30 unit vectors) has exactly the 9120; the certificate is a ball of 3,451 points.
+- **Local rigidity.** In every 4-colouring of 3H4 (23,083 points) the whole of 2H4 is coloured by a flip colouring.
+- **A 16-point hypothesis for r5 < 1.** For a window of ten consecutive circle points (from −33.6° to 26.4°), no
+  4-colouring that is flip on 16 explicit points separates Parts' pair, and no proper subset of these 16 points
+  suffices. So r5 < 1 would follow from one finite statement: every 4-colouring of the open gadget is flip on these
+  16 points. Only 12 points of the open gadget (the points of 8M at distance at least 1/2 from the centre) can ever be
+  forced to share the centre's colour.
+
+Scripts, formulas, solver logs and proof checks: `structure/README.md`, `structure/classify/`, `structure/flip16/`,
+`structure/windows/`.
 
 ## r5 < 1: negative results for Parts' gadget, and a check of G440
 

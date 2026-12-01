@@ -1,0 +1,28 @@
+[15:02:00] t2172_r115: 2172 points, 11230 edges, inside the open disk centre (0, 0) radius 23/20: True
+[15:02:00] wrote runs/drat_table/t2172_r115.cnf (8688 variables, 47095 clauses; triangle (541, 567, 885) fixed)
+[15:02:00] CaDiCaL 1.9.5 is solving runs/drat_table/t2172_r115.cnf and writing its proof
+[15:45:19] solver answer: no 4-colouring (2599s); proof file 0.75 GB
+[15:45:19] drat-trim is checking the proof
+
+c turning on binary mode checking
+
+c parsing input formula with 8688 variables and 47095 clauses
+
+c finished parsing, read 750573239 bytes from proof file
+
+c detected empty clause; start verification via backward checking
+
+c 43112 of 47095 clauses in core                            
+
+c 3183078 of 6918993 lemmas in core using 278286180 resolution steps
+
+c 0 RAT lemmas in core; 4228199 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 8661.956 seconds
+[18:09:41] checker finished (8662s): ['VERIFIED']
+RESULT: PROOF VERIFIED by drat-trim - runs/drat_table/t2172_r115.cnf has no solution
+core: 2138 points (2135 'has a colour' clauses, 3 fixed-colour clauses), 40974 edge clauses
+core graph: 2138 of 2172 points written to runs/drat_table/proofs/t2172_r115_core_points.txt (a candidate until certify.py proves it)
+[18:09:41] drat_check exit code 0

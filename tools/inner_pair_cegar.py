@@ -1,0 +1,131 @@
+"""
+Counterexample-guided search: does the open gadget O alone force (8/9, 0) and y_A to share a colour?  (1 Dec 2026)
+
+Core C: the points of O within distance RC of the midpoint of the pair. Generator: the points of O within distance RG
+(> RC) of the midpoint, properly 4-coloured, colour(8/9) = 0, colour(y_A) != 0, plus every learned clause. Extender: the
+whole of O (incremental CaDiCaL), solved under the assumptions "C is coloured as the generator says".
+ - extender SAT: an explicit colouring of O separating the pair (checked on every edge): O does NOT force the pair.
+ - extender UNSAT: the failed assumptions form a core; it is shrunk and its negation is learned. Each learned clause
+   says "this colouring of a part of C does not extend to O", so it is implied by O's formula (write them out with
+   --dump and re-check each with a second solver before relying on them).
+ - generator UNSAT: no colouring of the generator region with the learned clauses separates the pair, so O FORCES the
+   pair (one-solver claim; certify the clauses and the final formula with both solvers and DRAT).
+Usage: python -I tools/inner_pair_cegar.py OUTDIR [--rc 0.3] [--rg 0.7] [--hours 6] [--shrink-seconds 5]
+"""
+import argparse, math, os, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import pair_cegar as PC
+from pysat.solvers import Solver
+
+D = 2592
+flt = lambda p: ((p[0] + p[3] * math.sqrt(33)) / D, (p[5] * math.sqrt(3) + p[6] * math.sqrt(11)) / D)
+
+
+def say(m):
+    print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
+
+
+def run(sv, seconds, assumptions):
+    t0 = time.time(); r = None
+    while r is None and time.time() - t0 < seconds:
+        sv.conf_budget(20000); r = sv.solve_limited(assumptions=list(assumptions))
+    return r
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("out")
+    ap.add_argument("--rc", type=float, default=0.3); ap.add_argument("--rg", type=float, default=0.7)
+    ap.add_argument("--hours", type=float, default=6); ap.add_argument("--shrink-seconds", type=float, default=5)
+    ap.add_argument("--ext-seconds", type=float, default=600)
+    ap.add_argument("--share", default="", help="comma-separated globs of other runs' learned.cnf (same O; their clauses are implied by O)")
+    ap.add_argument("--seed", type=int, default=None, help="random initial phases for the core points of the generator")
+    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    n = len(PC.O); A_, B_ = PC.Z1, PC.OIDX[(-1728, 0, 0, 576, 0, -576, 576, 0)]
+    pa, pb = flt(PC.O[A_]), flt(PC.O[B_]); m = ((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2)
+    dist = [math.dist(flt(p), m) for p in PC.O]
+    C = [i for i in range(n) if dist[i] <= a.rc]
+    G = [i for i in range(n) if dist[i] <= a.rg]
+    gs = set(G)
+    x = lambda i, c: 4 * i + c + 1
+    edges = PC.EDGES
+    alo = lambda V: [[x(i, c) for c in range(4)] for i in V]
+    amo = lambda V: [[-x(i, c1), -x(i, c2)] for i in V for c1 in range(4) for c2 in range(c1 + 1, 4)]
+    FG = alo(G) + amo(C) + [[-x(i, c), -x(j, c)] for i, j in edges if i in gs and j in gs for c in range(4)]
+    FG += [[x(A_, 0)], [-x(B_, 0)]]
+    FX = alo(range(n)) + amo(C) + [[-x(i, c), -x(j, c)] for i, j in edges for c in range(4)]
+    say(f"core C: {len(C)} points (radius {a.rc}); generator: {len(G)} points (radius {a.rg}), {len(FG)} clauses; "
+        f"extender: whole O, {n} points, {len(FX)} clauses")
+    gen = Solver(name="cadical195", bootstrap_with=FG)
+    ext = Solver(name="cadical195", bootstrap_with=FX)
+    learned = []
+    dump = open(os.path.join(a.out, "learned.cnf"), "w")
+    import glob, random
+    seen = set(tuple(c) for c in learned)
+    rng = random.Random(a.seed) if a.seed is not None else None
+    def import_shared():
+        got = 0
+        for pat in [p for p in a.share.split(",") if p]:
+            for f in glob.glob(pat):
+                for line in open(f):
+                    if not line.strip() or not line.endswith("\n"): continue
+                    c = tuple(sorted(int(t) for t in line.split()[:-1]))
+                    if c and c not in seen and all(abs(l) <= 4 * n for l in c):
+                        seen.add(c); gen.add_clause(list(c)); got += 1
+        return got
+    t_start = time.time(); rnd = 0
+    while time.time() - t_start < a.hours * 3600:
+        rnd += 1; t0 = time.time()
+        imp = import_shared()
+        if imp: say(f"round {rnd}: imported {imp} shared clauses")
+        if rng is not None:
+            try:
+                gen.set_phases([x(i, c) if rng.random() < 0.25 else -x(i, c) for i in C for c in range(4)])
+            except Exception:
+                rng = None
+        r = gen.solve()
+        if not r:
+            say(f"RESULT: generator UNSAT after {rnd - 1} learned clauses - O FORCES (8/9,0) ~ y_A (one-solver claim; "
+                f"certify the {len(learned)} clauses in {a.out}/learned.cnf and the generator formula)")
+            with open(os.path.join(a.out, "final_generator.cnf"), "w") as f:
+                allc = FG + learned
+                f.write(f"p cnf {4 * n} {len(allc)}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in allc))
+            return
+        mdl = set(l for l in gen.get_model() if l > 0)
+        P = [x(i, next(c for c in range(4) if x(i, c) in mdl)) for i in C]
+        tg = time.time() - t0; t1 = time.time()
+        e = run(ext, a.ext_seconds, P)
+        te = time.time() - t1
+        if e is None:
+            say(f"round {rnd}: extender undecided after {te:.0f}s - stopping (RESULT: unknown)"); return
+        if e:
+            m2 = set(l for l in ext.get_model() if l > 0)
+            col = [next(c for c in range(4) if x(i, c) in m2) for i in range(n)]
+            bad = sum(1 for i, j in edges if col[i] == col[j])
+            out = os.path.join(a.out, f"separating_colouring_O.txt")
+            open(out, "w").write("\n".join(map(str, col)) + "\n")
+            say(f"RESULT: O does NOT force the pair - separating colouring of all of O (round {rnd}): monochromatic edges {bad}, "
+                f"colour(8/9) = {col[A_]}, colour(y_A) = {col[B_]}; saved {out}")
+            return
+        core = list(ext.get_core() or P)
+        for _ in range(5):                                   # core iteration
+            if run(ext, a.shrink_seconds, core) is not False: break
+            c2 = list(ext.get_core() or core)
+            if len(c2) >= len(core): break
+            core = c2
+        i = 0                                                # deletion, one literal at a time, with a time cap
+        while len(core) <= 80 and i < len(core) and len(core) > 1:   # deletion only for small cores
+            trial = core[:i] + core[i + 1:]
+            if run(ext, a.shrink_seconds, trial) is False:
+                core = list(ext.get_core() or trial)
+            else:
+                i += 1
+        cl = sorted(-l for l in core)
+        learned.append(cl); gen.add_clause(cl); seen.add(tuple(cl))
+        dump.write(" ".join(map(str, cl)) + " 0\n"); dump.flush()
+        say(f"round {rnd}: generator {tg:.1f}s; extension impossible ({te:.1f}s); learned clause on {len(cl)} core points "
+            f"(first core {len(P)})")
+    say(f"RESULT: time budget reached after {rnd} rounds, {len(learned)} learned clauses")
+
+
+if __name__ == "__main__":
+    main()

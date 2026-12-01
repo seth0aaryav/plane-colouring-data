@@ -1,0 +1,8 @@
+group of classes: order 4096; distinct flip colourings: 9120
+(P) basis of M: [(72, -504, 72, 504), (0, 144, -2304, 432), (0, 0, 144, 144), (0, 0, 0, 288)]; T(8b) = 0 for each basis vector b: True; [M : 8M] = 4096 = |G|: True
+(K) Cayley graph of M/8M: 4096 vertices, 73728 edges, 0 loops; proper 4-colourings with colour(0) = 0, colour(u) = 1: 760, so 9120 in all (6s); expected 9120
+(F) classes forced to the colour of the origin: 1, so [M : F] = 4096; (8/9, 0) in F: True
+    shortest non-zero vectors of F within 4H4: length 0.449252 (12 of them), next lengths [0.449252, 0.704255, 0.888889, 1.134063, 1.219806, 1.334943]
+(U) points of norm 1 with integer coordinates over 2592: 102; in M: 54; the 54 unit vectors of H4 among them: 54; others in M: []
+(O) up to colour permutations: 380 colourings; up to colour permutations, translations by M, rotation by 60 degrees and reflection: 24 orbits of sizes [1, 1, 3, 3, 6, 6, 12, 12, 12, 12, 12, 12, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24]
+RESULT: (P), (K), (U) hold (31s)

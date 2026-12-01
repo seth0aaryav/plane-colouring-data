@@ -1,0 +1,7 @@
+M: 54 unit vectors, |M/8M| = 4096, 9120 colourings: 9120
+M_3: index in M 9; unit vectors 42 (of the 54 in it); classes mod 8: 36; 8-periodic 4-colourings: 9120 (14s)
+M_2: index in M 81; unit vectors 30 (of the 54 in it); classes mod 8: 30; 8-periodic 4-colourings: 9120 (13s)
+M_1: index in M 729; unit vectors 18 (of the 54 in it); classes mod 8: 18; 8-periodic 4-colourings: 9120 (19s)
+Moser lattice L_{0,2}: index in M 729; unit vectors 18 (of the 54 in it); classes mod 8: 18; 8-periodic 4-colourings: 9120 (16s)
+L_{-1,1}: index in M 729; unit vectors 18 (of the 54 in it); classes mod 8: 18; 8-periodic 4-colourings: 9120 (19s)
+L_{-2,0,2}: index in M 81; unit vectors 30 (of the 54 in it); classes mod 8: 30; 8-periodic 4-colourings: 9120 (13s)

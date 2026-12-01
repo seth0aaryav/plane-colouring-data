@@ -1,0 +1,12 @@
+(R1) 1, omega, beta, omega*beta lie in M: True
+(R2) unit vectors omega^a eta^b, |b| <= 24: 294 (norm 1: True); classes mod 8R_2: 36; classes of the 54 unit vectors of H_4: 36; equal: True; order of eta mod 8: 6
+     symmetry 'translations' preserves the set of colourings (first 200 checked): True
+     symmetry 'rotation by omega' preserves the set of colourings (first 200 checked): True
+     symmetry 'rotation by eta' preserves the set of colourings (first 200 checked): True
+     symmetry 'reflection' preserves the set of colourings (first 200 checked): True
+(R3) colourings: 9120; up to colour permutations: 380
+     up to colour permutations and translations: 68
+     up to colour permutations and translations, rotation by omega, reflection: 24
+     up to colour permutations and translations, rotation by omega, rotation by eta: 22
+     up to colour permutations and translations, rotation by omega, rotation by eta, reflection: 22
+RESULT: (R1), (R2) hold (12s)

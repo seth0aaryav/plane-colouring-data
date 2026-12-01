@@ -1,0 +1,2 @@
+17:48 runs/sublat/M2_k3_j2.cnf: 13804 variables, 108782 clauses; solving with kissat404
+17:48 RESULT: runs/sublat/M2_k3_j2.cnf with kissat404: UNSATISFIABLE (pair FORCED) (8s)

@@ -1,0 +1,18 @@
+4H4: 222379 points; open gadget O: 31585 points (3s)
+points y of 8M in O with |y| >= 1/2: 12
+   |y| = 0.704255, angle 30.0: x = (-1728 + 576 sqrt33)/2592, y = (-576 sqrt3 + 576 sqrt11)/2592
+   |y| = 0.704255, angle 90.0: x = (0 + 0 sqrt33)/2592, y = (-1152 sqrt3 + 1152 sqrt11)/2592
+   |y| = 0.704255, angle 150.0: x = (1728 + -576 sqrt33)/2592, y = (-576 sqrt3 + 576 sqrt11)/2592
+   |y| = 0.704255, angle 210.0: x = (1728 + -576 sqrt33)/2592, y = (576 sqrt3 + -576 sqrt11)/2592
+   |y| = 0.704255, angle 270.0: x = (0 + 0 sqrt33)/2592, y = (1152 sqrt3 + -1152 sqrt11)/2592
+   |y| = 0.704255, angle 330.0: x = (-1728 + 576 sqrt33)/2592, y = (576 sqrt3 + -576 sqrt11)/2592
+   |y| = 0.888889, angle 0.0: x = (2304 + 0 sqrt33)/2592, y = (0 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 60.0: x = (1152 + 0 sqrt33)/2592, y = (1152 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 120.0: x = (-1152 + 0 sqrt33)/2592, y = (1152 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 180.0: x = (-2304 + 0 sqrt33)/2592, y = (0 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 240.0: x = (-1152 + 0 sqrt33)/2592, y = (-1152 sqrt3 + 0 sqrt11)/2592
+   |y| = 0.888889, angle 300.0: x = (1152 + 0 sqrt33)/2592, y = (-1152 sqrt3 + 0 sqrt11)/2592
+y_A = (-2/3 + 2/9 sqrt33) + i 2/9 (sqrt11 - sqrt3): |y_A|^2 = (18579456 + -2654208 sqrt33)/6718464
+|(8/9,0) - y_A|^2 = (31850496 + -5308416 sqrt33)/6718464
+O has 183222 edges; (8/9,0) and y_A in the same residue-c component for the six (w, c): [True, True, True, True, True, True]
+RESULT: 12 candidates; (8/9,0) and y_A share all six components (20s)
