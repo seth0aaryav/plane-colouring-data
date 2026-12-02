@@ -1,0 +1,18 @@
+[14:34:51] window 129.7,136.8,146.4,153.6,163.2,170.3,172.9,180.0,187.1,189.7,196.8,206.4,213.6,223.2,230.3,232.9; |Q'| = 13; formula 4570 clauses
+[14:34:51] Kissat: UNSAT
+[14:34:51] CaDiCaL: exit 20 (UNSAT), proof 6440 bytes
+[14:34:51] drat-trim: s VERIFIED
+[14:34:51] drop 7294: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:51] drop 9941: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:51] drop 10491: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:51] drop 10496: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:51] drop 11438: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:51] drop 17994: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:51] drop 18659: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:51] drop 19684: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:52] drop 23061: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:52] drop 23323: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:52] drop 25489: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:52] drop 26543: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:52] drop 28815: SAT, model checked on all 4522 clauses: 0 violated
+[14:34:52] SUMMARY: flip on Q' forces the pair (Kissat, CaDiCaL, drat-trim above); minimality: 13 of 13 single deletions SAT with checked models

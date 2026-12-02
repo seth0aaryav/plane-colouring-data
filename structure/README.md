@@ -114,6 +114,11 @@ points next to the window** (the ring rigidity of the gadget). That statement is
   `--J=-4..4 --k 3 --j 2` the strengthened local rigidity of 3H4. `periodic16.py`, `exotic24.py`: the 24-vector case.
 - `candidates_8m.py`: the 12 points of 8M in the open gadget at distance at least 1/2 from the centre (also for 5H4).
 - `flip16/`: the 16-point set Q* and its formula.
+- `flip13/`: for the 16 circle points from 129.7 to 232.9 degrees (arc 103.2 < 111.5), a 13-point set ((8/9,0) and 12
+  ring points): `flip_on_Q13.cnf` (4,570 clauses) is UNSAT for CaDiCaL and Kissat, DRAT proof `flip_on_Q13.drat` verified
+  by drat-trim, every single deletion SAT with a checked model (`verify.log`, `../flip14/verify_qmin.py`); `scan_k*.tsv`:
+  smallest flip set found for every window of 10 to 16 consecutive circle points inside 111.5 degrees
+  (`scan_flip.py`, 12 random deletion orders per window).
 - `flip14/`: for the window of 10 circle points from 187.1 to 247.1 degrees, a 14-point set Q' ((8/9,0) and 13 ring
   points) on which flip already forces the pair: `flip_on_Q14.cnf` (2,984 clauses) is UNSAT for CaDiCaL and Kissat, with
   the DRAT proof `flip_on_Q14.drat` verified by drat-trim; every single deletion is SAT with a checked model
