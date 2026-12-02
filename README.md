@@ -82,10 +82,11 @@ finite family of "flip colourings". All results below are certified by CaDiCaL a
 - **Rigidity threshold.** The Moser lattice (span of 1, ω, ω₃, ωω₃) has uncountably many 4-colourings, while the Moser
   lattice together with its mirror image (30 unit vectors) has exactly the 9120; the certificate is a ball of 3,451 points.
 - **Local rigidity.** In every 4-colouring of 3H4 (23,083 points) the whole of 2H4 is coloured by a flip colouring.
-- **A 16-point hypothesis for r5 < 1.** For a window of ten consecutive circle points (from −33.6° to 26.4°), no
+- **A 14-point hypothesis for r5 < 1.** For a window of ten consecutive circle points (from −33.6° to 26.4°), no
   4-colouring that is flip on 16 explicit points separates Parts' pair, and no proper subset of these 16 points
-  suffices. So r5 < 1 would follow from one finite statement: every 4-colouring of the open gadget is flip on these
-  16 points. Only 12 points of the open gadget (the points of 8M at distance at least 1/2 from the centre) can ever be
+  suffices; for the window from 187.1° to 247.1°, 14 points suffice (`structure/flip14/`: CaDiCaL, Kissat, drat-trim,
+  minimal). So r5 < 1 would follow from one finite statement: every 4-colouring of the open gadget is flip on these
+  14 points. Only 12 points of the open gadget (the points of 8M at distance at least 1/2 from the centre) can ever be
   forced to share the centre's colour.
 
 Scripts, formulas, solver logs and proof checks: `structure/README.md`, `structure/classify/`, `structure/flip16/`,

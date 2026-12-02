@@ -114,3 +114,8 @@ points next to the window** (the ring rigidity of the gadget). That statement is
   `--J=-4..4 --k 3 --j 2` the strengthened local rigidity of 3H4. `periodic16.py`, `exotic24.py`: the 24-vector case.
 - `candidates_8m.py`: the 12 points of 8M in the open gadget at distance at least 1/2 from the centre (also for 5H4).
 - `flip16/`: the 16-point set Q* and its formula.
+- `flip14/`: for the window of 10 circle points from 187.1 to 247.1 degrees, a 14-point set Q' ((8/9,0) and 13 ring
+  points) on which flip already forces the pair: `flip_on_Q14.cnf` (2,984 clauses) is UNSAT for CaDiCaL and Kissat, with
+  the DRAT proof `flip_on_Q14.drat` verified by drat-trim; every single deletion is SAT with a checked model
+  (`verify.log`, `verify_qmin.py`, run from a copy with `runs/mono/4H4_open1.txt`). So r5 < 1 would follow from: every
+  4-colouring of the open gadget is flip on these 14 points.
