@@ -86,3 +86,33 @@ With his files (github.com/numbersandcode):
 his G440_k4.cnf is exactly the 4-colouring formula of the recomputed graph plus three unit clauses fixing a triangle.
 Both G440 (2,099 edges) and G442 (2,100 edges) pass, and so do the three 442-vertex graphs he derived from G449
 (2,114, 2,135 and 2,156 edges).
+
+## Off-centre disks (2 Dec 2026)
+
+**Lemma.** Let |v| > 1/2, let σ be the reflection in a line ℓ through the origin with |v − σ(v)| = 1, and let c lie on ℓ.
+If a finite unit-distance graph X in the open disk D(c, R) contains (0,0) and v and forces them to share a colour, then
+X ∪ σ(X) lies in D(c, R) (σ fixes c) and is not 4-colourable (v and σ(v) would both take the colour of the origin), so
+r5 < R. The disk must contain the triangle (0,0), v, σ(v), of circumradius |v|²/√(4|v|² − 1) (at least 1/2, attained at
+|v| = 1/√2): 0.5375 for v = (8/9, 0) and 0.5000 for y_A = (2/9)(√33 − 3, √11 − √3), |y_A| ≈ 0.7043.
+
+**Certified forcing at radius 9/8.** `offcentre/q_t3-5_R9-8_4673_points.txt`: 4,673 points of 4H4 in the open disk
+D(c, 9/8), c = (3/5)(cos φ, sin φ) with sin φ = 9/16 (the mirror line of the pair (0,0), (8/9,0)). Every proper
+4-colouring gives (0,0) and (8/9,0) the same colour: Kissat 4.0.4 and CaDiCaL 1.9.5 both report UNSAT for the formula
+"colour(0,0) ≠ colour(8/9,0)" (26,844 edges along the 54 unit vectors of H4, generated exactly), and interval arithmetic
+at 60 digits certifies every point strictly inside the disk. Re-run (about 20 minutes):
+
+    python -I r5/offcentre/verify_gadget_m.py r5/offcentre/q_t3-5_R9-8_4673_points.txt --m 4 --pair q --t 3/5 --R 9/8
+
+(log of our run: `offcentre/q_t3-5_R9-8_4673_verify.log`). So X ∪ σ(X), at most 9,345 points, is a unit-distance graph
+in a disk of radius below 9/8 that is not 4-colourable.
+
+**Radius 1 is out of reach of 4H4 for y_A.** `offcentre/4H4_yA_t9-20_R1_31069_points.txt` holds all 31,069 points of 4H4
+in the open disk D(c_A, 1), c_A = (9/20)(cos φ_A, sin φ_A), φ_A = π/6 − arcsin(1/(2|y_A|)) ≈ −15.23° (the mirror line of
+y_A). `offcentre/4H4_yA_t9-20_R1_31069_colouring.txt` is a 4-colouring that is proper on the complete unit-distance graph
+(177,979 edges, edge set proved complete in exact arithmetic) and gives (0,0) colour 0 (line 13187 of the point file)
+and y_A colour 1 (line 5595), so this point set does NOT force the pair:
+
+    python -I tools/check_mono_colouring.py r5/offcentre/4H4_yA_t9-20_R1_31069_points.txt r5/offcentre/4H4_yA_t9-20_R1_31069_colouring.txt
+
+(log: `offcentre/4H4_yA_t9-20_R1_31069_check.log`). Forcing at radius 1 with this centre therefore needs points outside
+4H4; in 5H4 n D(c_A, 1) (110,037 points) this colouring does not extend (1,468 new points see all four colours).

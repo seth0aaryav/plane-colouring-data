@@ -1,0 +1,5 @@
+[12:49:19] 4673 points, all certified strictly inside D(c, R), pair q, H_4, t = 3/5, R = 9/8 (interval arithmetic, 60 digits; largest |p-c|^2 - R^2 = -4.069e-04)
+[12:49:19] graph: 4673 vertices, 26844 edges (exact unit distances along the 54 directions); formula 18692 variables, 112051 clauses
+[12:58:56] RESULT kissat404: UNSAT in 576.9s - the gadget forces colour(0) = colour(q)
+[13:10:23] RESULT cadical195: UNSAT in 686.8s - the gadget forces colour(0) = colour(q)
+[13:10:23] SUMMARY kissat404: UNSAT 576.9s; cadical195: UNSAT 686.8s; formula certify/walk3_t0.6_R1.125_4673.cnf

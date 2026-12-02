@@ -1,0 +1,4 @@
+r5/offcentre/4H4_yA_t9-20_R1_31069_points.txt: 31069 points, den 2592; 54 unit-vector types; 177979 exact unit edges; 0 points had extra near-unit pairs and were scanned exhaustively (7s)
+edge set COMPLETE: every pair within 1e-6 of distance 1 has been decided exactly
+r5/offcentre/4H4_yA_t9-20_R1_31069_colouring.txt: proper on all 177979 edges
+RESULT: ALL CHECKS PASSED (7s)
