@@ -116,3 +116,15 @@ and y_A colour 1 (line 5595), so this point set does NOT force the pair:
 
 (log: `offcentre/4H4_yA_t9-20_R1_31069_check.log`). Forcing at radius 1 with this centre therefore needs points outside
 4H4; in 5H4 n D(c_A, 1) (110,037 points) this colouring does not extend (1,468 new points see all four colours).
+
+**Certified forcing at radius 11/10 with the denser 5H4.** `offcentre/5H4_yA_t9-20_R11-10_132455_points.txt`: all
+132,455 points of 5H4 in the open disk D(c_A, 11/10) (same centre c_A as above). Every proper 4-colouring gives (0,0) and
+y_A the same colour: CaDiCaL 1.9.5 (1,625 s) and Kissat 4.0.4 (3,302 s) both report UNSAT for the formula along the 54
+unit vectors of H4 (1,193,412 edges), and interval arithmetic certifies every point strictly inside the disk (log:
+`offcentre/5H4_yA_t9-20_R11-10_132455_verify.log`). With 4H4 alone in this disk (36,948 points) Kissat did not answer in
+an hour. Re-run (hours):
+
+    python -I r5/offcentre/verify_gadget_m.py r5/offcentre/5H4_yA_t9-20_R11-10_132455_points.txt --m 4 --pair yA --t 9/20 --R 11/10
+
+So these points and their mirror images in the line through the origin at angle φ_A form a unit-distance graph in a
+disk of radius below 11/10 that is not 4-colourable.
