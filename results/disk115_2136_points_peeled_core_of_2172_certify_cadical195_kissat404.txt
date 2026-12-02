@@ -1,0 +1,11 @@
+points: 2136 (distinct) | edges: 11060 | min degree 4
+strictly inside the open disk, centre (0, 0), radius 23/20: True
+4-colourable according to cadical195: False   (2840s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 2136 points, in the disk
+# second run (Kissat), 2 Dec 2026, from the same point file:
+points: 2136 (distinct) | edges: 11060 | min degree 4
+strictly inside the open disk, centre (0, 0), radius 23/20: True
+4-colourable according to kissat404: False   (1282s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 2136 points, in the disk
