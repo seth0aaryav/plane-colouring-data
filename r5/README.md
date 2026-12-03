@@ -137,3 +137,12 @@ the disk (logs `offcentre/5H4_yA_t9-20_R109-100_130130_*.log`). With their mirro
 radius below 109/100 that is not 4-colourable. Re-run:
 
     python -I r5/offcentre/verify_gadget_m.py r5/offcentre/5H4_yA_t9-20_R109-100_130130_points.txt --m 4 --pair yA --t 9/20 --R 109/100 --drat
+
+**Certified forcing at radius 217/200 (1.085).** `offcentre/5H4_yA_t9-20_R217-200_128972_points.txt`: 128,972 points (5H4: every sum of at most five of the 54 unit vectors of H4) in the open disk of
+radius 217/200 about the centre on the mirror line (t = 9/20). Every proper 4-colouring gives (0,0) and y_A the same
+colour: Kissat 4.0.4 (5,901 s) and CaDiCaL 1.9.5 (3,602 s) both report UNSAT for the formula along the unit vectors
+of H4 (1,143,345 edges), drat-trim verifies the DRAT proof, and interval arithmetic certifies every point strictly inside
+the disk (logs `offcentre/5H4_yA_t9-20_R217-200_128972_*.log`). With their mirror images these points form a unit-distance graph in a disk of
+radius below 217/200 that is not 4-colourable. Re-run:
+
+    python -I r5/offcentre/verify_gadget_m.py r5/offcentre/5H4_yA_t9-20_R217-200_128972_points.txt --m 4 --pair yA --t 9/20 --R 217/200 --drat

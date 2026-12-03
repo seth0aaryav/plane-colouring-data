@@ -1,0 +1,5 @@
+[22:17:46] 128972 points, all certified strictly inside D(c, R), pair yA, H_4, t = 9/20, R = 217/200 (interval arithmetic, 60 digits; largest |p-c|^2 - R^2 = -6.395e-06)
+[22:17:59] graph: 128972 vertices, 1143345 edges (exact unit distances along the 54 directions); formula 515888 variables, 4702354 clauses
+[00:05:43] cadical binary: exit 20 in 6461.0s; proof 1661.0 MB
+[00:35:34] drat-trim: s VERIFIED in 1790.6s
+[00:35:34] SUMMARY drat-trim s VERIFIED; formula certify/R1_5H4_yA_t045_R1085_drat.cnf
