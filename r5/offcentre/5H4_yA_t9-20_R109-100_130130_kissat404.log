@@ -1,0 +1,4 @@
+[20:24:36] 130130 points, all certified strictly inside D(c, R), pair yA, H_4, t = 9/20, R = 109/100 (interval arithmetic, 60 digits; largest |p-c|^2 - R^2 = -5.955e-07)
+[20:25:31] graph: 130130 vertices, 1159845 edges (exact unit distances along the 54 directions); formula 520520 variables, 4769512 clauses
+[21:15:02] RESULT kissat404: UNSAT in 2959.5s - the gadget forces colour(0) = colour(yA)
+[21:15:02] SUMMARY kissat404: UNSAT 2959.5s; formula certify/R1_5H4_yA_t045_R109_kissat404.cnf

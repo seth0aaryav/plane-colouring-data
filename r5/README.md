@@ -128,3 +128,12 @@ an hour. Re-run (hours):
 
 So these points and their mirror images in the line through the origin at angle φ_A form a unit-distance graph in a
 disk of radius below 11/10 that is not 4-colourable.
+
+**Certified forcing at radius 109/100 (1.09).** `offcentre/5H4_yA_t9-20_R109-100_130130_points.txt`: 130,130 points (5H4: every sum of at most five of the 54 unit vectors of H4) in the open disk of
+radius 109/100 about the centre on the mirror line (t = 9/20). Every proper 4-colouring gives (0,0) and y_A the same
+colour: Kissat 4.0.4 (2,960 s) and CaDiCaL 1.9.5 (3,927 s) both report UNSAT for the formula along the unit vectors
+of H4 (1,159,845 edges), drat-trim verifies the DRAT proof, and interval arithmetic certifies every point strictly inside
+the disk (logs `offcentre/5H4_yA_t9-20_R109-100_130130_*.log`). With their mirror images these points form a unit-distance graph in a disk of
+radius below 109/100 that is not 4-colourable. Re-run:
+
+    python -I r5/offcentre/verify_gadget_m.py r5/offcentre/5H4_yA_t9-20_R109-100_130130_points.txt --m 4 --pair yA --t 9/20 --R 109/100 --drat
