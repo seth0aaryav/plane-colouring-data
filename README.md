@@ -28,7 +28,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 11125/10000 = 1.1125 | (0, 0) | **2,292** | 11,841 | `results/walk_1872_step_012_r1.1125_2292_points_core_of_2339.txt` |
 | 111/100 = 1.11 | (-4/1000, 1/100) | **2,669** | 14,104 | `results/disk111shift_2669_points_core_of_2730.txt` |
 | 11075/10000 = 1.1075 | (-0.009, 0.014) | **2,726** | 14,452 | `results/walkshift_step_002_r1.1075_c-0.0090_0.0140_2726_points_core_of_2803.txt` |
-| 1105/1000 = 1.105 | (-0.012, 0.019) | **2,996** | 16,072 | `results/walkshift_step_003_r1.1050_c-0.0120_0.0190_2996_points.txt` |
+| 1105/1000 = 1.105 | (-0.012, 0.019) | **2,951** | 15,832 | `results/walkshift_step_003_r1.1050_c-0.0120_0.0190_2951_points_core_of_2996.txt` |
 | 11025/10000 = 1.1025 | (-0.011, 0.020) | **3,132** | 16,889 | `results/walkshift_step_004_r1.1025_c-0.0110_0.0200_3132_points_core_of_3205.txt` |
 | 110/100 = 1.10 | (-12/1000, 15/1000) | **3,226** | 17,459 | `results/disk110shift_3226_points.txt` |
 | 10975/10000 = 1.0975 | (-0.015, 0.016) | **3,420** | 18,565 | `results/walkshift_step_006_r1.0975_c-0.0150_0.0160_3420_points.txt` |
@@ -39,11 +39,11 @@ For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in 
 23/20; for every radius between 1 and 1.15 the smallest earlier example we know of is the 31,171-vertex Polymath16
 graph in a closed disk of radius 1. A graph in a disk also lies in every larger disk with the same centre.
 
-Three rows come from cores of DRAT proofs checked by drat-trim: the proof for the 1,811-vertex graph (itself the core
+Every row whose point file is named `*_core_of_*` comes from the core of a DRAT proof checked by drat-trim. For example, the proof for the 1,811-vertex graph (itself the core
 of the proof for a 1,851-vertex graph) uses only 1,799 of its vertices, and the checked proof for that 1,799-vertex graph
 uses only 1,788; the proof for the 2,172-vertex graph uses only
 2,138, two of which have only three neighbours there and are removed (2,136), and the checked proof for that 2,136-vertex
-graph uses only 2,129; the checked proof for the 3,205-vertex graph in radius 1.1025 uses only 3,132; the proof for the 2,278-vertex graph uses
+graph uses only 2,129; the checked proof for the 2,996-vertex graph in radius 1.105 uses only 2,951; the checked proof for the 3,205-vertex graph in radius 1.1025 uses only 3,132; the proof for the 2,278-vertex graph uses
 only 2,250. Each of these smaller graphs was then certified on its own like every other graph (logs
 `results/*_core_of_*_certify_cadical195_kissat404.txt`).
 
