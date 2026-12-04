@@ -31,6 +31,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 1105/1000 = 1.105 | (-0.012, 0.019) | **2,951** | 15,832 | `results/walkshift_step_003_r1.1050_c-0.0120_0.0190_2951_points_core_of_2996.txt` |
 | 110/100 = 1.10 | (-12/1000, 15/1000) | **3,131** | 16,928 | `results/disk110shift_3131_points_core_of_3226.txt` |
 | 10938/10000 = 1.0938 | (-0.017, 0.018) | **3,240** | 17,506 | `results/walkshift_step_009_r1.0938_c-0.0170_0.0180_3240_points_core_of_3302.txt` |
+| 10926/10000 = 1.0926 | (-0.015, 0.016) | **3,550** | 19,295 | `results/walkshift3302_step_001_r1.0926_c-0.0150_0.0160_3550_points.txt` |
 | 108/100 = 1.08 | (4376726/10^7, -3379010/10^7) | **7,097** | 39,090 | `results/disk108_7097_points.txt` |
 
 For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in open disks of radius 3/2, 5/4 and
