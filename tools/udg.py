@@ -11,7 +11,7 @@ Everything that decides a mathematical fact here is done in exact integer arithm
 Floating point is used only to shortlist candidate pairs (any pair within 1e-6 of
 distance 1 is then decided exactly; float error here is below 1e-12).
 
-This is an independent implementation, written without reusing the paper's verify.py.
+This is an independent implementation, written without reusing Shukla's verify.py.
 """
 
 from fractions import Fraction

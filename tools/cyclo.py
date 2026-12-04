@@ -2,7 +2,7 @@
 Exact arithmetic in the field of Heule and Przybocki's 449-vertex graph (arXiv:2611.28518).
 
 The plane is identified with C, and every point is (1/49) * sum_{j=0}^{11} c_j xi^j with xi = e^{i pi/21}
-(a primitive 42nd root of unity) and integers c_j - the paper's own representation. Coefficients are kept
+(a primitive 42nd root of unity) and integers c_j - Heule and Przybocki's own representation. Coefficients are kept
 reduced modulo the 42nd cyclotomic polynomial (degree 12, monic, integer), so each point has exactly one
 representation and points can be compared and hashed as tuples of 12 integers.
 

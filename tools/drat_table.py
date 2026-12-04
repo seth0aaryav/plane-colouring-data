@@ -1,5 +1,5 @@
 """
-Checked DRAT proofs for the rows of Table 1 (paper) that so far rest on the two-solver check only.
+Checked DRAT proofs for the headline rows (results/HEADLINE.tsv) that so far rest on the two-solver check only.
 
 For each graph: re-check that its points lie in the open disk (exact), write its 4-colouring formula exactly as
 certify.py writes it (same triangle fixed), then run tools/drat_check.py, which has CaDiCaL write a DRAT proof and

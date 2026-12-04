@@ -1,7 +1,7 @@
 """
 Smallest flip hypothesis for a window of circle points (1 Dec 2026).
 
-The flip half (paper, Theorem flipwin): no proper 4-colouring of O u W that is flip on Q = (rings of W's circle points)
+The flip half: no proper 4-colouring of O u W that is flip on Q = (rings of W's circle points)
 u {(8/9,0)} gives (0,0) and (8/9,0) different colours. Its proof refutes the formula restricted to Q u W u {centre}
 (built exactly as tools/wa_flip_core.py --small --core srings builds it).
 

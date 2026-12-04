@@ -190,7 +190,7 @@ def write_report(jobs, stage, stopped_at, note=""):
     for j in jobs:
         if j["points"] is not None:
             b = os.path.basename(j["file"])
-            L.append(f"- `results/{b}`: {j['points']:,} points, in the paper's 16-integer format (from `{j['source']}`). "
+            L.append(f"- `results/{b}`: {j['points']:,} points, in Shukla's 16-integer format (from `{j['source']}`). "
                      f"Check output: `results/{b[:-4]}_certify.txt`. Formula: `results/{b[:-4]}.cnf`.")
     L += ["", "## How far each search got", ""]
     for j in jobs:

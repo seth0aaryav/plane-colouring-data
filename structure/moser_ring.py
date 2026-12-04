@@ -10,8 +10,8 @@ of every M_m, m >= 4):
  (R1) O_K is contained in M: 1, omega, beta, omega*beta lie in M.
       Hence M/8M -> R_2/8R_2 is onto (O_K/8O_K = R_2/8R_2 since 3 is invertible mod 8) and both have order 8^4, so it is
       an isomorphism; the same holds for M_m/8M_m.
- (R2) The classes modulo 8R_2 of all unit vectors omega^a eta^b (all b; these are all the unit vectors of R_2, see the
-      paper) are exactly the 36 classes of the 54 unit vectors of H_4. Also reports the multiplicative order of eta mod 8.
+ (R2) The classes modulo 8R_2 of all unit vectors omega^a eta^b (all b; these are all the unit vectors of R_2)
+      are exactly the 36 classes of the 54 unit vectors of H_4. Also reports the multiplicative order of eta mod 8.
  (R3) Orbits of the 9120 colourings under colour permutations, translations, rotations by omega and by eta, and
       reflection (Hubai reported 22 essentially different colourings of R_2).
 

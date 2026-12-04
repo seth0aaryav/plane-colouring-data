@@ -1,7 +1,7 @@
 """
 Screen the only pairs that a part of Parts' lattice can force (1 Dec 2026).
 
-By the classification of the 4-colourings of M (paper, Corollary forced), a finite subgraph of M can force two points to
+By the classification of the 4-colourings of M (structure/: the forced-pair corollary), a finite subgraph of M can force two points to
 share a colour only if their difference lies in 8M: otherwise a global flip colouring separates them, and it restricts
 to a proper colouring of the subgraph. So for the open gadget O plus a window W of circle points, the candidates for a
 forced pair (0, y) with 1/2 <= |y| < 1 are the points of 8M inside the open unit disk.

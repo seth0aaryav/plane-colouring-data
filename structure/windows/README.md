@@ -1,4 +1,4 @@
-# Windows of circle points: the flip half (Theorem 8 of the paper)
+# Windows of circle points: the flip half
 
 Notation as in `structure/README.md` and `r5/README.md`. O is the open gadget (the 31,585 points of 4H4 strictly inside
 the unit circle), p0 = (0,0), p1 = (8/9,0). The ring of a circle point is its set of 16 neighbours in O. A colouring of O is

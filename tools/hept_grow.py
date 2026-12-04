@@ -4,7 +4,7 @@ P_0 = C14 (two heptagrams); P_{t+1} = P_t + every candidate x in (P_t + D) \\ P_
 d_t(x) of points p in P_t with x - p in D. With --radius R only candidates strictly inside |x| < R are
 considered (exact test), which keeps the 7-fold symmetry.
 
-Edges are the pairs whose difference lies in D (exact lookup); the paper's table counts all unit-distance pairs.
+Edges are the pairs whose difference lies in D (exact lookup); their table counts all unit-distance pairs.
 
 Usage: python -I tools/hept_grow.py OUTDIR [--steps 27] [--radius R] [--colour-from 17]
 """

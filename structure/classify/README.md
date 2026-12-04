@@ -19,7 +19,7 @@
   DRAT proof 19.5 MB), M2_drat_trim.log (`s VERIFIED`), M2_kissat.log (UNSAT, 110 s).
 - (a): the flip construction with the rank-3 lattices L_c is checked in the text; the Moser lattice and M_1 give
   satisfiable local formulas for k = 4..8.
-- (b) with a radius-3 ball (used in the paper): `--J=-2..2 --k 3 --j 2` (13,804 variables, 108,782 clauses; 3B has 3,451
+- (b) with a radius-3 ball (the run behind the results): `--J=-2..2 --k 3 --j 2` (13,804 variables, 108,782 clauses; 3B has 3,451
   points, 25,086 edges). M2k3_cadical.log (UNSAT, 13 s), M2k3_drat_trim.log (`s VERIFIED`, 10 s), M2k3_kissat.log (UNSAT, 8 s).
 - The 24-vector span (J = -1..2): satisfiable for k = 4..10 (10B has 230,341 points); the solution's colouring of 2B fits no
   flip colouring (125 of 289 points off the best fit); no colouring invariant under 16L but not 8L (`structure/periodic16.py`).

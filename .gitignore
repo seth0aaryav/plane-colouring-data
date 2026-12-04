@@ -10,7 +10,7 @@ proofs/
 *.olean
 *.ilean
 lean/G773.out
-paper/
+[p]aper/
 tools/tabucol
 *.bak
 tools/remote_setup.sh

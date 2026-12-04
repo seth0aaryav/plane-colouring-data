@@ -1,8 +1,8 @@
 """
 Draw results/frontier.png: the fewest vertices of a known 5-chromatic unit-distance graph inside a disk of radius r,
 before and with the graphs certified in this repository (results/HEADLINE.tsv). A graph inside a disk of radius r also
-lies inside every larger disk, so both records are step functions of r. Earlier constructions (as cited in the README
-and the paper): Polymath16's 31,171 points in the closed disk of radius 1; J. Parts' 311,509, 75,793 and 11,725
+lies inside every larger disk, so both records are step functions of r. Earlier constructions (as cited in the
+README): Polymath16's 31,171 points in the closed disk of radius 1; J. Parts' 311,509, 75,793 and 11,725
 points at radii 1.04, 1.09 and 1.25; C. Shukla's 8,168, 5,713 and 773 points at radii 23/20, 5/4 and 3/2 (open disks).
 Usage: python -I tools/plot_frontier.py
 """

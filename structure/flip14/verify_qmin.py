@@ -1,4 +1,4 @@
-"""Independent checks of a minimal flip set Q' for a window (2 Dec 2026), as for Theorem sixteen of the paper:
+"""Independent checks of a minimal flip set Q' for a window (2 Dec 2026), as for the 16-point flip set:
 (1) the formula with flip clauses on Q' only (no switches) is UNSAT for CaDiCaL (binary, DRAT proof checked by
 drat-trim) and for Kissat; (2) for every v in Q', the formula with flip clauses on Q' minus {v} is SAT for Kissat, and the
 model is checked on every clause. Run from the lab copy (tools/flip_hyp_min.py builds the formulas).
