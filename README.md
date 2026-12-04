@@ -30,8 +30,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 11075/10000 = 1.1075 | (-0.009, 0.014) | **2,726** | 14,452 | `results/walkshift_step_002_r1.1075_c-0.0090_0.0140_2726_points_core_of_2803.txt` |
 | 1105/1000 = 1.105 | (-0.012, 0.019) | **2,951** | 15,832 | `results/walkshift_step_003_r1.1050_c-0.0120_0.0190_2951_points_core_of_2996.txt` |
 | 110/100 = 1.10 | (-12/1000, 15/1000) | **3,131** | 16,928 | `results/disk110shift_3131_points_core_of_3226.txt` |
-| 10975/10000 = 1.0975 | (-0.015, 0.016) | **3,420** | 18,565 | `results/walkshift_step_006_r1.0975_c-0.0150_0.0160_3420_points.txt` |
-| 10938/10000 = 1.0938 | (-0.017, 0.018) | **3,482** | 18,882 | `results/walkshift_step_009_r1.0938_c-0.0170_0.0180_3482_points.txt` |
+| 10938/10000 = 1.0938 | (-0.017, 0.018) | **3,302** | 17,885 | `results/walkshift_step_009_r1.0938_c-0.0170_0.0180_3302_points_core_of_3482.txt` |
 | 108/100 = 1.08 | (4376726/10^7, -3379010/10^7) | **7,097** | 39,090 | `results/disk108_7097_points.txt` |
 
 For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in open disks of radius 3/2, 5/4 and
@@ -42,7 +41,7 @@ Every row whose point file is named `*_core_of_*` comes from the core of a DRAT 
 of the proof for a 1,851-vertex graph) uses only 1,799 of its vertices, and the checked proof for that 1,799-vertex graph
 uses only 1,788; the proof for the 2,172-vertex graph uses only
 2,138, two of which have only three neighbours there and are removed (2,136), and the checked proof for that 2,136-vertex
-graph uses only 2,129; the checked proof for the 2,996-vertex graph in radius 1.105 uses only 2,951; the checked proof for the 3,205-vertex graph in radius 1.1025 uses only 3,132, and the checked proof for the 3,226-vertex graph in radius 1.10 uses only 3,131 (which also lies in a disk of radius 1.1025, so it replaces the 3,132-vertex graph as the row there); the proof for the 2,278-vertex graph uses
+graph uses only 2,129; the checked proof for the 2,996-vertex graph in radius 1.105 uses only 2,951; the checked proof for the 3,205-vertex graph in radius 1.1025 uses only 3,132, and the checked proof for the 3,226-vertex graph in radius 1.10 uses only 3,131 (which also lies in a disk of radius 1.1025, so it replaces the 3,132-vertex graph as the row there); the checked proof for the 3,482-vertex graph in radius 1.0938 uses only 3,302 (which also lies in a disk of radius 1.0975, so it replaces the 3,420-vertex graph as the row there); the proof for the 2,278-vertex graph uses
 only 2,250. Each of these smaller graphs was then certified on its own like every other graph (logs
 `results/*_core_of_*_certify_cadical195_kissat404.txt`).
 
