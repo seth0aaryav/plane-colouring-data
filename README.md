@@ -5,7 +5,7 @@ Certified point files and code by Aaryav Seth (2026).
 **In short.** For disks of radius below 1.15, the smallest 5-chromatic unit-distance graph we know of before this
 work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
 5-chromatic unit-distance graphs with **1,788 to 7,097 vertices in open disks of radius 1.17 down to 1.08**: for
-example 2,136 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
+example 2,129 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
 G8168) has 8,168, and 7,097 vertices at radius 1.08, where it is the 31,171-vertex Polymath16 graph. Every claim can
 be re-checked from the published files with one command (see [Verify it yourself](#verify-it-yourself)).
 
@@ -21,7 +21,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | Open disk radius | Centre | Vertices | Edges | Point file |
 |---|---|---|---|---|
 | 117/100 = 1.17 | (0, 0) | **1,788** | 9,064 | `results/walk_1872_step_003_r1.1700_1788_points_core_of_1799.txt` |
-| 23/20 = 1.15 | (0, 0) | **2,136** | 11,060 | `results/disk115_2136_points_peeled_core_of_2172.txt` |
+| 23/20 = 1.15 | (0, 0) | **2,129** | 11,022 | `results/disk115_2129_points_core_of_2136.txt` |
 | 23/20 = 1.15 (Shukla's own disk; induced subgraph of his G8168) | (7/16, -1693/5000) | **3,981** | 20,098 | `results/g8168_3981_points.txt` |
 | 114/100 = 1.14 | (0, 0) | **2,250** | 11,720 | `results/walk_2172_step_001_r1.1400_2250_points_core_of_2278.txt` |
 | 1125/1000 = 1.125 | (0, 0) | **2,261** | 11,720 | `results/walk_1872_scout_step_003_r1.1250_2261_points_core_of_2292.txt` |
@@ -42,7 +42,8 @@ graph in a closed disk of radius 1. A graph in a disk also lies in every larger 
 Three rows come from cores of DRAT proofs checked by drat-trim: the proof for the 1,811-vertex graph (itself the core
 of the proof for a 1,851-vertex graph) uses only 1,799 of its vertices, and the checked proof for that 1,799-vertex graph
 uses only 1,788; the proof for the 2,172-vertex graph uses only
-2,138, two of which have only three neighbours there and are removed (2,136); the proof for the 2,278-vertex graph uses
+2,138, two of which have only three neighbours there and are removed (2,136), and the checked proof for that 2,136-vertex
+graph uses only 2,129; the proof for the 2,278-vertex graph uses
 only 2,250. Each of these smaller graphs was then certified on its own like every other graph (logs
 `results/*_core_of_*_certify_cadical195_kissat404.txt`).
 
@@ -113,7 +114,7 @@ One point per line, 16 integers `a_0 ... a_15`, with coordinates in Q(√3, √5
 
 ## Checking a graph
 
-    python -I tools/certify.py results/disk115_2136_points_peeled_core_of_2172.txt 0 0 23/20 --solvers cadical195 kissat404
+    python -I tools/certify.py results/disk115_2129_points_core_of_2136.txt 0 0 23/20 --solvers cadical195 kissat404
 
 `tools/certify.py` starts from the point file only: it checks that the points are distinct and strictly inside the
 open disk, finds all pairs at distance exactly 1, runs a fresh SAT solve per solver (each must report
