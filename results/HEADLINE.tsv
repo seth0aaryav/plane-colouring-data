@@ -1,5 +1,5 @@
 radius	centre_x	centre_y	points	edges	point_file	five_colouring
-117/100	0	0	1799	9120	results/walk_1872_step_003_r1.1700_1799_points_core_of_1811.txt	results/colourings5/walk_1872_step_003_r1.1700_1799_core_of_1811_5colouring.txt
+117/100	0	0	1788	9064	results/walk_1872_step_003_r1.1700_1788_points_core_of_1799.txt	results/colourings5/walk_1872_step_003_r1.1700_1788_core_of_1799_5colouring.txt
 23/20	0	0	2136	11060	results/disk115_2136_points_peeled_core_of_2172.txt	results/colourings5/disk115_2136_peeled_core_of_2172_5colouring.txt
 23/20	7/16	-1693/5000	3981	20098	results/g8168_3981_points.txt	results/colourings5/g8168_3981_5colouring.txt
 114/100	0	0	2250	11720	results/walk_2172_step_001_r1.1400_2250_points_core_of_2278.txt	results/colourings5/walk_2172_step_001_r1.1400_2250_core_of_2278_5colouring.txt
