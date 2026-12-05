@@ -23,7 +23,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 117/100 = 1.17 | (0, 0) | **1,788** | 9,064 | `results/walk_1872_step_003_r1.1700_1788_points_core_of_1799.txt` |
 | 23/20 = 1.15 | (0, 0) | **2,129** | 11,022 | `results/disk115_2129_points_core_of_2136.txt` |
 | 23/20 = 1.15 (Shukla's own disk; induced subgraph of his G8168) | (7/16, -1693/5000) | **3,981** | 20,098 | `results/g8168_3981_points.txt` |
-| 114/100 = 1.14 | (0, 0) | **2,250** | 11,720 | `results/walk_2172_step_001_r1.1400_2250_points_core_of_2278.txt` |
+| 114/100 = 1.14 | (0, 0) | **2,239** | 11,667 | `results/walk_2172_step_001_r1.1400_2239_points_core_of_2250.txt` |
 | 1125/1000 = 1.125 | (0, 0) | **2,261** | 11,720 | `results/walk_1872_scout_step_003_r1.1250_2261_points_core_of_2292.txt` |
 | 11125/10000 = 1.1125 | (0, 0) | **2,292** | 11,841 | `results/walk_1872_step_012_r1.1125_2292_points_core_of_2339.txt` |
 | 111/100 = 1.11 | (-4/1000, 1/100) | **2,669** | 14,104 | `results/disk111shift_2669_points_core_of_2730.txt` |
@@ -43,7 +43,7 @@ of the proof for a 1,851-vertex graph) uses only 1,799 of its vertices, and the 
 uses only 1,788; the proof for the 2,172-vertex graph uses only
 2,138, two of which have only three neighbours there and are removed (2,136), and the checked proof for that 2,136-vertex
 graph uses only 2,129; the checked proof for the 2,996-vertex graph in radius 1.105 uses only 2,951; the checked proof for the 3,205-vertex graph in radius 1.1025 uses only 3,132, and the checked proof for the 3,226-vertex graph in radius 1.10 uses only 3,131, and the checked proof for that 3,131-vertex graph uses only 3,085 (which also lies in a disk of radius 1.1025, so it replaces the 3,132-vertex graph as the row there); the checked proof for the 3,482-vertex graph in radius 1.0938 uses only 3,302, and the checked proof for that 3,302-vertex graph uses only 3,240 (which also lies in a disk of radius 1.0975, so it replaces the 3,420-vertex graph as the row there); the checked proof for the 3,550-vertex graph in radius 1.0926 uses only 3,417, and the checked proof for that 3,417-vertex graph uses only 3,354; the proof for the 2,278-vertex graph uses
-only 2,250. Each of these smaller graphs was then certified on its own like every other graph (logs
+only 2,250, and the checked proof for that 2,250-vertex graph uses only 2,239. Each of these smaller graphs was then certified on its own like every other graph (logs
 `results/*_core_of_*_certify_cadical195_kissat404.txt`).
 
 `results/` holds all graphs certified in this work (including intermediate ones), each with both solvers'
