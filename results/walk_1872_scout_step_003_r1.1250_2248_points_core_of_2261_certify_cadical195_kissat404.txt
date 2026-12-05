@@ -1,0 +1,10 @@
+points: 2248 (distinct) | edges: 11659 | min degree 4
+strictly inside the open disk, centre (0, 0), radius 11250/10000: True
+4-colourable according to cadical195: False   (3166s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 2248 points, in the disk
+points: 2248 (distinct) | edges: 11659 | min degree 4
+strictly inside the open disk, centre (0, 0), radius 11250/10000: True
+4-colourable according to kissat404: False   (1511s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 2248 points, in the disk
