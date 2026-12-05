@@ -20,7 +20,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 
 | Open disk radius | Centre | Vertices | Edges | Point file |
 |---|---|---|---|---|
-| 117/100 = 1.17 | (0, 0) | **1,788** | 9,064 | `results/walk_1872_step_003_r1.1700_1788_points_core_of_1799.txt` |
+| 117/100 = 1.17 | (0, 0) | **1,770** | 8,975 | `results/walk_1872_step_003_r1.1700_1770_points_core_of_1774.txt` |
 | 23/20 = 1.15 | (0, 0) | **2,129** | 11,022 | `results/disk115_2129_points_core_of_2136.txt` |
 | 23/20 = 1.15 (Shukla's own disk; induced subgraph of his G8168) | (7/16, -1693/5000) | **3,981** | 20,098 | `results/g8168_3981_points.txt` |
 | 114/100 = 1.14 | (0, 0) | **2,239** | 11,667 | `results/walk_2172_step_001_r1.1400_2239_points_core_of_2250.txt` |
@@ -40,7 +40,7 @@ graph in a closed disk of radius 1. A graph in a disk also lies in every larger 
 
 Every row whose point file is named `*_core_of_*` comes from the core of a DRAT proof checked by drat-trim. For example, the proof for the 1,811-vertex graph (itself the core
 of the proof for a 1,851-vertex graph) uses only 1,799 of its vertices, and the checked proof for that 1,799-vertex graph
-uses only 1,788; the proof for the 2,172-vertex graph uses only
+uses only 1,788, and checked proofs written by Kissat (for the formula with its vertices renumbered) reduce that 1,788-vertex graph further, through 1,778, 1,776 and 1,774 vertices, to 1,770; the proof for the 2,172-vertex graph uses only
 2,138, two of which have only three neighbours there and are removed (2,136), and the checked proof for that 2,136-vertex
 graph uses only 2,129; the checked proof for the 2,996-vertex graph in radius 1.105 uses only 2,951; the checked proof for the 3,205-vertex graph in radius 1.1025 uses only 3,132, and the checked proof for the 3,226-vertex graph in radius 1.10 uses only 3,131, and the checked proof for that 3,131-vertex graph uses only 3,085 (which also lies in a disk of radius 1.1025, so it replaces the 3,132-vertex graph as the row there); the checked proof for the 3,482-vertex graph in radius 1.0938 uses only 3,302, and the checked proof for that 3,302-vertex graph uses only 3,240 (which also lies in a disk of radius 1.0975, so it replaces the 3,420-vertex graph as the row there); the checked proof for the 3,550-vertex graph in radius 1.0926 uses only 3,417, and the checked proof for that 3,417-vertex graph uses only 3,354, and the checked proof for that 3,354-vertex graph uses only 3,342; the proof for the 2,278-vertex graph uses
 only 2,250, and the checked proof for that 2,250-vertex graph uses only 2,239. Each of these smaller graphs was then certified on its own like every other graph (logs
