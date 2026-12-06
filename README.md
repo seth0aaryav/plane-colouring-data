@@ -22,7 +22,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 |---|---|---|---|---|
 | 117/100 = 1.17 | (0, 0) | **1,770** | 8,975 | `results/walk_1872_step_003_r1.1700_1770_points_core_of_1774.txt` |
 | 23/20 = 1.15 | (0, 0) | **2,098** | 10,850 | `results/disk115_2098_points_core_of_2103.txt` |
-| 23/20 = 1.15 (Shukla's own disk; induced subgraph of his G8168) | (7/16, -1693/5000) | **3,945** | 19,905 | `results/g8168_3945_points_core_of_3981.txt` |
+| 23/20 = 1.15 (Shukla's own disk; induced subgraph of his G8168) | (7/16, -1693/5000) | **3,904** | 19,673 | `results/g8168_3904_points_core_of_3945.txt` |
 | 114/100 = 1.14 | (0, 0) | **2,202** | 11,465 | `results/walk_2172_step_001_r1.1400_2202_points_core_of_2209.txt` |
 | 1125/1000 = 1.125 | (0, 0) | **2,202** | 11,419 | `results/walk_1872_scout_step_003_r1.1250_2202_points_core_of_2208.txt` |
 | 11125/10000 = 1.1125 | (0, 0) | **2,236** | 11,552 | `results/walk_1872_step_012_r1.1125_2236_points_core_of_2242.txt` |
