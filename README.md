@@ -26,7 +26,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 114/100 = 1.14 | (0, 0) | **2,202** | 11,465 | `results/walk_2172_step_001_r1.1400_2202_points_core_of_2209.txt` |
 | 1125/1000 = 1.125 | (0, 0) | **2,202** | 11,419 | `results/walk_1872_scout_step_003_r1.1250_2202_points_core_of_2208.txt` |
 | 11125/10000 = 1.1125 | (0, 0) | **2,236** | 11,552 | `results/walk_1872_step_012_r1.1125_2236_points_core_of_2242.txt` |
-| 111/100 = 1.11 | (-4/1000, 1/100) | **2,669** | 14,104 | `results/disk111shift_2669_points_core_of_2730.txt` |
+| 111/100 = 1.11 | (-4/1000, 1/100) | **2,538** | 13,383 | `results/disk111shift_2538_points_core_of_2547.txt` |
 | 11075/10000 = 1.1075 | (-0.009, 0.014) | **2,726** | 14,452 | `results/walkshift_step_002_r1.1075_c-0.0090_0.0140_2726_points_core_of_2803.txt` |
 | 1105/1000 = 1.105 | (-0.012, 0.019) | **2,951** | 15,832 | `results/walkshift_step_003_r1.1050_c-0.0120_0.0190_2951_points_core_of_2996.txt` |
 | 110/100 = 1.10 | (-12/1000, 15/1000) | **2,895** | 15,506 | `results/disk110shift_2895_points_core_of_2921.txt` |
