@@ -24,7 +24,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 23/20 = 1.15 | (0, 0) | **2,098** | 10,850 | `results/disk115_2098_points_core_of_2103.txt` |
 | 23/20 = 1.15 (Shukla's own disk; induced subgraph of his G8168) | (7/16, -1693/5000) | **3,945** | 19,905 | `results/g8168_3945_points_core_of_3981.txt` |
 | 114/100 = 1.14 | (0, 0) | **2,202** | 11,465 | `results/walk_2172_step_001_r1.1400_2202_points_core_of_2209.txt` |
-| 1125/1000 = 1.125 | (0, 0) | **2,248** | 11,659 | `results/walk_1872_scout_step_003_r1.1250_2248_points_core_of_2261.txt` |
+| 1125/1000 = 1.125 | (0, 0) | **2,202** | 11,419 | `results/walk_1872_scout_step_003_r1.1250_2202_points_core_of_2208.txt` |
 | 11125/10000 = 1.1125 | (0, 0) | **2,292** | 11,841 | `results/walk_1872_step_012_r1.1125_2292_points_core_of_2339.txt` |
 | 111/100 = 1.11 | (-4/1000, 1/100) | **2,669** | 14,104 | `results/disk111shift_2669_points_core_of_2730.txt` |
 | 11075/10000 = 1.1075 | (-0.009, 0.014) | **2,726** | 14,452 | `results/walkshift_step_002_r1.1075_c-0.0090_0.0140_2726_points_core_of_2803.txt` |
