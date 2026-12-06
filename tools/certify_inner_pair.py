@@ -45,7 +45,7 @@ if os.path.exists(fg):
         r2 = s.solve()
     print(f"final generator: CaDiCaL {'UNSAT' if 's UNSATISFIABLE' in r1 else 'NOT UNSAT'}, Kissat {'UNSAT' if r2 is False else 'NOT UNSAT'}")
     if "--drat" in sys.argv:
-        r3 = subprocess.run([os.path.expanduser("~/Desktop/plane-colouring/third_party/bin/drat-trim"), fg,
+        r3 = subprocess.run([os.path.join(os.path.dirname(HERE), "third_party", "bin", "drat-trim"), fg,
                              os.path.join(d, "final_generator.drat")], capture_output=True, text=True).stdout
         print("drat-trim:", [l for l in r3.splitlines() if l.startswith("s ")])
 print("RESULT:", "all learned clauses re-checked by both solvers" if bad == 0 else f"{bad} clauses NOT confirmed")

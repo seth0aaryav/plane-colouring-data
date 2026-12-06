@@ -63,7 +63,7 @@ while time.time() - t0 < hours * 3600:
             k = s.solve()
         dr = os.path.join(out, "pooled.drat")
         r2 = subprocess.run(["/opt/homebrew/bin/cadical", "-q", f, dr], capture_output=True, text=True).stdout
-        r3 = subprocess.run([os.path.expanduser("~/Desktop/plane-colouring/third_party/bin/drat-trim"), f, dr],
+        r3 = subprocess.run([os.path.join(os.path.dirname(HERE), "third_party", "bin", "drat-trim"), f, dr],
                             capture_output=True, text=True).stdout
         ok = (k is False) and ("s UNSATISFIABLE" in r2) and ("s VERIFIED" in r3)
         print(f"{time.strftime('%H:%M:%S')} Kissat {'UNSAT' if k is False else k}; CaDiCaL with proof "

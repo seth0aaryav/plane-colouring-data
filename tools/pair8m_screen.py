@@ -16,7 +16,7 @@ Usage: python -I tools/pair8m_screen.py OUTDIR [--seconds 60] [--arc-slack 0.5]
 import argparse, math, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import pair_cegar as PC
-sys.path.insert(0, os.path.expanduser("~/Desktop/plane-colouring/structure"))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "structure"))
 import check_ring_rigidity as RR
 from check_lattice_colourings import lattices
 
