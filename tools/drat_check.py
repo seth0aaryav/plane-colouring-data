@@ -124,7 +124,7 @@ def main():
         print(f"core: {len(keep)} points ({len(alo)} 'has a colour' clauses, {len(fixed)} fixed-colour "
               f"clauses), {edges} edge clauses")
         if args.points:
-            lines = [l for l in open(args.points).read().splitlines() if l.strip()]
+            lines = [l for l in open(args.points).read().splitlines() if l.strip() and not l.lstrip().startswith("#")]   # comment lines are not points
             if keep and keep[-1] < len(lines):
                 out_points = os.path.join(args.proof_dir, base + "_core_points.txt")
                 with open(out_points, "w") as f:
