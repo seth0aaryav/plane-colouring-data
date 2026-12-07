@@ -4,9 +4,9 @@ Certified point files and code by Aaryav Seth (2026).
 
 **In short.** For disks of radius below 1.15, the smallest 5-chromatic unit-distance graph we know of before this
 work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
-5-chromatic unit-distance graphs with **1,788 to 7,097 vertices in open disks of radius 1.17 down to 1.08**: for
-example 2,129 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
-G8168) has 8,168, and 7,097 vertices at radius 1.08, where it is the 31,171-vertex Polymath16 graph. Every claim can
+5-chromatic unit-distance graphs with **1,770 to 5,287 vertices in open disks of radius 1.17 down to 1.075**: for
+example 2,098 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
+G8168) has 8,168, and 5,287 vertices at radius 1.075, where it is the 31,171-vertex Polymath16 graph. Every claim can
 be re-checked from the published files with one command (see [Verify it yourself](#verify-it-yourself)).
 
 ![Vertices against disk radius: this repository's certified graphs and earlier constructions](results/frontier.png)
@@ -36,6 +36,8 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 108/100 = 1.08 | (-0.0165, 0.013) | **5,287** | 30,542 | `results/disk1075_5287_points_core_of_6859.txt` |
 | 1075/1000 = 1.075 | (-0.0165, 0.013) | **5,287** | 30,542 | `results/disk1075_5287_points_core_of_6859.txt` |
 
+The rows with radius 1.08 and 1.075 are the same graph: it lies strictly inside both open disks about its centre.
+
 For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in open disks of radius 3/2, 5/4 and
 23/20; for every radius between 1 and 1.15 the smallest earlier example we know of is the 31,171-vertex Polymath16
 graph in a closed disk of radius 1. A graph in a disk also lies in every larger disk with the same centre.
@@ -56,13 +58,13 @@ logs (`*_cadical195.txt`, `*_kissat404.txt`); `results/FRONTIER.tsv` lists them.
     pip install "numpy>=2.0" "scipy>=1.11"
     python -I tools/verify_all.py --quick      # a few seconds
 
-checks, for all 14 graphs in the table: every data file against `CHECKSUMS.sha256`; in exact arithmetic, the number
+checks, for all 15 rows of the table: every data file against `CHECKSUMS.sha256`; in exact arithmetic, the number
 of points, the number of pairs at distance exactly 1, and that every point lies strictly inside the stated open disk;
 and that the stored 5-colouring is proper. Then
 
     pip install --pre -r requirements.txt
-    python -I tools/verify_all.py --graph 1    # adds CaDiCaL and Kissat on the 1,788-vertex graph (about 50 minutes)
-    python -I tools/verify_all.py --all        # all 14 graphs (many hours)
+    python -I tools/verify_all.py --graph 1    # adds CaDiCaL and Kissat on the 1,770-vertex graph (about 30 minutes)
+    python -I tools/verify_all.py --all        # all 15 rows (many hours)
 
 re-proves that no 4-colouring exists, with `tools/certify.py` starting from the point file alone.
 
@@ -115,13 +117,13 @@ One point per line, 16 integers `a_0 ... a_15`, with coordinates in Q(√3, √5
 
 ## Checking a graph
 
-    python -I tools/certify.py results/disk115_2129_points_core_of_2136.txt 0 0 23/20 --solvers cadical195 kissat404
+    python -I tools/certify.py results/disk115_2098_points_core_of_2103.txt 0 0 23/20 --solvers cadical195 kissat404
 
 `tools/certify.py` starts from the point file only: it checks that the points are distinct and strictly inside the
 open disk, finds all pairs at distance exactly 1, runs a fresh SAT solve per solver (each must report
 unsatisfiable), and finds and checks a 5-colouring. The centre and radius arguments are exact rationals, as in the
-table. On a laptop each solver took 11 to 48 minutes for the graphs with about 2,000 vertices and up to about five
-hours for the 7,097-vertex graph (the times are in the logs).
+table. On a laptop each solver took 11 to 48 minutes for the graphs with about 2,000 vertices, about an hour for the
+5,287-vertex graph and up to about five hours for the 7,097-vertex graph of an earlier table (the times are in the logs).
 `--cnf out.cnf` also writes the 4-colouring formula, to re-check with any other solver and proof checker.
 
 ## Requirements
