@@ -1,0 +1,14 @@
+# certificate of results/disk109_3900_points_core_of_3960.txt (copied from runs/table1_109w/CANDIDATE_disk109_3900_cadical195.txt and _kissat404.txt; tools/certify.py, two solvers)
+points: 3900 (distinct) | edges: 21893 | min degree 4
+strictly inside the open disk, centre (-15/1000, 16/1000), radius 109/100: True
+4-colourable according to cadical195: False   (3673s)
+every point is a point of CANDIDATE_disk109_4420_points.txt: True
+the parent's published 5-colouring is proper on this graph: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 3900 points, in the disk
+# second run (Kissat), from the same point file:
+points: 3900 (distinct) | edges: 21893 | min degree 4
+strictly inside the open disk, centre (-15/1000, 16/1000), radius 109/100: True
+4-colourable according to kissat404: False   (948s)
+every point is a point of CANDIDATE_disk109_4420_points.txt: True
+the parent's published 5-colouring is proper on this graph: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 3900 points, in the disk
