@@ -1,0 +1,12 @@
+# certificate of results/disk108_6866_points_core_of_17687.txt (copied from runs/table1_108/CANDIDATE_disk108_17687_kcs1_6866_points_cadical195.txt and _kissat404.txt; tools/certify.py, two solvers)
+points: 6866 (distinct) | edges: 37690 | min degree 4
+strictly inside the open disk, centre (4376726/10000000, -3379010/10000000), radius 108/100: True
+4-colourable according to cadical195: False   (25466s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 6866 points, in the disk
+# second run (Kissat), from the same point file:
+points: 6866 (distinct) | edges: 37690 | min degree 4
+strictly inside the open disk, centre (4376726/10000000, -3379010/10000000), radius 108/100: True
+4-colourable according to kissat404: False   (74024s)
+5-colouring found by SAT and checked proper: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 6866 points, in the disk
