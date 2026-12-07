@@ -33,7 +33,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 10938/10000 = 1.0938 | (-0.017, 0.018) | **3,010** | 16,102 | `results/walkshift_step_009_r1.0938_c-0.0170_0.0180_3010_points_core_of_3052.txt` |
 | 10926/10000 = 1.0926 | (-0.015, 0.016) | **3,095** | 16,566 | `results/walkshift3302_step_001_r1.0926_c-0.0150_0.0160_3095_points_core_of_3105.txt` |
 | 108/100 = 1.08 | (4376726/10^7, -3379010/10^7) | **7,097** | 39,090 | `results/disk108_7097_points.txt` |
-| 1075/1000 = 1.075 | (4376726/10^7, -3379010/10^7) | **17,549** | 101,714 | `results/disk1075_17549_points.txt` |
+| 1075/1000 = 1.075 | (4376726/10^7, -3379010/10^7) | **13,947** | 78,649 | `results/disk1075_13947_points_core_of_17549.txt` |
 
 For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in open disks of radius 3/2, 5/4 and
 23/20; for every radius between 1 and 1.15 the smallest earlier example we know of is the 31,171-vertex Polymath16
