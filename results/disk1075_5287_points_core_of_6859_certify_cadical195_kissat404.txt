@@ -1,0 +1,14 @@
+# certificate of results/disk1075_5287_points_core_of_6859.txt (copied from runs/lean/kc6859c_s1direct/CANDIDATE_cadical195.txt and _kissat404.txt; tools/certify.py, two solvers)
+points: 5287 (distinct) | edges: 30542 | min degree 4
+strictly inside the open disk, centre (-33/2000, 13/1000), radius 43/40: True
+4-colourable according to cadical195: False   (3627s)
+every point is a point of set_points.txt: True
+the parent's published 5-colouring is proper on this graph: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 5287 points, in the disk
+# second run (Kissat), from the same point file:
+points: 5287 (distinct) | edges: 30542 | min degree 4
+strictly inside the open disk, centre (-33/2000, 13/1000), radius 43/40: True
+4-colourable according to kissat404: False   (2814s)
+every point is a point of set_points.txt: True
+the parent's published 5-colouring is proper on this graph: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 5287 points, in the disk

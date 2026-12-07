@@ -13,4 +13,4 @@ radius	centre_x	centre_y	points	edges	point_file	five_colouring
 10926/10000	-150/10000	160/10000	3095	16566	results/walkshift3302_step_001_r1.0926_c-0.0150_0.0160_3095_points_core_of_3105.txt	results/colourings5/walkshift3302_step_001_r1.0926_c-0.0150_0.0160_3095_core_of_3105_5colouring.txt
 109/100	-15/1000	16/1000	3900	21893	results/disk109_3900_points_core_of_3960.txt	results/colourings5/disk109_3900_core_of_3960_5colouring.txt
 27/25	-23/2000	13/2000	6755	41493	results/leanwalk_r1.08_6755_points.txt	results/colourings5/leanwalk_r1.08_6755_5colouring.txt
-43/40	-33/2000	13/1000	6859	42119	results/leanwalk_r1.075_6859_points.txt	results/colourings5/leanwalk_r1.075_6859_5colouring.txt
+43/40	-33/2000	13/1000	5287	30542	results/disk1075_5287_points_core_of_6859.txt	results/colourings5/disk1075_5287_core_of_6859_5colouring.txt
