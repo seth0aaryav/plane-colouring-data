@@ -33,12 +33,12 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 10938/10000 = 1.0938 | (-0.017, 0.018) | **3,010** | 16,102 | `results/walkshift_step_009_r1.0938_c-0.0170_0.0180_3010_points_core_of_3052.txt` |
 | 10926/10000 = 1.0926 | (-0.015, 0.016) | **3,095** | 16,566 | `results/walkshift3302_step_001_r1.0926_c-0.0150_0.0160_3095_points_core_of_3105.txt` |
 | 109/100 = 1.09 | (-0.015, 0.016) | **3,900** | 21,893 | `results/disk109_3900_points_core_of_3960.txt` |
-| 108/100 = 1.08 | (-0.017, 0.0155) | **4,910** | 28,027 | `results/leanwalk_r1.0725_4910_points.txt` |
-| 1075/1000 = 1.075 | (-0.017, 0.0155) | **4,910** | 28,027 | `results/leanwalk_r1.0725_4910_points.txt` |
+| 108/100 = 1.08 | (-0.0165, 0.013) | **4,896** | 27,914 | `results/leanwalk_r1.075_4896_points.txt` |
+| 1075/1000 = 1.075 | (-0.0165, 0.013) | **4,896** | 27,914 | `results/leanwalk_r1.075_4896_points.txt` |
 | 10725/10000 = 1.0725 | (-0.017, 0.0155) | **4,910** | 28,027 | `results/leanwalk_r1.0725_4910_points.txt` |
 | 107/100 = 1.07 | (-0.0165, 0.013) | **5,687** | 33,026 | `results/disk107_5687_points_core_of_7253.txt` |
 
-The rows with radius 1.08, 1.075 and 1.0725 are the same graph: it lies strictly inside each of these open disks about its centre.
+The rows with radius 1.08 and 1.075 are the same graph: it lies strictly inside both open disks about its centre.
 
 For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in open disks of radius 3/2, 5/4 and
 23/20; for every radius between 1 and 1.15 the smallest earlier example we know of is the 31,171-vertex Polymath16
