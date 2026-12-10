@@ -112,6 +112,29 @@ def check_colourings(edges, selection):
     assert (a[mask] < BASE).all()
 
 
+def check_expansion(base):
+    extra = udg.load_points(HERE / "extra-32685.txt")
+    points = np.vstack((base, extra))
+    assert len(points) == len(set(map(tuple, points.tolist()))) == 32685
+    edges = geometry(points)
+    a, b = edges.T
+    parent = np.loadtxt(HERE / "graph-31997.colours", dtype=int)
+    current = np.loadtxt(HERE / "graph-32685.colours", dtype=int)
+    assert parent.shape == (31997,) and current.shape == (32685,)
+    assert set(parent) == set(current) == set(range(4))
+    assert len(edges) == 184680 and (current[a] != current[b]).all()
+    old = b < len(parent)
+    assert old.sum() == 180663 and (parent[a[old]] != parent[b[old]]).all()
+
+    # The added points are independent. Each sees all four old colours,
+    # so even adding just one forces a change to the parent colouring.
+    assert (a < len(parent)).all()
+    seen = np.zeros((len(current) - len(parent), 4), dtype=bool)
+    seen[b[~old] - len(parent), parent[a[~old]]] = True
+    assert seen.all()
+    print("Verified both four-colourings and all 688 individual obstructions.", flush=True)
+
+
 def bits(array):
     return int.from_bytes(np.packbits(array, bitorder="little").tobytes(), "little")
 
@@ -210,6 +233,7 @@ def main():
     selection = json.loads((HERE / "selection.json").read_text())
     check_colourings(edges, selection)
     print("Verified chromatic number four on 18,833, 18,847 and 32,472 vertices.", flush=True)
+    check_expansion(points[:BASE])
     check_minimum(families(edges), selection["extra"])
 
 

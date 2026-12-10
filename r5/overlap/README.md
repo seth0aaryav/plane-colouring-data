@@ -9,7 +9,9 @@ still has a four-colouring, supplied here.
 | --- | ---: | ---: | --- |
 | Base | 18,833 | 98,109 | 4 |
 | Base with the 14 blockers | 18,847 | 98,191 | 4 |
+| Expansion before adding 688 points | 31,997 | 180,663 | 4 |
 | Coloured subset of the pool | 32,472 | 184,994 | 4 |
+| Expansion with all 688 points | 32,685 | 184,680 | 4 |
 | Pool combined with a portion of 4H4 | 62,133 | 356,657 | Undetermined |
 
 All points lie strictly inside the open unit disk centred at
@@ -27,6 +29,22 @@ edges. It tests squared lengths exactly in the radical basis, checks the
 colourings and a seven-vertex Moser spindle, rebuilds the full incidence
 table and checks the 603 reachable nodes of the lower-bound certificate.
 The proof needs no SAT solver.
+
+## Extending the base graph to 32,685 vertices
+
+A separate expansion of the same 18,833-vertex base graph gives a
+31,997-vertex graph with [a four-colouring](graph-31997.colours).
+Each of the next 688 points has neighbours of all four colours in that
+assignment. Adding even one of them forces a change to the old colouring.
+The 688 points are mutually nonadjacent. A [different four-colouring](graph-32685.colours)
+works for the entire expanded graph, including all 688 points. The base
+graph contains the spindle, so both graphs require exactly four colours.
+
+To reconstruct the expansion, append [extra-32685.txt](extra-32685.txt)
+to the first 18,833 rows of [points-2592.txt](points-2592.txt). Both use
+denominator 2592. Take the first 31,997 rows for the smaller graph.
+Both colouring files follow this vertex order. The minimum-cover result
+below uses the original candidate pool.
 
 ## What the 14 points block
 

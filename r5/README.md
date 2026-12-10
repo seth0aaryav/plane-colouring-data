@@ -150,4 +150,4 @@ radius below 217/200 that is not 4-colourable. Re-run:
 ## Overlapping point sets in the open disk
 
 The [overlap data and checker](overlap/README.md) give a 62,133-point test graph,
-three certified four-chromatic subgraphs and a minimum cover of 108 colouring families.
+five certified four-chromatic graphs and a minimum cover of 108 colouring families.
