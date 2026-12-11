@@ -4,9 +4,9 @@ Certified point files and code by Aaryav Seth (2026).
 
 **In short.** For disks of radius below 1.15, the smallest 5-chromatic unit-distance graph we know of before this
 work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
-5-chromatic unit-distance graphs with **1,770 to 8,102 vertices in open disks of radius 1.17 down to 1.055**: for
+5-chromatic unit-distance graphs with **1,770 to 8,450 vertices in open disks of radius 1.17 down to 1.05**: for
 example 2,098 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
-G8168) has 8,168, and 8,102 vertices at radius 1.055, where it is the 31,171-vertex Polymath16 graph. Every claim can
+G8168) has 8,168, and 8,450 vertices at radius 1.05, where it is the 31,171-vertex Polymath16 graph. Every claim can
 be re-checked from the published files with one command (see [Verify it yourself](#verify-it-yourself)).
 
 ![Vertices against disk radius: this repository's certified graphs and earlier constructions](results/frontier.png)
@@ -40,6 +40,7 @@ form, with exact centres and radii: `results/HEADLINE.tsv`.
 | 1065/1000 = 1.065 | (-0.0165, 0.013) | **7,533** | 44,714 | `results/leanwalk_r1.065_7533_points.txt` |
 | 106/100 = 1.06 | (-0.0185, 0.01725) | **7,829** | 46,786 | `results/leanwalk_r1.06_7829_points.txt` |
 | 1055/1000 = 1.055 | (-0.02475, 0.018) | **8,102** | 48,779 | `results/leanwalk_r1.055_8102_points.txt` |
+| 105/100 = 1.05 | (-0.0315, 0.015) | **8,450** | 51,128 | `results/leanwalk_r1.05_8450_points.txt` |
 
 The rows with radius 1.08, 1.075 and 1.0725 are the same graph: it lies strictly inside each of these open disks about its centre.
 
@@ -63,13 +64,13 @@ logs (`*_cadical195.txt`, `*_kissat404.txt`); `results/FRONTIER.tsv` lists them.
     pip install "numpy>=2.0" "scipy>=1.11"
     python -I tools/verify_all.py --quick      # a few seconds
 
-checks, for all 20 rows of the table: every data file against `CHECKSUMS.sha256`; in exact arithmetic, the number
+checks, for all 21 rows of the table: every data file against `CHECKSUMS.sha256`; in exact arithmetic, the number
 of points, the number of pairs at distance exactly 1, and that every point lies strictly inside the stated open disk;
 and that the stored 5-colouring is proper. Then
 
     pip install --pre -r requirements.txt
     python -I tools/verify_all.py --graph 1    # adds CaDiCaL and Kissat on the 1,770-vertex graph (about 30 minutes)
-    python -I tools/verify_all.py --all        # all 20 rows (many hours)
+    python -I tools/verify_all.py --all        # all 21 rows (many hours)
 
 re-proves that no 4-colouring exists, with `tools/certify.py` starting from the point file alone.
 
