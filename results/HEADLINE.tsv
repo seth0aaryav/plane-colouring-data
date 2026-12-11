@@ -18,3 +18,4 @@ radius	centre_x	centre_y	points	edges	point_file	five_colouring
 107/100	-33/2000	13/1000	5431	31309	results/leanwalk_r1.07_5431_points.txt	results/colourings5/leanwalk_r1.07_5431_5colouring.txt
 213/200	-33/2000	13/1000	7533	44714	results/leanwalk_r1.065_7533_points.txt	results/colourings5/leanwalk_r1.065_7533_5colouring.txt
 53/50	-37/2000	69/4000	7829	46786	results/leanwalk_r1.06_7829_points.txt	results/colourings5/leanwalk_r1.06_7829_5colouring.txt
+211/200	-99/4000	9/500	8102	48779	results/leanwalk_r1.055_8102_points.txt	results/colourings5/leanwalk_r1.055_8102_5colouring.txt
