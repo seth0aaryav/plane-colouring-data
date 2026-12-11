@@ -18,6 +18,6 @@ Open
 ----
 - r5 < 1: four exact candidate sets strictly inside a disk of radius 0.999995 (results/r5_open_candidates/), undecided
   when published.
-  Update: the two sets about pool point 1361 are 4-colourable (checked colourings in that folder, STATUS_UPDATE_2026-12-12.txt);
-  the two about pool point 913 remain undecided.
+  Update: K6_1361, K2_1361 and K2_913 are 4-colourable (checked colourings in that folder, STATUS_UPDATE_2026-12-12.txt);
+  K6_913 (34,399 points) remains undecided.
 - Radius 1.035 and 1.04: refutations of the corresponding sets were still running.

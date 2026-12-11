@@ -1,13 +1,16 @@
 Status update, 12 December 2026 (results/r5_open_candidates/)
 =============================================================
 
-Two of the four candidate sets are 4-colourable, so they do not show r5 < 1:
+Three of the four candidate sets are 4-colourable, so they do not show r5 < 1:
 
   r5_candidate_K6_1361_points.txt  (33,463 points)  4-colourable: r5_candidate_K6_1361_4colouring.txt
   r5_candidate_K2_1361_points.txt  (15,771 points)  4-colourable: r5_candidate_K2_1361_4colouring.txt
+  r5_candidate_K2_913_points.txt   (16,195 points)  4-colourable: r5_candidate_K2_913_4colouring.txt
 
 Each colouring gives one colour 0-3 per point, in the order of the point file, and was checked on every unit-distance pair
-of its set: 214,179 pairs for K6_1361 and 95,918 for K2_1361, recomputed from the exact points (tools/udg.py, unit_edges).
-The K2 colouring is the restriction of the K6 colouring (K2_1361 is a subset of K6_1361).
+of its set: 214,179 pairs for K6_1361, 95,918 for K2_1361 and 100,197 for K2_913, recomputed from the exact points
+(tools/udg.py, unit_edges).
+The K2_1361 colouring is the restriction of the K6_1361 colouring (K2_1361 is a subset of K6_1361); the K2_913 colouring
+was found directly by a SAT solver.
 
-Still undecided: r5_candidate_K6_913_points.txt and r5_candidate_K2_913_points.txt (solvers running; no verdict yet).
+Still undecided: r5_candidate_K6_913_points.txt (34,399 points; solvers running; no verdict yet).
