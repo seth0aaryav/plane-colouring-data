@@ -27,8 +27,8 @@ Each set lies strictly inside the open disk of radius 199999/200000 = 0.999995 a
 
 Status
 ------
-UPDATE 12 Dec 2026: K6_1361, K2_1361 and K2_913 are 4-colourable (STATUS_UPDATE_2026-12-12.txt, checked colourings in this
-folder); K6_913 remains undecided.
+UPDATE 12 Dec 2026: all four sets are 4-colourable (STATUS_UPDATE_2026-12-12.txt, checked colourings in this folder), so
+none of them shows r5 < 1.
 UNDECIDED when these files were published: SAT solvers (Kissat, CaDiCaL; for the 6-copy sets also with the symmetry breaking
 of BreakID) were still running on all four. Two facts are known:
 - Neither 6-copy set has a 4-colouring col with col(rho y) = sigma(col y) for all y, where rho is the 60-degree rotation
