@@ -1,0 +1,16 @@
+{
+  "vertices": 122011,
+  "unit_edges": 704036,
+  "independent_geometry": "PASS",
+  "five_colour_conflicts": 0,
+  "classes": [
+    32275,
+    29906,
+    29906,
+    29906,
+    18
+  ],
+  "squared_radius_upper_bound": "21028590750012313194433032954740516888752537/21028802277066051895548510133341388800000000",
+  "reflection_cross_edges": 18,
+  "witness_sha256": "9989b0d4e1b81bcc97229bf59916b6a68a11bb11cbf58791e43243d67a630abe"
+}
