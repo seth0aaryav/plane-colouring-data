@@ -8,7 +8,7 @@ different seed colouring (so a different far region and different phases), its o
 pool, and the shared refill directory; (3) wait. A worker's FORCED (open-gadget solve UNSAT, or an empty core) is
 re-proved at once by tools/far_certify.py with Kissat on exactly the clauses that worker used, and the driver stops; a
 worker's SAT answer (a colouring of open 4H4 + W_A, checked on the complete graph by far_cores itself) would mean W_A does
-NOT force the pair, and the driver stops too. Nothing here is claimed before the second solver agrees.
+NOT force the pair, and the driver stops too. A FORCED answer counts only once the second solver agrees.
 Usage: python -I tools/wa_driver.py [--workers 7] [--round-minutes 30]
 """
 import argparse, glob, os, re, subprocess, sys, time

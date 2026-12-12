@@ -292,17 +292,17 @@ if __name__ == "__main__":
     if rev:
         sys.argv.remove("--reverse-pool")
     if shard and not SKIPFULL[0] and "wa_drive" in (sys.argv[1] if len(sys.argv) > 1 else ""):
-        try:                                         # A/B switch from the round plan (tools/wa_autopilot.py)
+        try:                                         # A/B switch from the round plan (next_round.json)
             import json
             cfg0 = json.load(open(os.path.join(os.path.dirname(HERE), "runs/mono/wa_drive/next_round.json")))
             pw = cfg0.get("per_worker") or []
-            # a worker beyond the plan's list (autopilot top-up) takes the plan's "defaults"
+            # a worker beyond the plan's list (a top-up worker) takes the plan's "defaults"
             me0 = pw[shard[0]] if shard[0] < len(pw) and isinstance(pw[shard[0]], dict) else (cfg0.get("defaults") or {})
             SKIPFULL[0] = me0.get("skip_full") is True
         except Exception:
             pass
     if not CUBES[0] and "wa_drive" in (sys.argv[1] if len(sys.argv) > 1 else ""):
-        try:                                         # cube mode switched on by the round plan (tools/wa_autopilot.py)
+        try:                                         # cube mode switched on by the round plan (next_round.json)
             import json
             cfg = json.load(open(os.path.join(os.path.dirname(HERE), "runs/mono/wa_drive/next_round.json")))
             cd, pw = cfg.get("cubes"), cfg.get("per_worker") or []

@@ -85,7 +85,7 @@ def main():
                  else "Refuted in some pairs."),
               f"**C4. Proof cores prefer high-degree points.** Higher survival for degree at or above the median in {hideg} of {len(ev)} pairs. "
               + ("Supported in every pair." if hideg == len(ev) else "Not universal."), "",
-              ("What this means: the proof uses the whole disk evenly - there is no small interior 'kernel' with a boundary that is only scaffolding. "
+              ("Interpretation: the proof uses the whole disk evenly - there is no small interior 'kernel' with a boundary that is only scaffolding. "
                "This agrees with the earlier findings that no pair of points is forced in any cluster and that the obstruction is invisible to pairwise "
                "constraints across cuts: these obstructions are global. Practical consequence: trimming or rebuilding only the boundary band is not expected "
                "to shrink the radius cheaply; the boundary points are as essential as the rest." if inner_more == 0 else
