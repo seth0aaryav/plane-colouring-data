@@ -158,3 +158,11 @@ The [122,011-vertex graph and six proof certificates](mirror/README.md) show
 that three rounds of component swaps from the given 4-colouring of each
 half cannot yield a proper 4-colouring of the union. Its chromatic number
 is either four or five.
+
+## Disk restrictions and a rotational extension
+
+The [disk certificates and checker](disk-certificates/README.md) prove
+that every closed disk of radius 1.00773414 cuts out a four-colourable
+subgraph of the 8,450-point example, for every choice of centre.
+They also certify a 52,899-vertex four-chromatic graph inside the open
+unit disk. Its 54,457-vertex rotational closure needs four or five colours.
