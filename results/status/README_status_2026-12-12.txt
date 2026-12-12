@@ -19,4 +19,5 @@ Open
 - r5 < 1: four exact candidate sets strictly inside a disk of radius 0.999995 (results/r5_open_candidates/), undecided
   when published.
   Update: all four are 4-colourable (checked colourings in that folder, STATUS_UPDATE_2026-12-12.txt), so none shows r5 < 1.
-- Radius 1.035 and 1.04: refutations of the corresponding sets were still running.
+- Radius 1.035 and 1.04: the refutation runs on the corresponding sets were stopped on 12 Dec 2026 without a verdict;
+  both stay undecided.
