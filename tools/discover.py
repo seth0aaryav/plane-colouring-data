@@ -1,5 +1,5 @@
 """
-Mathematical discovery module: state conjectures about certified 5-chromatic graphs and test them on the data.
+Descriptive statistics of certified graphs: state conjectures about certified 5-chromatic graphs and test them on the data.
 
 For every certified graph: its smallest enclosing circle (radius, the 2 or 3 support points and the largest angular
 gap between them), and how its points spread over the disk. For every parent -> proof-core pair (the core is the

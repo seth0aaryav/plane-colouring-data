@@ -1,5 +1,5 @@
 """
-Core rigidity of Parts' open gadget (30 Nov 2026; companion of tools/wa_flip_core.py).
+Core rigidity of Parts' open gadget (companion of tools/wa_flip_core.py).
 
 K(rho) = the points of open 4H4 at distance <= rho from the centre (centre excluded). For a prime w in {P, P'}, c in
 F_4*, and a permutation s of the colours, K is (w, c, s)-FLIP if on every component C of the residue-c subgraph of open
@@ -141,10 +141,10 @@ def main():
                "no separating colouring of W_A is non-flip on K(rho)")
         say(f"RESULT mode {a.mode} {tag}: UNSAT ({dt:.0f}s, {a.solver}) - {msg} (one-solver claim)")
         if True:                                           # both modes: a decisive half of the W_A decomposition
-            with open(os.path.join(ROOT, "runs", "BIG_EVENTS.log"), "a") as f:
+            with open(os.path.join(ROOT, "runs", "findings.log"), "a") as f:
                 f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} BIG wa_core_rigidity: mode {a.mode} {tag} UNSAT by "
                         f"{a.solver} ({msg}); with wa_flip_core UNSAT at the same rho this would prove W_A forced - "
-                        f"re-prove with the other solver and drat-trim before any claim\n")
+                        f"re-prove with the other solver and drat-trim before use\n")
         return
     col = [next(y for y in range(4) if x(v, y) in mdl) for v in range(m)]
     bad = sum(1 for i, j in E if col[i] == col[j])
@@ -153,7 +153,7 @@ def main():
         f"{len(hits)} of 144 triples (must be 0)" + (f"; pair separated: {col[PC.Z0] != col[PC.Z1]}" if a.mode == "wa" else ""))
     np.save(os.path.join(a.out, f"{a.mode}_{tag.replace(' ', '')}_colouring.npy"), np.array(col, dtype=np.int8))
     if a.mode == "wa" and bad == 0 and not hits and col[PC.Z0] != col[PC.Z1]:
-        with open(os.path.join(ROOT, "runs", "BIG_EVENTS.log"), "a") as f:
+        with open(os.path.join(ROOT, "runs", "findings.log"), "a") as f:
             f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} BIG wa_core_rigidity: SEPARATING colouring of open 4H4 + W_A "
                     f"(non-flip core {tag}) - W_A would NOT force; check on the complete graph next\n")
 

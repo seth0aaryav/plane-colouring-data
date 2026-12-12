@@ -1,5 +1,5 @@
 """
-Screen the only pairs that a part of Parts' lattice can force (1 Dec 2026).
+Screen the only pairs that a part of Parts' lattice can force.
 
 By the classification of the 4-colourings of M (structure/: the forced-pair corollary), a finite subgraph of M can force two points to
 share a colour only if their difference lies in 8M: otherwise a global flip colouring separates them, and it restricts
@@ -7,9 +7,9 @@ to a proper colouring of the subgraph. So for the open gadget O plus a window W 
 forced pair (0, y) with 1/2 <= |y| < 1 are the points of 8M inside the open unit disk.
 
 For each candidate y and each window W (the circle points in a half-open arc of length A < pi - alpha, where
-2|y| sin(alpha/2) = 1, so that Lemma halfplane applies to the pair (0, y)), the formula "O u W properly 4-coloured,
+2|y| sin(alpha/2) = 1, so that the half-plane shift argument (tools/arc_shift_test.py) applies to the pair (0, y)), the formula "O u W properly 4-coloured,
 colour(0) = 0, colour(w0) = 1 for the first w0 in W, colour(y) != 0" is given to CaDiCaL with a time limit.
-SAT: W does not force (0, y). UNSAT: (0, y) is FORCED by O u W - re-check with Kissat and a DRAT proof before believing it.
+SAT: W does not force (0, y). UNSAT: (0, y) is FORCED by O u W - re-check with Kissat and a DRAT proof before use.
 
 Usage: python -I tools/pair8m_screen.py OUTDIR [--seconds 60] [--arc-slack 0.5]
 """

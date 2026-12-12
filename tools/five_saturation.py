@@ -1,5 +1,5 @@
 """
-Pairs forced EQUAL in every 5-colouring of a 5-chromatic unit-distance graph (30 Nov 2026, the correctly posed route
+Pairs forced EQUAL in every 5-colouring of a 5-chromatic unit-distance graph (a route
 to an explicit 6-chromatic unit-distance graph).
 
 If a and b, at distance d >= 1/2 (d != 1), get the same colour in EVERY 5-colouring of a unit-distance graph G, then G
@@ -15,7 +15,7 @@ Step 2, for each pair of saturated vertices at distance >= 1/2 that are not adja
 colour(b) = 1? UNSAT = the pair is FORCED according to CaDiCaL - a one-solver claim, written out as a DIMACS file to be
 re-proved by Kissat and drat-trim; the distance is then checked exactly.
 Edges are exact (tools/udg.py). Writes OUTDIR/<name>_saturated.txt and log lines; a FORCED pair also goes to
-runs/BIG_EVENTS.log.
+runs/findings.log.
 Usage: python -I tools/five_saturation.py OUTDIR POINTS [POINTS ...]
 """
 import os, sys, time
@@ -33,7 +33,7 @@ def say(m):
 
 
 def big(m):
-    with open(os.path.join(ROOT, "runs", "BIG_EVENTS.log"), "a") as f:
+    with open(os.path.join(ROOT, "runs", "findings.log"), "a") as f:
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} BIG five_saturation: {m}\n")
 
 
@@ -66,7 +66,7 @@ def screen(out, path):
             pairs += 1
             if not sv.solve(assumptions=[x(a, 0), x(b, 1)]):
                 forced += 1
-                say(f"{name}: PAIR ({a}, {b}) at distance {d:.9f} FORCED equal according to CaDiCaL - certify before any claim")
+                say(f"{name}: PAIR ({a}, {b}) at distance {d:.9f} FORCED equal according to CaDiCaL - confirm with the second solver and drat-trim")
                 cnf = os.path.join(out, f"{name}_pair_{a}_{b}.cnf")
                 with open(cnf, "w") as f:
                     f.write(f"p cnf {K * n} {len(cls) + 2}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in cls))

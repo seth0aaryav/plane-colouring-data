@@ -1,9 +1,9 @@
-# Four-colourings and a minimum cover in the open unit disk
+# 4-colourings and a minimum cover in the open unit disk
 
-Fourteen extra points block 108 specified families of four-colourings
+Fourteen extra points block 108 specified families of 4-colourings
 of an 18,833-vertex graph. This is the minimum within a pool of 13,646
 candidates under the individual blocking rule below. The enlarged graph
-still has a four-colouring, supplied here.
+still has a 4-colouring, supplied here.
 
 | Graph | Vertices | Unit edges | Chromatic number |
 | --- | ---: | ---: | --- |
@@ -16,7 +16,7 @@ still has a four-colouring, supplied here.
 
 All points lie strictly inside the open unit disk centred at
 $(-139/4000,-53/4000)$. The combined graph is a test case for the
-five-colour question. The results here leave the bound on $r_5$ open.
+five-colour question. The results here leave the bound on r5 open.
 
 ## Reproduce the checks
 
@@ -33,10 +33,10 @@ The proof needs no SAT solver.
 ## Extending the base graph to 32,685 vertices
 
 A separate expansion of the same 18,833-vertex base graph gives a
-31,997-vertex graph with [a four-colouring](graph-31997.colours).
+31,997-vertex graph with [a 4-colouring](graph-31997.colours).
 Each of the next 688 points has neighbours of all four colours in that
 assignment. Adding even one of them forces a change to the old colouring.
-The 688 points are mutually nonadjacent. A [different four-colouring](graph-32685.colours)
+The 688 points are mutually nonadjacent. A [different 4-colouring](graph-32685.colours)
 works for the entire expanded graph, including all 688 points. The base
 graph contains the spindle, so both graphs require exactly four colours.
 

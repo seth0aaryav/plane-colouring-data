@@ -148,7 +148,7 @@ def main():
     rad = float(max(np.hypot(*(G - c1).T).max(), np.hypot(*(G - c2).T).max()))
     log(f"plain gadget 4-colourable: {plain}; max distance to the lens centres {rad:.6f}")
     log(f"RESULT: {n} points -> {'FORCED-' + a.mode.upper() + ' GADGET' if plain else 'GADGET ITSELF NOT 4-COLOURABLE'} in lens T={a.T} R={a.R} "
-        f"- verify independently (both solvers, drat_check, union check) before any claim")
+        f"- verify independently (both solvers, drat_check, union check) before use")
 
 
 if __name__ == "__main__":

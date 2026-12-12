@@ -7,7 +7,7 @@ meet every B_i (hitting sets). Loop: take the smallest candidates; for each, loo
 (open 4H4 + S) with CaDiCaL, warm-started from known colourings; a colouring found is checked on every clause here,
 then re-checked on the complete unit-distance graph by tools/check_mono_colouring.py, and its own blocked set B_new
 (with its addable extension, also verified) joins the family, which usually kills many candidates at once.
-UNSAT for some S = S FORCES the pair (re-prove with both solvers before believing it). If S lies in an open
+UNSAT for some S = S FORCES the pair (re-prove with both solvers before use). If S lies in an open
 half-plane, a forcing S gives r5 < 1 by the shift argument.
 Usage: python -I tools/pair_cegar.py OUTDIR EXT_DIR [--workers 3] [--budget 2000000] [--minutes 100]
        (EXT_DIR holds verified ext_*_points.txt / ext_*_colouring.txt from tools/hitting_bound.py)

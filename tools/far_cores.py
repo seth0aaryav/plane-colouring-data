@@ -210,7 +210,7 @@ def main():
         log(f"RESULT: {a.name}: " + ("NOT forced (colouring verified on the complete graph)" if ok else "colouring FAILED the complete-graph check"))
     elif verdict == "FORCED":
         log(f"RESULT: {a.name}: FORCED according to the CaDiCaL CEGAR ({st['iterations']} implied blocking clauses in "
-            f"{a.name}_blocking.cnf) - must be re-proved independently (Kissat) before any claim")
+            f"{a.name}_blocking.cnf) - must be re-proved independently (Kissat) before use")
     else:
         log(f"RESULT: {a.name}: undecided after {a.minutes} min")
 

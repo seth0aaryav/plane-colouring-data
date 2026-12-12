@@ -1,5 +1,5 @@
 """
-Is the pair (8/9, 0) ~ y_A (distance 0.449, both in 8M) forced by a sub-gadget of the open gadget O?  (1 Dec 2026)
+Is the pair (8/9, 0) ~ y_A (distance 0.449, both in 8M) forced by a sub-gadget of the open gadget O? 
 Sub-gadget: the points of O within distance rho of a centre point (default: the midpoint of the pair). Writes the formula
 "properly 4-coloured, colour(8/9) = 0, colour(y_A) != 0" and runs CaDiCaL with a time limit. SAT: not forced by that
 sub-gadget (model checked by the caller if needed). UNSAT: forced - re-check with Kissat and a DRAT proof.

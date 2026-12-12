@@ -1,5 +1,5 @@
 """
-Joint union of the two copies of Parts' gadget used for r5 < 1 (1 Dec 2026).
+Joint union of the two copies of Parts' gadget used for r5 < 1.
 
 Copy 1: open 4H4 (pair_cegar.PC.O) and its 54 circle points (PC.SPOKES), 8 integers per point over 2592:
 x = (x1 + x3 sqrt3 + x11 sqrt11 + x33 sqrt33)/2592, y likewise. Copy 2: the mirror image rotated by theta,

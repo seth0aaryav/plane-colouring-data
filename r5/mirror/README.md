@@ -4,9 +4,9 @@ This unit-distance graph has **122,011 vertices and 704,036 edges** strictly ins
 
 ## What the six certificates prove
 
-Start with the four-colouring on the first 61,006 vertices of `five.colours`. A round partitions the four colours into two pairs. For each pair, take the subgraph induced by its colours and swap those colours on any selection of connected components. The pairing can change between rounds. Global permutations of colour names are free.
+Start with the 4-colouring on the first 61,006 vertices of `five.colours`. A round partitions the four colours into two pairs. For each pair, take the subgraph induced by its colours and swap those colours on any selection of connected components. The pairing can change between rounds. Global permutations of colour names are free.
 
-**After at most three rounds, all 18 connecting vertices on this half still have the colour of the origin.** The result also applies to its reflected copy. The two halves share the origin, so applying up to three rounds on each half leaves every connecting edge monochromatic. If a proper four-colouring of the whole graph exists and one half is obtainable in three rounds, all 18 connecting vertices on the other half must differ from the origin.
+**After at most three rounds, all 18 connecting vertices on this half still have the colour of the origin.** The result also applies to its reflected copy. The two halves share the origin, so applying up to three rounds on each half leaves every connecting edge monochromatic. If a proper 4-colouring of the whole graph exists and one half is obtainable in three rounds, all 18 connecting vertices on the other half must differ from the origin.
 
 ## Geometry
 
@@ -22,7 +22,7 @@ The colour after that round is the pair (A,B). A new pairing retains B or A XOR 
 
 All connecting vertices lie in the same part of the origin's component in M(A) for each initial pairing, so their B bits agree with the origin. For each pairing the depth-two certificate rules out a differing C bit at any connecting vertex. The depth-three certificate does the same for D. Each adjacent pair of bits must distinguish the endpoints of every edge. Four clauses exclude the four possible ways the two bits can both agree across an edge. A final clause requires some connecting vertex to differ in the last bit.
 
-**Odd-cycle consequence.** For a proper four-colouring of one half that separates any connecting vertex from the origin, choose any pairing C of that colouring and any starting pairing A. The union of M(A) and M(C) must contain an odd cycle. Otherwise a bipartition B of the union would give valid pairs (A,B), (B,C) and (C,D), with D completing the target colouring. This contradicts the certificates. All nine choices must therefore give odd cycles on at least one half of any full four-colouring.
+**Odd-cycle consequence.** For a proper 4-colouring of one half that separates any connecting vertex from the origin, choose any pairing C of that colouring and any starting pairing A. The union of M(A) and M(C) must contain an odd cycle. Otherwise a bipartition B of the union would give valid pairs (A,B), (B,C) and (C,D), with D completing the target colouring. This contradicts the certificates. All nine choices must therefore give odd cycles on at least one half of any full 4-colouring.
 
 ## Verification
 
@@ -33,4 +33,4 @@ python -I r5/mirror/audit.py
 python -I r5/mirror/layers/audit.py
 ```
 
-The first command checks the exact placement, enumerates all unit edges using interval bounds and radical arithmetic, and verifies the five-colouring. The second checks the spindle and reconstructs the three starting partitions. It validates each compact core clause against the graph and checks every retained lemma by reverse unit propagation with Glucose. The six cores and proofs were extracted with DRAT-trim from CaDiCaL refutations. The hashes in `layers/audit.json` refer to decompressed data. The repository checksums cover the compressed files as stored.
+The first command checks the exact placement, enumerates all unit edges using interval bounds and radical arithmetic, and verifies the 5-colouring. The second checks the spindle and reconstructs the three starting partitions. It validates each compact core clause against the graph and checks every retained lemma by reverse unit propagation with Glucose. The six cores and proofs were extracted with drat-trim from CaDiCaL refutations. The hashes in `layers/audit.json` refer to decompressed data. The repository checksums cover the compressed files as stored.

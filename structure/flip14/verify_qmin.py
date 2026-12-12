@@ -1,8 +1,8 @@
-"""Independent checks of a minimal flip set Q' for a window (2 Dec 2026), as for the 16-point flip set:
+"""Independent checks of a minimal flip set Q' for a window, as for the 16-point flip set:
 (1) the formula with flip clauses on Q' only (no switches) is UNSAT for CaDiCaL (binary, DRAT proof checked by
 drat-trim) and for Kissat; (2) for every v in Q', the formula with flip clauses on Q' minus {v} is SAT for Kissat, and the
-model is checked on every clause. Run from the lab copy (tools/flip_hyp_min.py builds the formulas).
-Usage: python -I verify_qmin.py LABROOT OUTDIR --angles a,b,... --q i,j,k,..."""
+model is checked on every clause. ROOT is a checkout of this repository (tools/flip_hyp_min.py builds the formulas).
+Usage: python -I verify_qmin.py ROOT OUTDIR --angles a,b,... --q i,j,k,..."""
 import argparse, os, subprocess, sys, time
 ap = argparse.ArgumentParser(); ap.add_argument("lab"); ap.add_argument("out"); ap.add_argument("--angles", required=True); ap.add_argument("--q", required=True)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)

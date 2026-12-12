@@ -1,5 +1,5 @@
 """
-Local rigidity of Parts' gadget (30 Nov 2026, step 1 of a proof route for flip completeness).
+Local rigidity of Parts' gadget (step 1 of a proof route for flip completeness).
 
 LOCAL ARITHMETICITY at a point z: the colours of z's neighbours z+u depend only on the residue rho_w(u) of the
 direction u modulo a prime w above 2 (for w = P or w = P'); same-residue neighbours are never adjacent, so this is a

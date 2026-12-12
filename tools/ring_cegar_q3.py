@@ -1,21 +1,21 @@
 """
-ring_cegar_q3.py (1 Dec 2026): ring_cegar_q2 plus the symmetry break "colour 3 banned at w" (w = the first neighbour
+ring_cegar_q3.py: a variant of tools/ring_cegar_wa.py with NOTFLIP on Q* (--notflip-file), plus the symmetry break "colour 3 banned at w" (w = the first neighbour
 of (8/9,0) in PC.EDGES order, exactly as tools/far_cores.py) and --share-ban: DIMACS clause files implied by WF(S) AND
 (w not 3) (the W_A clause pool), imported WITHOUT colour renaming. Sound: B2(S) is invariant under swapping colours 2
 and 3, so B2(S) AND (w not 3) is unsatisfiable iff B2(S) is; clauses implied by WF(S) stay implied after adding the unit.
-ring_cegar_q2.py (1 Dec 2026): tools/ring_cegar_wa.py with NOTFLIP on the small set Q* (--notflip-file) instead of on all
+the NOTFLIP variant.py: tools/ring_cegar_wa.py with NOTFLIP on the small set Q* (--notflip-file) instead of on all
 of K, while the generator still proposes colours on all of K = rings + (8/9,0) (161 points), so that every extension check
-is fast. B2(S) = WF(S) AND NOTFLIP(Q*) is UNSAT  <=>  (with the certified flip half for Q*, Theorem sixteen) S FORCES.
+is fast. B2(S) = WF(S) AND NOTFLIP(Q*) is UNSAT  <=>  (with the certified flip half for Q*, the sixteen-point statement) S FORCES.
 Clauses learned by the 161-point runs on the same window stay valid (implied by WF(S)) and can be imported.
 
 Original description (tools/ring_cegar_wa.py):
 Decide whether a window of circle points FORCES the pair, by counterexample-guided search on the ring core
-(1 Dec 2026; the window version of tools/ring_cegar.py).
+(the window version of tools/ring_cegar.py).
 
 Window formula WF(S): open 4H4 + the circle points S (exact edges, as tools/cold_sets.py writes it), colour(0,0) = 0,
 colour(8/9,0) = 1. S forces the pair iff WF(S) is UNSAT. With K = rings(S) + (8/9,0):
   WF(S) = [WF(S) and K flip]  or  [WF(S) and K not flip].
-The first part is certified UNSAT for S = W10 (runs/mono/ring_rigidity/A_small_W10.cnf: both solvers + drat-trim). This
+The first part is certified UNSAT for S = W10 (structure/windows/A_small_W10.cnf.gz: both solvers + drat-trim). This
 tool decides the second part, B(S) = WF(S) AND exact colours on K AND NOTFLIP(K):
   generator  G = B(S) restricted to K, the points of degree >= D, the centre and the circle points, plus every derived
                  clause (Kissat, fresh each round, via tools/solve_cnf.py which checks the model on every clause);
@@ -46,7 +46,7 @@ def say(m):
 
 
 def big(m):
-    with open(os.path.join(ROOT, "runs", "BIG_EVENTS.log"), "a") as f:
+    with open(os.path.join(ROOT, "runs", "findings.log"), "a") as f:
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} BIG ring_cegar_q3: {m}\n")
 
 
@@ -177,7 +177,7 @@ def main():
             say(f"RESULT: B(S) UNSAT according to Kissat - with the certified flip half, the window {a.angles} FORCES the pair "
                 f"(r5 < 1 would follow); one-solver claim, certify every clause and {out}")
             big(f"window {a.angles}: B(S) UNSAT (Kissat) after round {rnd} - the window would FORCE the pair, giving r5 < 1; "
-                f"CERTIFY before any claim ({out})")
+                f"confirm with the second solver and drat-trim ({out})")
             return
         P = [x(v, next(y for y in range(4) if x(v, y) in r)) for v in K]
         tg = time.time() - t0; t1 = time.time()

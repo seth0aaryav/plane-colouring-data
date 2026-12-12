@@ -1,5 +1,5 @@
 """
-Independent re-proof of a forcing gadget for any direction set H_m and either forced pair (2 Dec 2026).
+Independent re-proof of a forcing gadget for any direction set H_m and either forced pair.
 
 Reads POINTS (8 integers per line over DEN = 2 * 6^m; columns x1 x3 x11 x33 y1 y3 y11 y33 with x3 = x11 = y1 = y33 = 0),
 generates the 6(2m+1) unit vectors omega^a eta^j (|j| <= m) here (own code, exact rationals, each checked to have norm

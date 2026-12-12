@@ -1,5 +1,5 @@
 """
-Flip-family separation for any target pair (centre, y), over all windows of a given arc length (1 Dec 2026).
+Flip-family separation for any target pair (centre, y), over all windows of a given arc length.
 Same model as tools/flip_model.py (one boolean per component of the residue-c subgraph of open 4H4, both primes, all c;
 centre colour free; every window point avoids its ring's colours, the centre's colour and its circle neighbours), with
 the target y in place of (8/9, 0). For each window: SEPARABLE (some flip colouring separates the pair, so the window

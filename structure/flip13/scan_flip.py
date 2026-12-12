@@ -1,7 +1,7 @@
-"""Scan windows of consecutive circle points (arc below pi - theta = 111.54 degrees, Lemma halfplane) for the smallest
-flip set (2 Dec 2026): for each window, build the switched formula once (tools/flip_hyp_min.build), check the flip half
-(all of Q UNSAT), then run ORDERS random deletion orders and keep the smallest minimal set. Run from the lab copy.
-Usage: python -I scan_flip.py LABROOT OUT.tsv KMIN KMAX ORDERS"""
+"""Scan windows of consecutive circle points (arc below pi - theta = 111.54 degrees, the half-plane shift argument (tools/arc_shift_test.py)) for the smallest
+flip set: for each window, build the switched formula once (tools/flip_hyp_min.build), check the flip half
+(all of Q UNSAT), then run ORDERS random deletion orders and keep the smallest minimal set. ROOT is a checkout of this repository (ROOT/tools/flip_hyp_min.py builds the formulas).
+Usage: python -I scan_flip.py ROOT OUT.tsv KMIN KMAX ORDERS"""
 import math, os, random, sys, time
 lab, out, kmin, kmax, R = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
 sys.path.insert(0, os.path.join(lab, "tools")); os.chdir(lab)

@@ -8,8 +8,7 @@ A duel between a SAT solver and the graph:
      colours: such a point cannot be coloured, so adding it breaks the solver's colouring;
   3. add the most constrained of them (most neighbours) and go back to 1.
 It stops when the solver proves no 4-colouring exists. Vertices with <= 3 neighbours are then
-peeled, and the result is written in the same format as tools/densify.py, so tools/auto_disk.py
-re-proves it exactly (all unit distances, exact disk, two solvers, a checked 5-colouring).
+peeled, and the result is written in the same format as tools/densify.py, so tools/certify.py can re-prove it exactly (all unit distances, exact disk, two solvers, a checked 5-colouring).
 
 Edges are found by lookup along the 118 unit vectors: genuine unit distances, possibly not all of
 them, which can only make the graph easier to colour - so "not 4-colourable" stays valid.

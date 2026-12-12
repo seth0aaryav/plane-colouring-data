@@ -1,6 +1,6 @@
 # results/
 
-- `HEADLINE.tsv` - the 14 graphs of the main table: exact radius and centre of the open disk, number of points and
+- `HEADLINE.tsv` - the 21 graphs of the main table: exact radius and centre of the open disk, number of points and
   of unit-distance edges, point file, stored 5-colouring. `tools/verify_all.py` reads it.
 - `FRONTIER.tsv` - every graph certified in this work (radius, points, centre), including intermediate ones.
 - `*_points.txt` - point files: one point per line, 16 integers (coordinates in Q(√3, √5, √11); see the main README).

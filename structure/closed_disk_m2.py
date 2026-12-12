@@ -1,5 +1,5 @@
 """
-Does a gadget built from the span M_2 of 30 unit vectors force a pair in the CLOSED unit disk? (1 Dec 2026)
+Does a gadget built from the span M_2 of 30 unit vectors force a pair in the CLOSED unit disk?
 G_k = the points of kB (B = origin + the 30 unit vectors omega^a eta^j, |j| <= 2) with |p| <= 1 exactly, with all unit
 distances among them (all lie in M, whose only unit vectors are the 54 of H4). Candidates y: points of G_k in 8M with
 |y| >= 1/2 (only these can be forced to share the centre's colour, by Corollary forced). For each candidate up to the

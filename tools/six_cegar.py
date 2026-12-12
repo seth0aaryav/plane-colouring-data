@@ -1,6 +1,6 @@
 """
 Search for a pair forced EQUAL in every 5-colouring, in the lattice of a 5-chromatic unit-distance graph
-(1 Dec 2026: route to an explicit 6-chromatic unit-distance graph).
+(route to an explicit 6-chromatic unit-distance graph).
 
 L = Z-span of the edge vectors D of a 5-chromatic graph (tools/udg.py format; for the 1,811-vertex record graph: 36
 directions up to sign, rank 8, 96 linear 5-colourings, and three sums d1 + d2 of length 5/3 killed by all of them).
@@ -12,7 +12,7 @@ Counterexample-guided growth: G starts as the 5-chromatic graph translated so th
 the origin's neighbourhood. Each round: find a 5-colouring of G (edges along D) with colour(-d1) = 0, colour(d2) = 1
 (CaDiCaL, incremental). UNSAT -> the pair is FORCED in every 5-colouring of G (one-solver claim: then G and its rotation
 about -d1 by 2 arcsin(3/10) give a unit-distance graph that is not 5-colourable - certify with the complete graph,
-both solvers and drat-trim before any claim). SAT -> add the lattice points next to G whose G-neighbours show all five
+both solvers and drat-trim before use). SAT -> add the lattice points next to G whose G-neighbours show all five
 colours (they block this colouring), most-connected first; if none, the most-connected boundary points.
 Usage: python -I tools/six_cegar.py OUTDIR POINTS [--v0 INDEX] [--batch 300] [--max-points 40000] [--hours 6]
                                    [--round-seconds 1200]
@@ -91,9 +91,9 @@ def main():
                 f.write("".join(" ".join(map(str, p)) + "\n" for p in pts))
             with open(os.path.join(a.out, "FORCED_pair.txt"), "w") as f:
                 f.write(f"p0 index {idx[p0]}\np1 index {idx[p1]}\n")
-            with open(os.path.join(ROOT, "runs", "BIG_EVENTS.log"), "a") as f:
+            with open(os.path.join(ROOT, "runs", "findings.log"), "a") as f:
                 f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} BIG six_cegar: pair at distance 5/3 FORCED equal in every 5-colouring of "
-                        f"{len(pts)} lattice points according to CaDiCaL ({a.out}) - 6-chromatic candidate; CERTIFY before any claim\n")
+                        f"{len(pts)} lattice points according to CaDiCaL ({a.out}) - 6-chromatic candidate; confirm with the second solver and drat-trim\n")
             say("RESULT: FORCED (one solver) - certify with the complete graph, Kissat, drat-trim and exact geometry"); return
         if r is None:
             unknown += 1; say(f"round {rnd}: unknown after {dt:.0f}s at {len(pts)} points ({unknown} in a row)")
