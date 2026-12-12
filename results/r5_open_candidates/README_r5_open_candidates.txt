@@ -1,10 +1,10 @@
-Open candidates for a 5-chromatic unit-distance graph inside a disk of radius below 1 (11-12 December 2026)
+Open candidates for a 5-chromatic unit-distance graph inside a disk of radius below 1
 ==============================================================================================================
 
 Question
 --------
 r5 is the infimum of the radii of disks that contain a 5-chromatic unit-distance graph. 0.86947 < r5 <= 1 is known; whether
-r5 < 1 is open. A finite unit-distance graph that is NOT 4-colourable and lies strictly inside an open disk of radius 1
+r5 < 1 is open. A finite unit-distance graph that is not 4-colourable and lies strictly inside an open disk of radius 1
 would show r5 < 1.
 
 Construction (rotational closure)
@@ -27,18 +27,10 @@ Each set lies strictly inside the open disk of radius 199999/200000 = 0.999995 a
 
 Status
 ------
-UPDATE 12 Dec 2026: all four sets are 4-colourable (STATUS_UPDATE_2026-12-12.txt, checked colourings in this folder), so
-none of them shows r5 < 1.
-UNDECIDED when these files were published: SAT solvers (Kissat, CaDiCaL; for the 6-copy sets also with the symmetry breaking
-of BreakID) were still running on all four. Two facts are known:
-- Neither 6-copy set has a 4-colouring col with col(rho y) = sigma(col y) for all y, where rho is the 60-degree rotation
-  and sigma a permutation of the 4 colours: sigma would satisfy sigma^6 = id, but both sets contain points at distance 1/sqrt3
-  and 1/2 from the centre, whose images under rho^2 and rho^3 are at distance 1 from them, so sigma^2 and sigma^3 are not the
-  identity; no permutation of 4 colours has order 6. (Not a verdict: a colouring may still exist.)
-- A related tool for any coloured version: if a set X inside D(p, R), R < 1, contains p and every 4-colouring of X gives p
-  and some q with 1/2 <= |pq| < 1 the same colour, then X together with its rotation about p by 2 arcsin(1/(2|pq|)) is not
-  4-colourable (the rotation fixes p and the disk, and maps q to a point at distance 1 from q). The pool itself has no such
-  pair near its centre (README_centre_screen.txt in results/radius1_forcing/).
+All four sets are 4-colourable (checked colourings in this folder; STATUS_UPDATE_2026-12-12.txt), so none of them
+shows r5 < 1. Neither 6-copy set has a 4-colouring col with col(rho y) = sigma(col y) for the 60-degree rotation rho and a
+permutation sigma of the 4 colours: both sets contain points at distance 1/sqrt3 and 1/2 from the centre whose images under
+rho^2 and rho^3 are at distance 1 from them, so sigma would have order 6, and no permutation of 4 colours does.
 
 Check
 -----

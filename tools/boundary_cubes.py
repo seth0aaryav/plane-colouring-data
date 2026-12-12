@@ -1,7 +1,7 @@
 """
-Boundary cubes (30 Nov 2026): split a 4H4 forcing proof on the COLOURS OF CIRCLE POINTS (the rigid
+Boundary cubes: split a 4H4 forcing proof on the COLOURS OF CIRCLE POINTS (the rigid
 boundary: 107 W_A counterexamples show only 28 natural-colour patterns), instead of interior vertices (whose cubes
-took 20+ min each earlier today).
+take 20+ min each).
 Test bed: the closed gadget with centre (colour 0) != p (colour 1) - Parts' theorem, UNSAT. A cube fixes the colours of
 the 6 circle points of hexagon 0 (proper on the 6-cycle, colours 1-3 since they all touch the centre). One incremental
 CaDiCaL instance solves the cubes one after another under assumptions (learned clauses carry over); each cube gets a

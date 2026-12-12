@@ -1,5 +1,5 @@
 """
-Local lemmas for the rotation law of Parts' gadget 4H4 (30 Nov 2026).
+Local lemmas for the rotation law of Parts' gadget 4H4.
 
 Observed in ALL 117 separating colourings found so far (60 of them from an independent whole-space search, 9 of whose
 31 blocked sets had never been seen): each of the 9 hexagons of circle points has exactly 2 blocked points (a circle

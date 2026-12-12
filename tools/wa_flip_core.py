@@ -1,5 +1,5 @@
 """
-W_A with a flip-coloured core (30 Nov 2026).
+W_A with a flip-coloured core.
 
 Formula A(rho) = the W_A formula (open 4H4 + the 27 circle points from 307.1 to 120.0 degrees, colour(centre) = 0,
 colour(8/9, 0) = 1, written exactly as tools/cold_sets.py writes it) AND "the colouring restricted to the core
@@ -12,7 +12,7 @@ permutation of the four colours. The prime, c, the flips and the permutation are
   UNSAT for rho    = every separating colouring (if any exists) deviates from every flip colouring somewhere inside
                      radius rho. rho = 1 is the pure flip family (tools/flip_model.py: no separating colouring).
 Sweeping rho downwards shows where the difficulty of W_A lives (core rigidity versus the fringe near the circle).
-(30 Nov 2026: colours on the core are now EXACTLY one-hot; before, a core point could carry its forced colour and a flip
+(colours on the core are now EXACTLY one-hot; before, a core point could carry its forced colour and a flip
 colour at once, so earlier SAT answers of this tool were not meaningful - UNSAT answers stay valid, the old formula was weaker.)
 Usage: python -I tools/wa_flip_core.py OUTDIR RHO [RHO ...] [--minutes 20] [--solver cadical195]
 """
@@ -131,7 +131,7 @@ def main():
             say(f"complete-graph check: {('ALL CHECKS PASSED - ' + ('W_A' if is_wa else 'this window') + ' does NOT force the pair') if ok else 'FAILED'}")
             if not is_wa:
                 continue
-            with open(os.path.join(ROOT, "runs", "BIG_EVENTS.log"), "a") as f:
+            with open(os.path.join(ROOT, "runs", "findings.log"), "a") as f:
                 f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} BIG wa_flip_core: separating colouring of open 4H4 + W_A "
                         f"(core rho {rho} flip-coloured); complete-graph check {'PASSED' if ok else 'FAILED'}: {cf}\n")
     say("DONE")

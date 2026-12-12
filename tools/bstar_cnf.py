@@ -1,5 +1,5 @@
 """
-B*(S) = WF(S) AND NOTFLIP(K) as one CNF (1 Dec 2026), for a direct attack by a single solver.
+B*(S) = WF(S) AND NOTFLIP(K) as one CNF, for a direct attack by a single solver.
 
 WF(S): open 4H4 + the circle points S, colour(0,0) = 0, colour(8/9,0) = 1 (exactly tools/wa_flip_core.wa_formula).
 NOTFLIP(K): exact colours on K and, for all 144 (prime, c, permutation) triples, K is not flip (tools/wa_core_rigidity).

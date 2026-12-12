@@ -1,5 +1,5 @@
 """
-Independent re-check of the counterexample-guided search for the inner pair (1 Dec 2026).
+Independent re-check of the counterexample-guided search for the inner pair.
 
 1. Every learned clause (learned.cnf: one clause per line, negated colour literals x(i, c) = 4 i + c + 1 of points of O)
    must be implied by "O is properly 4-coloured": the formula O + the clause's negation (unit clauses) must be UNSAT.

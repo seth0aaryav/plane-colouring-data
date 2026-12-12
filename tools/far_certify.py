@@ -80,7 +80,7 @@ def selftest(log):
         f"master-path run certified: {ok3}, {len(b3)} blocking clauses, {sum(1 for b in b3 if not b)} empty)")
 
 
-# ---- cube-partitioned master step (30 Nov 2026, for tools/wa_cubes.py + far_cores_fed3 --cubes) ----
+# ---- cube-partitioned master step (for tools/wa_cubes.py + far_cores_fed3 --cubes) ----
 _BASE, _BLOCKS = None, None
 
 

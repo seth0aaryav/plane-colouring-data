@@ -1,5 +1,5 @@
 """
-Formula for the classification of all 4-colourings of Parts' lattice (1 Dec 2026).
+Formula for the classification of all 4-colourings of Parts' lattice.
 
 CLAIM. Every proper 4-colouring of the unit-distance graph of M (edges along the 54 unit vectors) is a flip colouring,
 and M has exactly 9120 of them.

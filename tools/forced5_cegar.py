@@ -1,12 +1,12 @@
 """
-Overnight counterexample-guided search for a 5-colour FORCED PAIR in Parts' lattice (30 Nov 2026).
+Counterexample-guided search for a 5-colour FORCED PAIR in Parts' lattice.
 
 Graph: a finite set G of lattice points (sums of the 54 unit vectors of H4), edges along the 54 unit vectors.
 Pair: (-u, v) for unit vectors u, v with u + v in 5M, so |u + v| = 5/3; every flip 5-colouring gives the pair the same
-colour (checked 30 Nov 2026). Loop:
+colour (checked). Loop:
   1. find a 5-colouring of G with colour(-u) != colour(v) (CaDiCaL, incremental);
      UNSAT -> the pair is FORCED in every 5-colouring of G: then G and its rotation about -u by 2 arcsin(3/10)
-     form a unit-distance graph that is NOT 5-colourable (to be certified independently before any claim);
+     form a unit-distance graph that is NOT 5-colourable (to be certified independently before use);
   2. otherwise add lattice points that this colouring cannot extend to (their neighbours in G show all 5 colours),
      most-connected first; if there are none, add the most-connected boundary points.
 Stops at FORCED, at the size budget, or after 3 consecutive solver time-outs. Writes log lines to stdout, a
@@ -82,7 +82,7 @@ def main():
                         if j is not None and j > i: cl += [[-x(i, c), -x(j, c)] for c in range(K)]
                 cl += [[x(idx[p0], 0)], [x(idx[p1], 1)]]
                 f.write(f"p cnf {K * len(pts)} {len(cl)}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in cl))
-            say("RESULT: FORCED (one solver) - certify with Kissat, drat-trim and exact geometry before any claim"); return
+            say("RESULT: FORCED (one solver) - certify with Kissat, drat-trim and exact geometry before use"); return
         if r is None:
             unknown += 1
             say(f"round {rnd}: unknown after {dt:.0f}s at {len(pts)} points ({unknown} in a row)")

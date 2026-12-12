@@ -1,7 +1,7 @@
 """
 Counterexample-guided growth of a unit-distance graph in the compositum K = Q(zeta84, sqrt5, sqrt11)
 (tools/compfield.py), so that Shukla's 118 unit directions and Heule-Przybocki's 126 heptagon directions can be
-used together (238 directions; --units selects any subset, e.g. one family only for a head-to-head test).
+used together (238 directions; --units selects any subset, e.g. one family only for comparison).
 
 Loop: Kissat looks for a proper k-colouring of the current graph. If there is one, the candidate points p + u
 (p in the graph, u a unit direction, strictly inside the disk) are scored against that colouring: points that see

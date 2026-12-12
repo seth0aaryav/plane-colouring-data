@@ -1,5 +1,5 @@
 """
-Smaller spans of unit vectors inside Parts' lattice M (1 Dec 2026): which of them have only the 9120 colourings?
+Smaller spans of unit vectors inside Parts' lattice M: which of them have only the 9120 colourings?
 
 For a set J of exponents, L_J is the span of the unit vectors omega^a eta^j (j in J); M_m = L_{[-m, m]}, and the Moser
 lattice is L_{0,2} (span of 1, omega, omega_3, omega omega_3). Each L_J here has odd index in M, so the inclusion gives

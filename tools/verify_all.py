@@ -3,7 +3,7 @@ Re-check the headline results of this repository from the published files alone.
 
     python -I tools/verify_all.py --quick      # seconds: checksums + exact structure + stored 5-colourings (no SAT)
     python -I tools/verify_all.py --graph 1    # --quick, then certify graph 1 (the smallest) with both SAT solvers
-    python -I tools/verify_all.py --all        # --quick, then certify all 14 graphs with both solvers (many hours)
+    python -I tools/verify_all.py --all        # --quick, then certify all 21 graphs with both solvers (many hours)
 
 What each step proves, for every graph listed in results/HEADLINE.tsv:
   1. checksums   every data file is byte-identical to the published one (CHECKSUMS.sha256);

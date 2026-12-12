@@ -1,5 +1,5 @@
 """
-Consequences of the classification of the 4-colourings of Parts' lattice M (1 Dec 2026).
+Consequences of the classification of the 4-colourings of Parts' lattice M.
 
 Notation as in structure/check_ring_rigidity.py and structure/check_lattice_colourings.py. Every flip colouring is a
 function of the class T(z) = (rho_P(z), rho_P'(z), z mod L_c for the six L_c), and the classes form a group G of

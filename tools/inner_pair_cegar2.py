@@ -1,5 +1,5 @@
 """
-Counterexample-guided search: does the open gadget O alone force (8/9, 0) and y_A to share a colour?  (1 Dec 2026)
+Counterexample-guided search: does the open gadget O alone force (8/9, 0) and y_A to share a colour? 
 
 Core C: the points of O within distance RC of the midpoint of the pair. Generator: the points of O within distance RG
 (> RC) of the midpoint, properly 4-coloured, colour(8/9) = 0, colour(y_A) != 0, plus every learned clause. Extender: the
@@ -11,7 +11,7 @@ whole of O (incremental CaDiCaL), solved under the assumptions "C is coloured as
  - generator UNSAT: no colouring of the generator region with the learned clauses separates the pair, so O FORCES the
    pair (one-solver claim; certify the clauses and the final formula with both solvers and DRAT).
 Usage: python -I tools/inner_pair_cegar2.py OUTDIR [--rc 0.3] [--rg 0.7] [--hours 6] [--shrink-seconds 5]
-Version 2: every learned or imported clause is also added under all 24 renamings of the colours (sound: the colouring
+every learned or imported clause is also added under all 24 renamings of the colours (sound: the colouring
 problem of O is invariant under colour permutations, so a pattern extends iff its renamings do).
 """
 import argparse, math, os, sys, time

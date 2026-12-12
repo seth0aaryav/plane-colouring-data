@@ -2,7 +2,7 @@
 
 Certified point files and code by Aaryav Seth (2026).
 
-For disks of radius below 1.15, the smallest 5-chromatic unit-distance graph we know of before this
+For disks of radius below 1.15, the smallest previously known 5-chromatic unit-distance graph before this
 work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
 5-chromatic unit-distance graphs with **1,770 to 8,450 vertices in open disks of radius 1.17 down to 1.05**: for
 example 2,098 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
@@ -48,15 +48,21 @@ For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in 
 23/20; for every radius between 1 and 1.15 the smallest earlier example we know of is the 31,171-vertex Polymath16
 graph in a closed disk of radius 1. A graph in a disk also lies in every larger disk with the same centre.
 
-Every row whose point file is named `*_core_of_*` comes from the core of a DRAT proof checked by drat-trim. For example, the proof for the 1,811-vertex graph (itself the core
-of the proof for a 1,851-vertex graph) uses only 1,799 of its vertices, and the checked proof for that 1,799-vertex graph
-uses only 1,788, and checked proofs written by Kissat (for the formula with its vertices renumbered) reduce that 1,788-vertex graph further, through 1,778, 1,776 and 1,774 vertices, to 1,770; the proof for the 2,172-vertex graph uses only
-2,138, two of which have only three neighbours there and are removed (2,136), and the checked proof for that 2,136-vertex
-graph uses only 2,129, and checked proofs written by Kissat (for the formula with its vertices renumbered) reduce that 2,129-vertex graph further, through 2,106 and 2,103 vertices, to 2,098; the checked proof for the 2,996-vertex graph in radius 1.105 uses only 2,951, and checked proofs written by Kissat (for the formula with its vertices renumbered) reduce that 2,951-vertex graph further, through 2,800, 2,758, 2,738, 2,730 and 2,724 vertices, to 2,716; the checked proof for the 3,205-vertex graph in radius 1.1025 uses only 3,132, and the checked proof for the 3,226-vertex graph in radius 1.10 uses only 3,131, and the checked proof for that 3,131-vertex graph uses only 3,085, and checked proofs written by Kissat (for the formula with its vertices renumbered) reduce that 3,085-vertex graph further, through 2,969, 2,921, 2,895, 2,874 and 2,865 vertices, to 2,858 (which also lies in a disk of radius 1.1025, so it replaces the 3,132-vertex graph as the row there); the checked proof for the 3,482-vertex graph in radius 1.0938 uses only 3,302, and the checked proof for that 3,302-vertex graph uses only 3,240, and checked proofs written by Kissat (for the formula with its vertices renumbered) reduce that 3,240-vertex graph further, through 3,111 and 3,052 vertices, to 3,010 (which also lies in a disk of radius 1.0975, so it replaces the 3,420-vertex graph as the row there); the checked proof for the 3,550-vertex graph in radius 1.0926 uses only 3,417, and the checked proof for that 3,417-vertex graph uses only 3,354, and the checked proof for that 3,354-vertex graph uses only 3,342, and checked proofs written by Kissat (for the formula with its vertices renumbered) reduce that 3,342-vertex graph further, through 3,215, 3,180, 3,147, 3,120 and 3,105 vertices, to 3,095; the proof for the 2,278-vertex graph uses
-only 2,250, and the checked proof for that 2,250-vertex graph uses only 2,239, and checked proofs written by Kissat (for the formula with its vertices renumbered) reduce that 2,239-vertex graph further, through 2,220 and 2,209 vertices, to 2,202. Each of these smaller graphs was then certified on its own like every other graph (logs
+Every row whose point file is named `*_core_of_*` comes from repeatedly keeping only the vertices used by a DRAT proof
+checked by drat-trim (later steps use Kissat proofs of the formula with its vertices renumbered):
+
+- 1.17: 1,851 -> 1,811 -> 1,799 -> 1,788 -> 1,778 -> 1,776 -> 1,774 -> 1,770
+- 1.15: 2,172 -> 2,138 -> 2,136 (two vertices of degree 3 removed) -> 2,129 -> 2,106 -> 2,103 -> 2,098
+- 1.14: 2,278 -> 2,250 -> 2,239 -> 2,220 -> 2,209 -> 2,202
+- 1.105: 2,996 -> 2,951 -> 2,800 -> 2,758 -> 2,738 -> 2,730 -> 2,724 -> 2,716
+- 1.10: 3,226 -> 3,131 -> 3,085 -> 2,969 -> 2,921 -> 2,895 -> 2,874 -> 2,865 -> 2,858
+- 1.0938: 3,482 -> 3,302 -> 3,240 -> 3,111 -> 3,052 -> 3,010
+- 1.0926: 3,550 -> 3,417 -> 3,354 -> 3,342 -> 3,215 -> 3,180 -> 3,147 -> 3,120 -> 3,105 -> 3,095
+
+The final graph of each chain was then certified on its own like every other graph (logs
 `results/*_core_of_*_certify_cadical195_kissat404.txt`).
 
-`results/` holds all graphs certified in this work (including intermediate ones), each with both solvers'
+`results/` holds the certified graphs, each with both solvers'
 logs (`*_cadical195.txt`, `*_kissat404.txt`); `results/FRONTIER.tsv` lists them.
 
 ## Verify it yourself
@@ -109,7 +115,7 @@ Scripts, formulas, solver logs and proof checks: `structure/README.md`, `structu
 `r5/` holds 4-colourings, each proper on the complete unit-distance graph of its point set, showing that Parts'
 radius-1 gadget 4H4 does not force its pair when it is cut to the lens D(c, 0.9999) ∩ D(c', 0.9999), or when only
 36 of its 54 points on the unit circle are kept (strictly inside the circle the centre has no neighbours, so the
-forcing lives on the circle); the denser 5H4, 4H5 and 4H6 behave the same way. It also explains the independent check
+forcing lives on the circle); the denser 5H4, 4H5 and 4H6 behave the same way. It also describes the independent check
 of E. deNeve's G440 and G442 (`tools/verify_k21.py`). See `r5/README.md`.
 
 ## Point files
@@ -129,7 +135,7 @@ One point per line, 16 integers `a_0 ... a_15`, with coordinates in Q(√3, √5
 open disk, finds all pairs at distance exactly 1, runs a fresh SAT solve per solver (each must report
 unsatisfiable), and finds and checks a 5-colouring. The centre and radius arguments are exact rationals, as in the
 table. On a laptop each solver took 11 to 48 minutes for the graphs with about 2,000 vertices, about an hour for the
-5,287-vertex graph and up to about five hours for the 7,097-vertex graph of an earlier table (the times are in the logs).
+5,287-vertex graph and up to about five hours for the 7,097-vertex graph `results/disk108_7097_points.txt` (the times are in the logs).
 `--cnf out.cnf` also writes the 4-colouring formula, to re-check with any other solver and proof checker.
 
 ## Requirements

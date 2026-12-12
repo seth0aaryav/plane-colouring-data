@@ -1,5 +1,5 @@
 """
-Forced colour relations between core points in open 4H4 (1 Dec 2026; feeds tools/ring_cegar.py).
+Forced colour relations between core points in open 4H4 (feeds tools/ring_cegar.py).
 
 For candidate pairs (a, b) of core points (from runs/mono/ring_rigidity/candidate_eq.npy / candidate_ne.npy: equal,
 resp. different, in all 218 known separating colourings), test on the WHOLE open-4H4 graph (CaDiCaL, incremental):

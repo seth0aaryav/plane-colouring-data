@@ -1,5 +1,5 @@
 """
-Exact re-check of a "pair NOT forced" answer of a mono-pair formula (tools/monopair.py / monopair_den.py).
+Exact re-check of a "pair NOT forced" answer of a mono-pair formula (tools/monopair.py).
 
 monopair builds edges from unit-vector types seen at sampled points. A missed type would drop edges, so a colouring
 of the formula might not be a colouring of the real unit-distance graph. This tool removes that gap:

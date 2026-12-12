@@ -7,7 +7,7 @@ also banned at one neighbour w of (8/9,0): sound, because once those two colours
 everywhere, and w cannot have colour 1, so any colouring with w = 3 becomes one with w = 2.
 A model is checked on every clause (tools/solve_cnf.py) and the colouring is then re-checked on the COMPLETE
 unit-distance graph by tools/check_mono_colouring.py before "NOT forced" is printed. "FORCED" means: this solver says UNSAT
-(to be confirmed by the other solver before anything is claimed).
+(to be confirmed by the other solver before use).
 Usage: python -I tools/window_solve.py OUTDIR "a,b,c,..." SOLVER --name NAME [--wban]
 """
 import argparse, os, subprocess, sys, time

@@ -1,5 +1,5 @@
 """
-Candidate pairs for the corollary on forced pairs, checked from data/polymath_4h4/H4.txt alone (1 Dec 2026).
+Candidate pairs for the corollary on forced pairs, checked from data/polymath_4h4/H4.txt alone.
 
 1. Builds 4H4 (all sums of four elements of H4) and the open gadget O = the points of 4H4 strictly inside the unit circle,
    deciding |z| < 1 exactly in Q(sqrt33).

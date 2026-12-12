@@ -1,5 +1,5 @@
 """
-Certify the clauses derived by tools/ring_cegar.py (1 Dec 2026). Each derived clause C says: in every 4-colouring of open
+Certify the clauses derived by tools/ring_cegar.py. Each derived clause C says: in every 4-colouring of open
 4H4 the listed core points do not all carry the listed colours. For each distinct C, the formula "open 4H4 graph AND
 those colours" (the negation of C as unit clauses) must be unsatisfiable. It is written to OUTDIR/clause_<k>.cnf and
 re-proved by (1) CaDiCaL 1.9.5 with a DRAT proof checked by drat-trim (tools/drat_check.py) and (2) Kissat 4.0.4

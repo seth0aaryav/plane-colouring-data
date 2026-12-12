@@ -1,5 +1,5 @@
 """
-Is a pair forced EQUAL in every 5-colouring of a ball of Parts' lattice? (30 Nov 2026)
+Is a pair forced EQUAL in every 5-colouring of a ball of Parts' lattice?
 Pair: the origin and u + v for spokes u, v with u + v in 5M (every mod-5 homomorphism colouring gives them the same
 colour; |u + v| = 5/3). UNSAT of "ball + colour(0) != colour(u + v)" = FORCED in every 5-colouring of the ball;
 then the ball and its rotation about 0 by 2 arcsin(3/10) form a unit-distance graph that is NOT 5-colourable.
@@ -60,7 +60,7 @@ def main():
         else:
             while r is None and time.time() - t < sec:
                 Sv.conf_budget(100000); r = Sv.solve_limited()
-    v = ("UNSAT - the pair is FORCED EQUAL in every 5-colouring of the ball !!!" if r is False else
+    v = ("UNSAT - the pair is FORCED EQUAL in every 5-colouring of the ball " if r is False else
          "SAT - not forced in this ball" if r else "unknown (time limit)")
     print(f"[{time.strftime('%H:%M:%S')}] RESULT B_{d}: {v} ({time.time() - t:.0f}s)", flush=True)
 

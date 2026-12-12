@@ -1,7 +1,7 @@
 """
-The ARC LEMMA for Parts' gadget 4H4 (30 Nov 2026).
+The ARC LEMMA for Parts' gadget 4H4.
 
-Observed in all separating colourings found (74/74 today): with the centre coloured 0 and the pair point p = (8/9,0)
+Observed in all separating colourings found (74 of 74 known): with the centre coloured 0 and the pair point p = (8/9,0)
 coloured 1, colour 1 occurs on the 17-point arc of EVERY circle point (on 3 to 7 of its points), so no circle point
 can ever be added with p's colour. Equivalently: in open 4H4 + {c}, the circle point c and p are FORCED DIFFERENT.
 
@@ -10,7 +10,7 @@ For one circle point c this tool builds the formula
     and NO point of c's arc has colour 1
 and asks CaDiCaL (50k-conflict slices, wall-clock limit). UNSAT = the arc lemma holds for c (re-prove with Kissat before
 believing it). SAT = a separating colouring with p's colour missing from c's arc - the lemma is FALSE for c (the model
-is saved; check it on the complete graph before claiming).
+is saved; check it on the complete graph before use).
 Usage: python -I tools/arc_lemma.py ANGLE_DEG [ANGLE_DEG ...] [--seconds 600] [--solver cadical195] [--core]
   --core  on UNSAT also report the vertex core (the points the refutation actually used)
 """

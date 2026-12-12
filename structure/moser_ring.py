@@ -1,5 +1,5 @@
 """
-From Parts' lattice M to the Moser ring R_2 = Z[omega, omega_3, 1/3] (1 Dec 2026).
+From Parts' lattice M to the Moser ring R_2 = Z[omega, omega_3, 1/3].
 
 omega = e^{i pi/3}, eta = e^{i phi} = (sqrt33 + i sqrt3)/6 with phi = arcsin(1/sqrt12), omega_3 = eta^2 = (5 + i sqrt11)/6.
 K = Q(sqrt-3, sqrt33), O_K = Z[omega, beta] with beta = (1 + sqrt-11)/2, and R_2 = O_K[1/3]. M is the Z-span of the

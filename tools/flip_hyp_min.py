@@ -1,5 +1,5 @@
 """
-Smallest flip hypothesis for a window of circle points (1 Dec 2026).
+Smallest flip hypothesis for a window of circle points.
 
 The flip half: no proper 4-colouring of O u W that is flip on Q = (rings of W's circle points)
 u {(8/9,0)} gives (0,0) and (8/9,0) different colours. Its proof refutes the formula restricted to Q u W u {centre}
@@ -9,7 +9,7 @@ Here every point v of Q gets a switch a_v that turns on v's flip clauses ("the c
 perm(rho_w(v) + c), according to the flip of v's component"). A deletion search finds Q' in Q such that
   * the formula with flip clauses only on Q' is unsatisfiable (so "flip on Q'" already forces the pair), and
   * switching off any single point of Q' makes it satisfiable (Q' is minimal under deletion).
-Then Theorem cond holds with Q' in place of Q: a WEAKER hypothesis. The final formula (flip clauses on Q' only, no
+Then the conditional forcing statement above holds with Q' in place of Q: a WEAKER hypothesis. The final formula (flip clauses on Q' only, no
 switches) is written out for an independent check by CaDiCaL, Kissat and drat-trim.
 
 Usage: python -I tools/flip_hyp_min.py OUTDIR --angles 326.4,333.6,... [--order dist|index|random] [--seed 0]
