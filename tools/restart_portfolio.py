@@ -1,5 +1,5 @@
 """
-Random-restart portfolio (idea 57): many short cold CaDiCaL attempts on "open 4H4 + S, pair separated", each from random
+Random-restart portfolio: many short cold CaDiCaL attempts on "open 4H4 + S, pair separated", each from random
 phases (a random colour per point) with a conflict budget, in case the solving time is heavy-tailed (some starts finish
 fast). Finds colourings only; each one is extended to every circle point it can take and re-checked on the COMPLETE
 unit-distance graph by tools/check_mono_colouring.py before it gets its ".ok" marker and joins the family.

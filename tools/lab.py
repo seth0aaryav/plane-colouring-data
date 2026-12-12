@@ -190,7 +190,7 @@ def main():
     L += ["", f"**Below radius 1: {'CERTIFIED - ' + best1[0]['tag'] if best1 else 'no certified graph yet'}.**", ""]
     # strategy scoreboard for the guided searches below radius 1
     L += ["## Below-1 portfolio (guided searches)", "",
-          "No below-1 search has reached a proof yet, so there is no verified reward to allocate by. What is shown is the state of each search;"
+          "No below-1 search has reached a proof yet, so no search has a verified result to rank by. What is shown is the state of each search;"
           " a growing solve time means the solver is finding the graph harder to colour, a weak sign only.", "",
           "| Run | Radius | Strategy | Rounds | Points | Last solve (s) | Blocking candidates | State | Memory (MB) |", "|---|---|---|---|---|---|---|---|---|"]
     for r in sorted([r for r in S if r["radius"] < 1.0 + 1e-9], key=lambda r: (r["state"] != "running", r["radius"])):

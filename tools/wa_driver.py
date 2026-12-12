@@ -1,5 +1,5 @@
 """
-W_A driver (30 Nov 14:45): keep the far-region CEGAR on the window W_A (27 circle points, 307.1..120.0 deg) going in
+W_A driver (30 Nov 2026): keep the far-region CEGAR on the window W_A (27 circle points, 307.1..120.0 deg) going in
 rounds until it is decided.
 Each round: (1) pool every W_A refutation clause found so far (all runs/mono/far_ladder_*/WA_{blocking,preload}.cnf and
 the driver's own rounds; duplicates removed; every one of them is an implied clause of the same formula - an UNSAT core

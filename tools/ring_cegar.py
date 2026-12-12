@@ -1,5 +1,5 @@
 """
-Decide the ring-rigidity lemma by counterexample-guided search (1 Dec 2026, night idea 120).
+Decide the ring-rigidity lemma by counterexample-guided search (1 Dec 2026).
 
 LEMMA(K): every 4-colouring of open 4H4 is a flip colouring on K (K = the rings of a set of circle points, plus (8/9,0);
 see tools/wa_core_rigidity.py for "flip" and NOTFLIP). Generator: Kissat (fresh each round, via tools/solve_cnf.py); extender: incremental CaDiCaL:

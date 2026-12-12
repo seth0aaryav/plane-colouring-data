@@ -1,5 +1,5 @@
 """
-Cube probe (30 Nov 17:20). How hard is the FULL W_A formula F (open 4H4 + the 27 circle points, pair separated, colour
+Cube probe (30 Nov 2026). How hard is the FULL W_A formula F (open 4H4 + the 27 circle points, pair separated, colour
 3 banned at w - far_cores.formula) inside single cubes of runs/mono/wa_cubes? Kissat has run 19 h on F as a whole
 without an answer; if single cubes of F are solved in minutes, direct cube-and-conquer on F is a second route to
 deciding W_A, next to the CEGAR.

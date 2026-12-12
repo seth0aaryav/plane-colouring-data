@@ -1,5 +1,5 @@
 """
-Lemma-augmented solve (idea 84, 30 Nov 14:50): solve the FULL formula F = open 4H4 + S (pair separated, colour 3 banned
+Lemma-augmented solve (30 Nov 2026): solve the FULL formula F = open 4H4 + S (pair separated, colour 3 banned
 at w, exactly tools/far_cores.formula) together with all known refutation clauses for S as extra lemmas. Every lemma is
 an UNSAT core of F, i.e. implied by F, so F + lemmas has exactly the models of F: UNSAT means S forces the pair (to be
 confirmed by the other solver and by re-proving the lemmas, tools/far_certify.py part 1), SAT gives a separating

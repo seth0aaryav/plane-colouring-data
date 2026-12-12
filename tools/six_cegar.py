@@ -1,6 +1,6 @@
 """
 Search for a pair forced EQUAL in every 5-colouring, in the lattice of a 5-chromatic unit-distance graph
-(1 Dec 2026, brainstorm idea 1: route to an explicit 6-chromatic unit-distance graph).
+(1 Dec 2026: route to an explicit 6-chromatic unit-distance graph).
 
 L = Z-span of the edge vectors D of a 5-chromatic graph (tools/udg.py format; for the 1,811-vertex record graph: 36
 directions up to sign, rank 8, 96 linear 5-colourings, and three sums d1 + d2 of length 5/3 killed by all of them).

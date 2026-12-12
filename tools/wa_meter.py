@@ -1,5 +1,5 @@
 """
-W_A progress meter (30 Nov 16:20). Counts the known separating colourings of open 4H4 + W_A that NO W_A blocking clause
+W_A progress meter (30 Nov 2026). Counts the known separating colourings of open 4H4 + W_A that NO W_A blocking clause
 found so far refutes. Known colourings = the free candidate pool of tools/far_cores_fed2.py (every ext_* colouring and
 every refill colouring in runs/mono/wa_newcols, times mirror x 6 rotations x centre colour, normalised). Clauses = every
 complete line of runs/mono/far_ladder_*/WA_{blocking,preload}.cnf and runs/mono/wa_drive/r*/w*/WA_blocking.cnf.

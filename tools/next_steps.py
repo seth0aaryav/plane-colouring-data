@@ -7,8 +7,6 @@ Automatic follow-up, run once the morning report is final:
   4. in the evening, everything found during the day is checked again and RESULTS.md is
      rewritten (tools/morning.py --label evening).
 
-Nothing here is sent anywhere or downloaded: it only runs programs on this computer.
-
 Usage:
   python -I tools/next_steps.py [--evening-at 18:00 --evening-deadline 20:00] [--dry-run]
 """
