@@ -182,17 +182,61 @@ def verify_rotation():
     verify_prices(seed, adj)
 
 
-def verify_cover():
-    source = ROOT / "results/leanwalk_r1.05_8450_points.txt"
-    digest = "faba07d450e449e6ea2de67adedd5bf7c4f35013f1188571c71a2f8265738c06"
-    assert sha256(source.read_bytes()).hexdigest() == digest
-    points = udg.load_points(source)
-    assert points.shape == (8450, 16)
-    xy = intervals(points)
-    edges = complete_edges(points, xy)
-    assert len(edges) == 51128
-    rows = np.loadtxt(HERE / "boxes.txt", dtype=np.int64)
-    assert rows.shape == (499, 5)
+SUPPORT = (765, 7565, 1561)
+
+
+def critical_disk(points, xy):
+    """Enclose the acute triangle's circumcentre and classify every point."""
+    def add(a, b):
+        return a[0] + b[0], a[1] + b[1]
+
+    def sub(a, b):
+        return a[0] - b[1], a[1] - b[0]
+
+    def mul(a, b):
+        terms = [x*y for x in a for y in b]
+        return min(terms), max(terms)
+
+    def divide(a, b):
+        assert b[0] > 0
+        return mul(a, (1 / b[1], 1 / b[0]))
+
+    def dot(u, v):
+        return add(mul(u[0], v[0]), mul(u[1], v[1]))
+
+    def coords(p):
+        return [udg._coord_bounds(p[i:i+8], 10**40) for i in (0, 8)]
+
+    a, b, c = (coords(points[i]) for i in SUPPORT)
+    u = [sub(b[j], a[j]) for j in range(2)]
+    v = [sub(c[j], a[j]) for j in range(2)]
+    uu, uv, vv = dot(u, u), dot(u, v), dot(v, v)
+    # The three angles are acute. The circumcentre is strictly interior.
+    assert uv[0] > 0 and uv[1] < min(uu[0], vv[0])
+    det = sub(mul(uu, vv), mul(uv, uv))
+    alpha = divide(mul(vv, sub(uu, uv)), add(det, det))
+    beta = divide(mul(uu, sub(vv, uv)), add(det, det))
+    assert alpha[0] > 0 and beta[0] > 0 and alpha[1] + beta[1] < 1
+    offset = [add(mul(alpha, u[j]), mul(beta, v[j])) for j in range(2)]
+    centre = [add(a[j], offset[j]) for j in range(2)]
+    r2 = dot(offset, offset)
+    assert Fraction(100921996661, 10**11)**2 < r2[0]
+    assert r2[1] < Fraction(100921996662, 10**11)**2
+
+    lo = np.array([(s*S)//1 for s, t in centre], dtype=np.int64)
+    hi = np.array([-((-t*S)//1) for s, t in centre], dtype=np.int64)
+    assert lo.min() > -S and hi.max() < S
+    lower = np.maximum(0, np.maximum(xy[:, :, 0] - hi, lo - xy[:, :, 1]))
+    upper = np.maximum(hi - xy[:, :, 0], xy[:, :, 1] - lo)
+    inside = (upper**2).sum(axis=1) < 100921996**2
+    outside = (lower**2).sum(axis=1) > 100921997**2
+    assert set(np.flatnonzero(~(inside | outside))) == set(SUPPORT)
+    inside[list(SUPPORT)] = True
+    assert inside.sum() == 7780
+    return inside
+
+
+def verify_partition(rows):
     leaves = {tuple(row[:4]) for row in rows.tolist()}
     assert len(leaves) == len(rows)
     todo = [(-4*S, 4*S, -4*S, 4*S)]
@@ -210,27 +254,61 @@ def verify_cover():
                     for k, l in ((c, y), (y, d)))
     assert not leaves
 
+
+def verify_cover():
+    source = ROOT / "results/leanwalk_r1.05_8450_points.txt"
+    digest = "faba07d450e449e6ea2de67adedd5bf7c4f35013f1188571c71a2f8265738c06"
+    assert sha256(source.read_bytes()).hexdigest() == digest
+    points = udg.load_points(source)
+    assert points.shape == (8450, 16)
+    xy = intervals(points)
+    edges = complete_edges(points, xy)
+    assert len(edges) == 51128
+    rows = np.loadtxt(HERE / "boxes.txt", dtype=np.int64)
+    assert rows.shape == (817, 7)
+    verify_partition(rows)
     maps = (HERE / "maps.txt").read_text().splitlines()
-    assert len(maps) == 122 and set(rows[:, 4]) == set(range(len(maps)))
+    assert len(maps) == 173 and set(rows[:, 4:].ravel()) == {-1, *range(172)}
+    inside = critical_disk(points, xy)
+    assert inside[edges].all(axis=1).sum() == 43698
     conflicts = []
-    for line in maps:
+    for index, line in enumerate(maps):
         assert len(line) == len(points) and set(line) <= set("0123")
         col = np.frombuffer(line.encode("ascii"), dtype=np.uint8)
         bad = edges[col[edges[:, 0]] == col[edges[:, 1]]]
-        assert len(bad) > 0
-        conflicts.append(xy[bad])
+        # Only the last map works on the closed circumdisk.
+        assert bool(inside[bad].all(axis=1).any()) == (index < 172)
+        conflicts.append(bad)
 
-    minimum = None
-    for a, b, c, d, i in rows.tolist():
-        q = conflicts[i]
+    def check(box, i, omitted=None, radius=100921997):
+        assert 0 <= i < len(maps)
+        bad = conflicts[i]
+        if omitted is not None:
+            bad = bad[(bad != omitted).all(axis=1)]
+        q = xy[bad]
+        a, b, c, d = box
         lo, hi = np.array([a, c]), np.array([b, d])
         gap = np.maximum(0, np.maximum(q[:, :, :, 0] - hi, lo - q[:, :, :, 1]))
-        bound = int((gap**2).sum(axis=2).max(axis=1).min())
-        minimum = bound if minimum is None else min(minimum, bound)
-    assert minimum == 10155281122026757 and minimum > 100773414**2
-    print(f"Verified {len(rows)} boxes, {len(maps)} maps, {len(edges)} unit edges.")
-    print(f"Minimum squared threshold {minimum}/{S**2}.")
-    print("All closed disks of radius 1.00773414 pass on this point set.", flush=True)
+        assert np.all((gap**2).sum(axis=2).max(axis=1) > radius**2)
+
+    special = 0
+    for row in rows.tolist():
+        box = row[:4]
+        if row[5:] == [-1, -1]:
+            check(box, row[4])
+        else:
+            special += 1
+            for i, omitted in zip(row[4:], SUPPORT):
+                check(box, i, omitted)
+    assert special == 3
+    extended = np.loadtxt(HERE / "extended-boxes.txt", dtype=np.int64)
+    assert extended.shape == (1045, 5)
+    verify_partition(extended)
+    for row in extended.tolist():
+        check(row[:4], row[4], radius=100922481)
+    print("Verified the unique first failure for the first 172 maps.")
+    print("Map 173 covers the 7,780 vertices of the critical disk.")
+    print("Every closed disk of radius 1.00922481 passes on this point set.", flush=True)
 
 
 if __name__ == "__main__":

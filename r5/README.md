@@ -162,7 +162,9 @@ is either four or five.
 ## Disk restrictions and a rotational extension
 
 The [disk certificates and checker](disk-certificates/README.md) prove
-that every closed disk of radius 1.00773414 cuts out a four-colourable
-subgraph of the 8,450-point example, for every choice of centre.
-They also certify a 52,899-vertex four-chromatic graph inside the open
-unit disk. Its 54,457-vertex rotational closure needs four or five colours.
+four-colourability for every closed disk of radius 1.00922481 on the
+8,450-point example. Three boundary vertices determine the exact first
+failure of the first 172 maps. A further map covers the critical disk.
+The same checker certifies a 52,899-vertex
+four-chromatic graph inside the open unit disk. Its 54,457-vertex
+rotational closure needs four or five colours.

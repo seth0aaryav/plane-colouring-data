@@ -14,49 +14,117 @@ tests the shortlisted squared distances exactly in the radical basis of
 
 ## Every disk centre on the 8,450-point example
 
-**Theorem.** Let P be the [8,450-point set](../../results/leanwalk_r1.05_8450_points.txt)
-and D any closed disk of radius 1.00773414. The unit-distance graph
-on P ∩ D admits a proper four-colouring.
-
-In particular, deleting vertices from this example cannot produce a
+**Theorem.** Every closed disk of radius **1.00922481** cuts out a
+four-colourable subgraph of the [8,450-point example](../../results/leanwalk_r1.05_8450_points.txt).
+Deleting points from this fixed configuration cannot produce a
 five-chromatic graph that fits in a disk of this radius or smaller.
-The theorem concerns subsets of this fixed configuration. It gives no
-universal bound for other point sets.
+Other point sets remain outside the scope of this result.
 
-### Proof
+The proof uses 173 colour maps. There is a way to see exactly where
+the first 172 stop working and why another map is useful.
 
-The full graph has 51,128 edges. Each line of [maps.txt](maps.txt)
-assigns one digit from 0 through 3 to each point of P in file order.
-A map can have monochromatic edges on P. It works throughout a box B
-of disk centres if every such edge has at least one endpoint excluded
-from every disk centred in B.
+### An exact threshold for the first 172 maps
 
-For a point p, enclose each coordinate in a rational interval. Let
-g(p,B) be the sum of the squared gaps between these intervals and
-the corresponding coordinate ranges of B. Overlapping intervals
-have gap zero. Thus g(p,B) is a lower bound on the squared distance
-from p to every centre in B. For each map f compute
+Let P be the [8,450-point example](../../results/leanwalk_r1.05_8450_points.txt).
+Let T be the triangle with vertices **765, 7565 and 1561** of P, and let
+R be its circumradius. The numbering starts at zero. Rational interval
+arithmetic gives
 
-    t(B,f) = min over monochromatic edges uv of max(g(u,B), g(v,B)).
+    1.00921996661 < R < 1.00921996662.
 
-A box is certified for closed disks of radius r whenever t(B,f) > r².
-To build the cover, choose the map with the largest threshold on each
-box. Split the box with the smallest current threshold into four children
-and choose the maps again on those children. This concentrates work on
-centres where the available colourings give the least margin.
+**Claim.** For every closed disk D of radius less than R, one of the
+first 172 maps is a proper four-colouring of the unit-distance graph
+on P ∩ D. This also holds for every open disk of radius R. For closed disks
+of radius R there is exactly one exception for this family, the circumdisk
+of T. Each of the 172 maps has a monochromatic unit edge in that disk.
 
-[boxes.txt](boxes.txt) contains 499 rows of the form
-`x_min x_max y_min y_max map_index`. Divide the four coordinates by
-100,000,000. The checker reconstructs the subdivision of the whole square
-[−4,4] × [−4,4] by integer midpoint splits, with both endpoints included
-on each axis. A centre outside the square misses P since every coordinate
-of P has absolute value below 2. Among all 499 boxes and their assigned
-maps from the 122 lines of maps.txt, the smallest threshold is
+The exceptional disk contains 7,780 points and 43,698 unit edges.
+Map 173 gives a proper four-colouring on all of them. This separates
+the failure of a particular family of maps from a chromatic obstruction.
 
-    10155281122026757 / 10000000000000000 > (100773414 / 100000000)².
+### Why the triangle determines the threshold
 
-This strict inequality includes the disk boundary. Any subset inherits
-the colouring by restriction.
+Consider finitely many maps on a finite point set, each with at least
+one conflict. Choose one monochromatic edge for each map. The smallest disk containing
+all endpoints of the chosen edges makes every map fail. Conversely, any
+closed disk where every map fails contains the endpoints of at least one
+such choice. Thus the first failure radius is the minimum enclosing radius
+over these finite choices. A smallest enclosing disk in the plane is
+supported by a diameter or a triangle. This motivates a search for small
+sets of boundary points.
+
+Here the three support vertices suffice for a matching lower bound.
+Write o for their circumcentre. The triangle is acute, so o is a strictly
+positive weighted average of its three vertices, with weights summing
+to one. For any disk centre z the same weighted average of the three
+squared distances to z equals
+
+    R² + |z − o|².
+
+Consequently a closed disk of radius at most R containing all three
+vertices must have centre o and radius R. An open disk of radius R
+necessarily misses at least one of them.
+
+### Certificate for all centres
+
+The full graph has 51,128 unit edges. Each line of [maps.txt](maps.txt)
+assigns one digit from 0 through 3 to every point of P in file order.
+Map indices are zero-based, so map 173 has index 172.
+The maps may have conflicts outside the disk in which they are used.
+
+[boxes.txt](boxes.txt) lists 817 rectangles of possible disk centres,
+one per row, in the format `x_min x_max y_min y_max i j k`. Divide the
+first four integers by 100,000,000. The checker reconstructs a complete
+subdivision by midpoint splits of the square [−4,4] × [−4,4], including
+all box boundaries. A centre outside the square misses the point set
+for these radii since all point coordinates have absolute value below 2.
+
+* On 814 rectangles the last two entries are −1. Map i works on the
+  whole rectangle.
+* On the remaining three rectangles, use map i when vertex 765 is
+  absent, map j when 7565 is absent, or map k when 1561 is absent.
+  Any applicable choice works. The triangle argument guarantees a
+  choice except at the stated closed circumdisk.
+
+To check a map on a box B, discard edges incident to the vertex assumed
+absent, if any. Enclose each coordinate of each endpoint p in a rational
+interval. Let g(p,B) be the sum of the squared gaps between those
+intervals and the corresponding coordinate ranges of B. Overlapping
+intervals have gap zero. This bounds the squared distance from p to every
+centre in B from below. For every remaining monochromatic unit edge uv,
+the checker verifies
+
+    max(g(u,B), g(v,B)) > (100921997 / 100000000)² > R².
+
+At least one endpoint must therefore lie outside the disk. Finally the
+checker encloses the circumcentre and radius using rational intervals,
+classifies every point relative to this circle, and verifies that each
+of the first 172 maps has a conflict on the closed circumdisk. The only points on its
+boundary are the three specified vertices.
+
+### Extending past the critical radius
+
+A separate SAT search colours the closed circumdisk. The checker
+verifies this new assignment on every induced edge. The last line of
+maps.txt extends that assignment to P. With the extra map available,
+[extended-boxes.txt](extended-boxes.txt) gives a second, independent
+partition into 1,045 rectangles. Its first four columns have the same
+meaning as in boxes.txt. Its fifth column gives one map for the whole
+rectangle. The checker verifies the strict endpoint exclusion inequality
+with radius 1.00922481 for every monochromatic edge, without omitting
+any vertex. This proves the theorem including the disk boundary.
+
+### How the maps were found
+
+For each rectangle, score each map by its least squared exclusion bound
+over all monochromatic edges. Split the rectangle with the weakest best
+score and choose maps again on the children. To improve the maps near
+a difficult centre, align the palettes of several promising maps on the
+retained vertices. Start each vertex with a short list of suggested
+colours. When a SAT solver reports a conflict, use the conflicting
+restrictions to decide which lists to expand. Retain successful maps
+and score the rectangles again. The final proof depends only on the
+published coordinates, maps and box assignments.
 
 ## A four-chromatic extension and its rotational closure
 
