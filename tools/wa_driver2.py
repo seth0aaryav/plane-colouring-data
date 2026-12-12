@@ -4,7 +4,7 @@ inside each round (--share over this round's worker files), 45-minute rounds by 
 the worker logs of earlier rounds for a FORCED / NOT forced result that no driver has handled yet.
 30 Nov 2026: a FORCED answer is certified on the round preload + ALL of that round's worker files (live sharing means
 the FORCED worker also used other workers' clauses), also when the FORCED answer is found at start-up.
-30 Nov 2026: per-round worker settings from runs/mono/wa_drive/next_round.json (written by tools/wa_autopilot.py),
+30 Nov 2026: per-round worker settings from runs/mono/wa_drive/next_round.json (optional),
 validated, with the old defaults as fallback; each round's settings are saved in rN/plan.json.
 Original description:
 W_A driver (30 Nov 2026): keep the far-region CEGAR on the window W_A (27 circle points, 307.1..120.0 deg) going in
@@ -16,7 +16,7 @@ different seed colouring (so a different far region and different phases), its o
 pool, and the shared refill directory; (3) wait. A worker's FORCED (open-gadget solve UNSAT, or an empty core) is
 re-proved at once by tools/far_certify.py with Kissat on exactly the clauses that worker used, and the driver stops; a
 worker's SAT answer (a colouring of open 4H4 + W_A, checked on the complete graph by far_cores itself) would mean W_A does
-NOT force the pair, and the driver stops too. Nothing here is claimed before the second solver agrees.
+NOT force the pair, and the driver stops too. A FORCED answer counts only once the second solver agrees.
 Usage: python -I tools/wa_driver.py [--workers 7] [--round-minutes 30]
 """
 import argparse, glob, json, os, re, subprocess, sys, time
@@ -87,7 +87,7 @@ SEEDDIR = os.path.join(ROOT, "runs/mono/hitting_all")
 
 
 def round_plan(a):
-    """settings for the next round. tools/wa_autopilot.py may write runs/mono/wa_drive/next_round.json =
+    """settings for the next round. An optional runs/mono/wa_drive/next_round.json =
     {"workers": k, "minutes": m, "per_worker": [{"seed": "ext_5", "minimize": 3000, "reverse": false}, ...]}.
     Anything missing or invalid falls back to the defaults (SEEDS[i], --minimize 3000, forward pool, --round-minutes),
     so a bad file can never stop a round. Only the search strategy changes - never the formula or the clauses."""
