@@ -1,4 +1,4 @@
-"""Verify both disk certificates using integer arithmetic for all decisions."""
+"""Verify the disk and colouring certificates using integer arithmetic for all decisions."""
 from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations, permutations, product
@@ -154,6 +154,101 @@ def verify_swaps(seed, fixed, rot, edges, adj):
     print("Verified the minimum of two individual blockers for 18 families.")
 
 
+def digits(line, size, alphabet="0123"):
+    assert len(line) == size and set(line) <= set(alphabet)
+    return np.frombuffer(line.encode("ascii"), dtype=np.uint8) - ord("0")
+
+
+def verify_classes(edges, adj, closure, fixed, rot):
+    """Each marked set retains its colour partition under every Kempe change."""
+    rows = (HERE / "kempe.txt").read_text().splitlines()
+    assert len(rows) == 34
+    cols = [digits(row, M) for row in rows[::2]]
+    masks = [digits(row, M, "01").astype(bool) for row in rows[1::2]]
+    u, v = edges[edges[:, 1] < M].T
+    for col, mask in zip(cols, masks):
+        assert np.all(col[u] != col[v]) and set(col[mask]) == set(range(4))
+        for a, b in combinations(range(4), 2):
+            unseen = set(np.flatnonzero(mask & ((col == a) | (col == b))).tolist())
+            stack = [unseen.pop()]
+            while stack:
+                x = stack.pop()
+                for y in adj[x]:
+                    if y in unseen:
+                        unseen.remove(y)
+                        stack.append(y)
+            assert not unseen
+
+    # All four reference colours occur. Five or more ordered pairs of
+    # labels imply that one reference colour has split into two or more.
+    def split(i, j):
+        t = masks[i]
+        return len(np.unique(4*cols[i][t] + cols[j][t])) > 4
+
+    assert all(split(i, j) or split(j, i) for i, j in combinations(range(17), 2))
+    for i in reversed(range(6)):
+        assert np.array_equal(cols[i], closure[:M])
+        closure = closure[rot]
+    assert np.array_equal(cols[6], fixed)
+    print("Verified 17 distinct Kempe classes on the 52,899-point graph.", flush=True)
+    return masks[6]
+
+
+# In the coordinate basis, columns after the denominator give u and v
+# for the reflection (x, y) -> (u*x + v*y, v*x - u*y).
+REFLECTIONS = [
+    (8,  [7, 0, 0, 0],   [0, 0, 0, -1]),
+    (16, [-7, 0, 3, 0],  [0, 7, 0, 1]),
+    (2,  [1, 0, 0, 0],   [0, 1, 0, 0]),
+    (2,  [1, 0, 0, 0],   [0, -1, 0, 0]),
+    (16, [-7, 0, -3, 0], [0, -7, 0, 1]),
+]
+
+
+def reflected_union(p, axis):
+    def multiplication(coefficients):
+        z = coefficients + [0]*4
+        return np.array([[z[i ^ j]*udg.COEF[i ^ j][j] for j in range(8)]
+                         for i in range(8)], dtype=np.int64)
+
+    den, u, v = REFLECTIONS[axis]
+    a, b = multiplication(u), multiplication(v)
+    matrix = np.block([[a, b], [b, -a]])
+    assert np.array_equal(matrix @ matrix, np.eye(16, dtype=np.int64)*den**2)
+    raw = p @ matrix.T
+    assert np.all(raw % den == 0)
+    return np.unique(np.vstack((p, raw // den)), axis=0)
+
+
+def verify_reflections(points, large):
+    rows = (HERE / "reflections.txt").read_text().splitlines()
+    assert len(rows) == 9
+    small = digits(rows[0], M, "01").astype(bool)
+    assert small.sum() == 15926 and large.sum() == 21987 and np.all(~small | large)
+    # Mask, reflection, vertex and edge counts, and a seven-point obstruction.
+    cases = [
+        (small, 0, 23327, 141305, [70, 13, 16, 1, 724, 236, 250]),
+        (small, 1, 23099, 140055, [93, 15, 19, 2, 801, 292, 309]),
+        (small, 2, 31814, 162296, [104, 107, 436, 444, 8, 7, 108]),
+        (small, 3, 31816, 162327, [147, 574, 580, 1633, 0, 19, 20]),
+        (small, 4, 23308, 141149, [103, 405, 409, 1228, 0, 11, 12]),
+        (large, 0, 30665, 198386, [228, 56, 66, 5, 1426, 598, 631]),
+        (large, 1, 30532, 197224, [230, 56, 67, 7, 1431, 597, 629]),
+        (large, 4, 30595, 197854, [192, 46, 55, 4, 1295, 527, 558]),
+    ]
+    for row, (mask, axis, size, count, w) in zip(rows[1:], cases):
+        p = reflected_union(points[:M][mask], axis)
+        assert len(p) == size and udg.inside_open_disk(p, 0, 0, Fraction(199999, 200000))
+        edges = complete_edges(p, intervals(p))
+        col = digits(row, size)
+        assert len(edges) == count and np.all(col[edges[:, 0]] != col[edges[:, 1]])
+        adj = udg.adjacency(size, edges.tolist())
+        links = [(i, j) for i, j in combinations(range(7), 2) if w[j] in adj[w[i]]]
+        assert all(any(z[i] == z[j] for i, j in links) for z in product(range(3), repeat=7))
+        print(f"Reflection {axis}, {size} vertices, {count} edges, chromatic number 4.",
+              flush=True)
+
+
 def verify_rotation():
     points = udg.load_points(HERE / "points.txt")
     assert points.shape == (L, 16)
@@ -171,7 +266,8 @@ def verify_rotation():
 
     seed = check("seed", N, 4, 346329)
     fixed = check("extension", M, 4, 349203)
-    check("closure", L, 5, 359799)
+    closure = check("closure", L, 4, 359799)
+    assert closure[[15393, 26234, 37076, 37077, 26236, 15394]].tolist() == [0, 0, 1, 1, 2, 2]
     w = [15, 695, 154, 2385, 4438, 210, 1130]
     links = [(i, j) for i, j in combinations(range(7), 2) if w[j] in adj[w[i]]]
     assert all(any(c[i] == c[j] for i, j in links) for c in product(range(3), repeat=7))
@@ -180,6 +276,8 @@ def verify_rotation():
     verify_cases(rot, adj)
     verify_swaps(seed, fixed, rot, edges, adj)
     verify_prices(seed, adj)
+    large = verify_classes(edges, adj, closure, fixed, rot)
+    verify_reflections(points, large)
 
 
 SUPPORT = (765, 7565, 1561)

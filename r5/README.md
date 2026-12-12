@@ -165,6 +165,7 @@ The [disk certificates and checker](disk-certificates/README.md) prove
 four-colourability for every closed disk of radius 1.00922481 on the
 8,450-point example. Three boundary vertices determine the exact first
 failure of the first 172 maps. A further map covers the critical disk.
-The same checker certifies a 52,899-vertex
-four-chromatic graph inside the open unit disk. Its 54,457-vertex
-rotational closure needs four or five colours.
+The 52,899-vertex extension and its 54,457-vertex rotational closure
+both have chromatic number four. The extension has at least 17 Kempe
+equivalence classes of four-colourings. The checker also certifies
+eight four-chromatic graphs formed by reflecting subsets of the extension.

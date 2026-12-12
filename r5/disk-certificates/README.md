@@ -1,6 +1,6 @@
 # Disk restrictions and a rotational extension
 
-Two finite computations test ways of finding five-chromatic unit-distance
+These finite computations test ways of finding five-chromatic unit-distance
 graphs in the open unit disk. Run the checker from the repository root
 with NumPy and SciPy installed.
 
@@ -136,7 +136,7 @@ Every vertex lies at distance strictly below 199999/200000 from the origin.
 | ---: | ---: | :---: | --- |
 | 52,471 | 346,329 | 4 | [Seed](seed.colours) |
 | 52,899 | 349,203 | 4 | [Extension](extension.colours) |
-| 54,457 | 359,799 | 4 or 5 | [Closure](closure.colours) |
+| 54,457 | 359,799 | 4 | [Closure](closure.colours) |
 
 Each colouring lists one digit per vertex. The seven vertices
 `15 695 154 2385 4438 210 1130` already require four colours.
@@ -206,5 +206,73 @@ split into seven disjoint classes under rotation and palette permutation.
 
 Checking one representative per class suffices because rotation is a
 graph automorphism. This reduction imposes no symmetry on a full
-colouring. The checker verifies the partition. The existence of a
-four-colouring of the closure remains undecided here.
+colouring. The checker verifies the partition.
+The supplied [four-colouring](closure.colours) realizes `001122` on
+the ring. Together with the seven-vertex lower bound this proves the
+closure has chromatic number **four**.
+
+### At least 17 Kempe classes on the 52,899-vertex graph
+
+A Kempe change exchanges two colours on one connected component of
+the subgraph they induce. The 17 proper four-colourings in
+[kempe.txt](kempe.txt) are pairwise unreachable by any sequence of
+such changes, even allowing arbitrary renaming of the four colours.
+
+For each colouring the file gives two lines of 52,899 digits. The
+first gives the colours in vertex order and the second marks a subset
+with ones. The first six colourings restrict the closure colouring
+after rotating the input vertices by 5, 4, 3, 2, 1 and 0 steps of 60
+degrees, respectively. The seventh is [the extension](extension.colours).
+
+**Proof.** Each marked subset contains all four colours. Within the
+subset each pair of colours induces a connected graph. Thus every
+vertex in the subset carrying either colour of a chosen pair belongs
+to the same two-colour component of the full graph. A Kempe change
+either exchanges the two labels throughout the subset or leaves it
+unchanged. In either case all six connectivity properties persist.
+By induction the partition of the subset into colour classes is
+invariant under every sequence of changes.
+
+For each of the 136 pairs of colourings, the checker finds more than
+four distinct ordered pairs of labels on at least one of their two
+marked subsets. On that subset a class of the reference colouring
+splits into multiple classes in the other colouring. The invariant
+therefore separates the two. This proves a lower bound on the number
+of classes without assuming that the list is exhaustive.
+
+### Eight four-chromatic reflected unions
+
+Let S be the 15,926 vertices marked by the first line of
+[reflections.txt](reflections.txt) and L the 21,987 vertices marked
+for the seventh colouring in [kempe.txt](kempe.txt). Both use the
+52,899-vertex ordering, and S is a subset of L. Given X equal to S
+or L, take the union of its points with their images under the
+reflection T(x,y) = (ux + vy, vx − uy).
+
+| Reflection | u | v |
+| ---: | --- | --- |
+| 0 | 7/8 | −√15/8 |
+| 1 | (−7 + 3√5)/16 | (7√3 + √15)/16 |
+| 2 | 1/2 | √3/2 |
+| 3 | 1/2 | −√3/2 |
+| 4 | (−7 − 3√5)/16 | (−7√3 + √15)/16 |
+
+The next eight lines of reflections.txt give one colouring each, in
+the order below. Each digit corresponds to one distinct point of the
+union in lexicographic order of its 16 integer coefficients.
+
+| X | Reflection | Vertices | Unit edges |
+| --- | ---: | ---: | ---: |
+| S | 0 | 23,327 | 141,305 |
+| S | 1 | 23,099 | 140,055 |
+| S | 2 | 31,814 | 162,296 |
+| S | 3 | 31,816 | 162,327 |
+| S | 4 | 23,308 | 141,149 |
+| L | 0 | 30,665 | 198,386 |
+| L | 1 | 30,532 | 197,224 |
+| L | 4 | 30,595 | 197,854 |
+
+The checker reconstructs the unions, verifies the strict radius bound
+199999/200000 and checks each colouring against every unit edge. In
+each graph it also checks seven vertices against all possible assignments
+of three colours. These conclusions apply to the listed finite graphs.
