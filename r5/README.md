@@ -169,3 +169,11 @@ The 52,899-vertex extension and its 54,457-vertex rotational closure
 both have chromatic number four. The extension has at least 17 Kempe
 equivalence classes of four-colourings. The checker also certifies
 eight four-chromatic graphs formed by reflecting subsets of the extension.
+
+## Boundary colourings
+
+[Three alternating sectors near the rim](boundary/README.md) cannot
+each be monochromatic in a proper four-colouring of the open unit disk,
+even within an arbitrarily thin outer band. The proof leaves the three
+intervening sectors free. A separate exact checker verifies finite
+precolouring obstructions on a forest and on integer grids.
