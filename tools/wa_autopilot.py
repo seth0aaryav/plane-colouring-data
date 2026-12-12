@@ -1,5 +1,5 @@
 """
-W_A autopilot v2 (30 Nov 16:40). A local, rule-based supervisor: plain Python, no network.
+W_A autopilot v2 (30 Nov 2026). A rule-based scheduler in plain Python.
 EVERY 3 SECONDS it
   - scans every log under runs/ and results/ (about 1,000 files, ~30 ms) and raises a macOS notification (plus a line
     in runs/mono/AUTOPILOT_EVENTS.log) when any job prints a RESULT / CERTIFIED / NOT 4-colourable / FORCED line or a
@@ -18,10 +18,9 @@ EVERY 30 SECONDS it
     worker of the same round);
   - reports round starts (with the plan), round ends, stalled workers (nothing written for 20 min), new colourings, low
     memory, and once an hour a digest.
-Hard limits, by construction: it never deletes a file, never kills or pauses a process, never edits a tool and never
-sends anything anywhere. It writes only its own files and next_round.json, and starts only the W_A driver, W_A
-workers or far_certify. A FORCED answer is reported as a claim until far_certify (Kissat) prints CERTIFIED.
-Hand-over: each autopilot writes its pid to runs/mono/autopilot.pid; an older one that sees a newer pid there exits.
+Scope: it writes only its own files and next_round.json, and starts only the W_A driver, W_A workers or far_certify;
+it deletes no files and stops no processes. A FORCED answer is reported as a claim until far_certify (Kissat) prints CERTIFIED.
+Single instance: each autopilot writes its pid to runs/mono/autopilot.pid; an older one that sees a newer pid there exits.
 Usage: python -I tools/wa_autopilot.py [--once] [--no-notify] [--test-notify] [--selftest-meter]
 """
 import glob, json, math, os, random, re, statistics, subprocess, sys, threading, time
@@ -465,7 +464,7 @@ def make_plan(st, ps):
     fin = [y for y in ys if y["done"]]                 # learn from FINISHED workers only (partial rounds are noisy)
     ps_seed, ps_min = posterior(fin, "seed", SEEDS, cur), posterior(fin, "minimize", MINIS, cur)
     ps_skip = posterior(fin, "skip", [False, True], cur)
-    # A/B test of the full-colouring skip (16:50). No automatic adoption: the clause-rate reward is biased against
+    # A/B test of the full-colouring skip. No automatic adoption: the clause-rate reward is biased against
     # skipping (skipping workers spend their time on slower global solves), so the result is reviewed by hand using the
     # per-phase clause tags (rN/wK/WA_blocking_phase.txt) - set ab_done by hand after that review.
     ab_done = False
@@ -496,7 +495,7 @@ def make_plan(st, ps):
     plan["defaults"] = dict(skip_full=True, cube=False)   # for workers beyond per_worker (top-ups, replacements)
     if os.path.isfile(os.path.join(CUBEDIR, "manifest.json")):
         plan["cubes"] = CUBEDIR_REL                   # read by every far_cores_fed3 worker at its start
-    # 60-min rounds (17:30): a restart costs every worker its warm solver, its cube progress and a 765k-clause rebuild;
+    # 60-min rounds: a restart costs every worker its warm solver, its cube progress and a 765k-clause rebuild;
     # live sharing already spreads clauses inside a round, so fewer restarts lose little (driver accepts 10-180)
     plan["minutes"] = 60
     return plan, ps_seed, ps_min, ys

@@ -1,5 +1,5 @@
 """
-far_cores_fed2 (30 Nov 14:40): tools/far_cores_fed.py plus three things for the W_A push.
+far_cores_fed2 (30 Nov 2026): tools/far_cores_fed.py plus three things for the W_A push.
  --pool-shard i/K   take only every K-th pool colouring (offset i), so K workers split the free candidates;
  --refill DIR       when the free candidates are used up and the open-gadget solve finds a NEW separating colouring, save it
                     to DIR (one line of colours) and also try its up-to-36 symmetry variants (mirror x 6 rotations x centre

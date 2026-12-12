@@ -1,5 +1,5 @@
 """
-Core rigidity of Parts' open gadget (30 Nov 2026, night idea 119; companion of tools/wa_flip_core.py).
+Core rigidity of Parts' open gadget (30 Nov 2026; companion of tools/wa_flip_core.py).
 
 K(rho) = the points of open 4H4 at distance <= rho from the centre (centre excluded). For a prime w in {P, P'}, c in
 F_4*, and a permutation s of the colours, K is (w, c, s)-FLIP if on every component C of the residue-c subgraph of open

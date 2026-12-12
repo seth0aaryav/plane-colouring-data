@@ -6,7 +6,7 @@ means S FORCES the pair. NOTFLIP(K) is a stronger condition than NOTFLIP(rings),
 
 Original description (tools/ring_cegar_wa.py):
 Decide whether a window of circle points FORCES the pair, by counterexample-guided search on the ring core
-(1 Dec 2026, night idea 122; the window version of tools/ring_cegar.py).
+(1 Dec 2026; the window version of tools/ring_cegar.py).
 
 Window formula WF(S): open 4H4 + the circle points S (exact edges, as tools/cold_sets.py writes it), colour(0,0) = 0,
 colour(8/9,0) = 1. S forces the pair iff WF(S) is UNSAT. With K = rings(S) + (8/9,0):

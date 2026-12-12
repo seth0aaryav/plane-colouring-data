@@ -1,5 +1,5 @@
 """
-Forced pairs under 5 colours (30 Nov 2026, direction 116): the route to an explicit 6-chromatic unit-distance graph.
+Forced pairs under 5 colours (30 Nov 2026): the route to an explicit 6-chromatic unit-distance graph.
 
 If some finite unit-distance graph G has two points a, b at distance d >= 1/2, d != 1, with colour(a) = colour(b) in
 EVERY 5-colouring, then G together with its rotation about a by 2 arcsin(1/(2d)) is not 5-colourable.

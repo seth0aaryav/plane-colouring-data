@@ -1,5 +1,5 @@
 """
-Does the arithmetic F_4 colouring EXPLAIN the natural colours? (30 Nov 2026, testing idea 113)
+Does the arithmetic F_4 colouring EXPLAIN the natural colours? (30 Nov 2026)
 
 For each search colouring: find the prime (P or P') and the two colour permutations s1, s2 such that the colouring of
 the open points is s1(rho(z)) on one region and s2(rho(z)) on another (the two "phases"). Then for every circle

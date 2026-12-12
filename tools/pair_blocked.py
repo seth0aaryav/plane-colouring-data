@@ -1,5 +1,5 @@
 """
-Lemma test (idea 62): can two given circle points p, q BOTH be blocked in a separating colouring of open 4H4?
+Lemma test: can two given circle points p, q BOTH be blocked in a separating colouring of open 4H4?
 (A circle point is blocked when its interior neighbours use all three colours other than the centre's colour 0.)
 Formula: open 4H4, (0,0) = colour 0, (8/9,0) = colour 1, colour 3 banned at one neighbour of (8/9,0) (sound: the 2<->3
 swap keeps blocked points blocked), plus, for x in {p, q} and c in {1,2,3}, "some interior neighbour of x has colour c".

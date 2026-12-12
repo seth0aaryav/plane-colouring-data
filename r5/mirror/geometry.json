@@ -1,0 +1,21 @@
+{
+  "denominator": 15552,
+  "side_vertices": 61006,
+  "side_edges": 352009,
+  "unit_cross_edges": 18,
+  "vertices": 122011,
+  "edges": 704036,
+  "hub": 30494,
+  "tips": [
+    30930,
+    51453,
+    30935
+  ],
+  "arithmetic_five_verified": true,
+  "squared_radius_upper_bound": "164285865234471401670320098785244464948721/164287517789578530433972735416729600000000",
+  "hashes": {
+    "side.txt": "0177a7cf1c49c5da0f9c69bcc574b50ed1dd5efbc16de8ffcd2ff2a782f36aa3",
+    "edges.npy": "98a74e7cff4cf35cc859e442f5bb1f278d497ae5fbd4a166a2b3ab6e95a3024d",
+    "cross.txt": "23fc9308aea25e900df1cb72ef1e2f8a07b62210b67040fff338f3dd42e874b7"
+  }
+}

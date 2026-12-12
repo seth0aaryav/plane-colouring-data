@@ -1,0 +1,13 @@
+# pairs (p, q) of the pool (0-based indices) tested for forcing; each is separated by radius1_separating_<p>_<q>.txt
+43 8524
+250 2267
+302 4245
+1689 10442
+2188 9116
+2349 10083
+3845 4024
+4446 3863
+5573 3367
+6107 1868
+8933 10442
+9553 9647

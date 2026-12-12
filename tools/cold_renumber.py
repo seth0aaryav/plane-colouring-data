@@ -1,5 +1,5 @@
 """
-Unseeded colourings by renumbering (idea 65b). Is the near rotation-invariance of the family colourings (idea 66) an
+Unseeded colourings by renumbering. Is the near rotation-invariance of the family colourings an
 artefact of seeded searches? This solves the SAME instance - open 4H4, (0,0) = colour 0, (8/9,0) = colour 1, colour 3
 banned at one neighbour of (8/9,0) (sound by the 2<->3 swap) - from scratch with CaDiCaL's DEFAULT phases, but on a
 randomly RENUMBERED copy of the formula (vertex ids permuted, clause order shuffled), which changes the search without

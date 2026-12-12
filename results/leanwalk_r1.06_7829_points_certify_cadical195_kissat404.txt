@@ -1,0 +1,14 @@
+# certificate of results/leanwalk_r1.06_7829_points.txt (copied from runs/lean/peel4_r106/core/CANDIDATE_cadical195.txt and _kissat404.txt; tools/certify.py, two solvers)
+points: 7829 (distinct) | edges: 46786 | min degree 4
+strictly inside the open disk, centre (-37/2000, 69/4000), radius 53/50: True
+4-colourable according to cadical195: False   (23697s)
+every point is a point of set_points.txt: True
+the parent's published 5-colouring is proper on this graph: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 7829 points, in the disk
+# second run (Kissat), from the same point file:
+points: 7829 (distinct) | edges: 46786 | min degree 4
+strictly inside the open disk, centre (-37/2000, 69/4000), radius 53/50: True
+4-colourable according to kissat404: False   (6785s)
+every point is a point of set_points.txt: True
+the parent's published 5-colouring is proper on this graph: True
+RESULT: CERTIFIED 5-chromatic unit-distance graph, 7829 points, in the disk

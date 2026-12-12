@@ -1,5 +1,5 @@
 """
-W_A cube-and-conquer: cube files, splitting and the coverage check (30 Nov 17:10).
+W_A cube-and-conquer: cube files, splitting and the coverage check (30 Nov 2026).
 
 The CEGAR decides W_A through G = open gadget clauses + all W_A blocking clauses (every blocking clause is implied by
 the full formula F): W_A FORCES the pair as soon as G is unsatisfiable. Cube-and-conquer partitions G: choose k split

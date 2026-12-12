@@ -1,6 +1,6 @@
 """
 (far_ladder_fed: identical to tools/far_ladder.py except that each target runs tools/far_cores_fed.py - the CEGAR that
-tries the free symmetry-variant pool first; head-to-head 30 Nov 12:35 on W_A: 37 vs 0 new refutations in 15 min.)
+tries the free symmetry-variant pool first; head-to-head on W_A (30 Nov 2026): 37 vs 0 new refutations in 15 min.)
 Climb through a list of circle-point sets with tools/far_cores.py, always seeding from the verified colouring that misses
 the fewest points of the target. Every new separating colouring is turned into its largest extension (all circle points
 it can take, exactly, hexagon by hexagon) and re-checked on the COMPLETE unit-distance graph by

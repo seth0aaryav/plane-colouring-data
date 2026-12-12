@@ -1,0 +1,11 @@
+Attribution note (11 December 2026)
+===================================
+The rotation step described in README_centre_screen.txt (results/radius1_forcing/) and as "a related tool" in
+README_r5_open_candidates.txt (results/r5_open_candidates/) is not new. Two copies of a set that share one end p of a pair that
+every 4-colouring gives the same colour (a mono-pair), placed so that the other ends are at unit distance, is how J. Parts
+placed a 5-chromatic unit-distance graph with 31,171 vertices and 180,942 edges in a disk of radius 1: two copies of a subgraph
+of the graph 4H4, each with a mono-pair of length 8/9 whose first end is the disk centre (Polymath16, seventeenth thread,
+comments 27111, 27124, 27128, 27155, 10-13 February 2021:
+https://dustingmixon.wordpress.com/2021/02/01/polymath16-seventeenth-thread-declaring-victory/#comment-27111).
+The screens here only show that the 10,786-point pool supplies no such pair near its centre. The 60-degree unions in
+results/r5_open_candidates/ use rotations about a point of the set in another way: no mono-pair is used or known there.

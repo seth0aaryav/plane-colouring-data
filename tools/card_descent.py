@@ -1,5 +1,5 @@
 """
-Cardinality descent towards a circle set S (idea 55): ask for a separating colouring of open 4H4 in which AT MOST k points
+Cardinality descent towards a circle set S: ask for a separating colouring of open 4H4 in which AT MOST k points
 of S are blocked (a circle point is blocked when its interior neighbours use all three colours other than the centre's),
 starting from the best verified colouring (k = its number of blocked points of S, minus one) and lowering k after each
 success. Any k works with any subset, so this is far looser than demanding one particular set of points.

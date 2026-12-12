@@ -1,5 +1,5 @@
 """
-Locality probe (idea 59): does a SMALL piece of open 4H4 already stop a set S of circle points from being added while
+Locality probe: does a SMALL piece of open 4H4 already stop a set S of circle points from being added while
 (0,0) and (8/9,0) keep different colours?
 The piece G_k = the points of open 4H4 within k steps (unit-distance edges) of the interior neighbours of S or of (8/9,0).
 The sub-instance has exactly the clauses of the full formula that mention only G_k, (0,0) and S ((0,0) = colour 0,

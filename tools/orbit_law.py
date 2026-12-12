@@ -1,5 +1,5 @@
 """
-Orbit-law analysis (idea 63). The 54 circle points of open 4H4 form 9 hexagons at exact rotations k*phi (k = -4..4,
+Orbit-law analysis. The 54 circle points of open 4H4 form 9 hexagons at exact rotations k*phi (k = -4..4,
 phi = arccos(sqrt(33)/6), so 2*phi = alpha = arccos(5/6), the Moser-spindle angle). This tool
  (1) reads every verified colouring (runs/mono/hitting_all/ext_*_colouring.txt; ext_fc* only with a .ok marker), takes
      its blocked circle points (those NOT in its verified extension) and checks the empirical ORBIT LAW: within each
