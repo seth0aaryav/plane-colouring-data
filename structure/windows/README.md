@@ -2,7 +2,7 @@
 
 Notation as in `structure/README.md` and `r5/README.md`. O is the open gadget (the 31,585 points of 4H4 strictly inside
 the unit circle), p0 = (0,0), p1 = (8/9,0). The ring of a circle point is its set of 16 neighbours in O. A colouring of O is
-flip on a set Q if, for one prime w in {P1, P2}, one c in F4* and one permutation s of the colours, on Q n C it agrees with
+flip on a set Q if, for one prime w in {P1, P2}, one c in F4* and one permutation s of the colours, on Q ∩ C it agrees with
 v -> s(v mod w) or with v -> s(v mod w + c), for every component C of the residue-c subgraph of O.
 
 Each formula below says: "the points of Q, the circle points of the window and the centre are properly 4-coloured (all

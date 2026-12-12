@@ -3,7 +3,7 @@ MAIN QUESTION with the inner-pair design: does O plus a window W of circle point
 (1 Dec 2026). Core C: the points of O within RC of (8/9,0), the circle points of W and the centre; generator: the points
 of O within RG of (8/9,0), the rings of W, W and the centre; extender: all of O u W. A learned clause is implied by
 "O u W properly 4-coloured with colour(centre) != colour(8/9,0)" (the extender includes the separation). Generator UNSAT
-=> W forces the pair => r5 < 1 by Lemma halfplane (W in an arc of less than 111.5 degrees). Certify everything!
+=> W forces the pair => r5 < 1 by the half-plane shift argument (tools/arc_shift_test.py) (W in an arc of less than 111.5 degrees). 
 
 Core C: the points of O within distance RC of the midpoint of the pair. Generator: the points of O within distance RG
 (> RC) of the midpoint, properly 4-coloured, colour(8/9) = 0, colour(y_A) != 0, plus every learned clause. Extender: the
@@ -15,7 +15,7 @@ whole of O (incremental CaDiCaL), solved under the assumptions "C is coloured as
  - generator UNSAT: no colouring of the generator region with the learned clauses separates the pair, so O FORCES the
    pair (one-solver claim; certify the clauses and the final formula with both solvers and DRAT).
 Usage: python -I tools/main_pair_cegar.py OUTDIR --angles a,b,... [--rc 0.3] [--rg 0.7] [--hours 6] [--shrink-seconds 5]
-Version 2: every learned or imported clause is also added under all 24 renamings of the colours (sound: the colouring
+every learned or imported clause is also added under all 24 renamings of the colours (sound: the colouring
 problem of O is invariant under colour permutations, so a pattern extends iff its renamings do).
 """
 import argparse, math, os, sys, time

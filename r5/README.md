@@ -44,7 +44,7 @@ writes those extensions to OUTDIR to be checked with `tools/check_mono_colouring
 smallest set of circle points meeting every complement (here 4).
 
 **An open question.** In the first 36 of these colourings (34 extensions plus `triples_T_*`), the circle points that
-cannot be added leave no gap wider than 50.3 degrees around the circle. A later one, `hitting_all_ext_fc1_*` (found by
+cannot be added leave no gap wider than 50.3 degrees around the circle. Another one, `hitting_all_ext_fc1_*` (found by
 fixing the colours of the points farthest from the missing circle point and learning which of those patterns cannot
 extend), breaks this: it takes 36 circle points in four runs of nine consecutive points (around 8°, 98°, 188° and 278°),
 so its blocked points leave a gap of 69.6°. In particular the 7 circle points nearest 0° (the direction of (8/9, 0)) do
@@ -52,8 +52,8 @@ not force the pair, and neither do the 7 nearest 180°; cold CaDiCaL and Kissat 
 20 minutes. Six more (`hitting_all_ext_fcP9a1-3_*` and their mirror images `hitting_all_ext_fcMfcP9a1-3_*`, 36 circle
 points each) show that the 9 consecutive circle points from 9.7° to 67.1°, from 26.4° to 76.8° and from 43.2° to 93.6°
 (and the mirror images of these three arcs) do not force the pair either. For the maximal sets of circle points inside an arc of less than 180° - θ ≈ 111.5° (22 of them up to the
-mirror), neither solver found a separating colouring in 20 minutes each for the 18 tried so far. If one of them forces the pair, two copies (the second rotated by
-θ), moved slightly, give r5 < 1. Nothing is claimed here: a solver time-out is not a proof.
+mirror), neither solver found a separating colouring in 20 minutes each for each of the 18 tried. If one of them forces the pair, two copies (the second rotated by
+θ), moved slightly, give r5 < 1. These are time-outs, not proofs.
 
 `colourings/*_open_centre_*.txt` are further colourings of the open gadgets (as noted above, the centre is isolated there).
 
@@ -87,7 +87,7 @@ his G440_k4.cnf is exactly the 4-colouring formula of the recomputed graph plus 
 Both G440 (2,099 edges) and G442 (2,100 edges) pass, and so do the three 442-vertex graphs he derived from G449
 (2,114, 2,135 and 2,156 edges).
 
-## Off-centre disks (2 Dec 2026)
+## Off-centre disks
 
 **Lemma.** Let |v| > 1/2, let σ be the reflection in a line ℓ through the origin with |v − σ(v)| = 1, and let c lie on ℓ.
 If a finite unit-distance graph X in the open disk D(c, R) contains (0,0) and v and forces them to share a colour, then
@@ -103,19 +103,19 @@ at 60 digits certifies every point strictly inside the disk. Re-run (about 20 mi
 
     python -I r5/offcentre/verify_gadget_m.py r5/offcentre/q_t3-5_R9-8_4673_points.txt --m 4 --pair q --t 3/5 --R 9/8
 
-(log of our run: `offcentre/q_t3-5_R9-8_4673_verify.log`). So X ∪ σ(X), at most 9,345 points, is a unit-distance graph
+(log: `offcentre/q_t3-5_R9-8_4673_verify.log`). So X ∪ σ(X), at most 9,345 points, is a unit-distance graph
 in a disk of radius below 9/8 that is not 4-colourable.
 
 **Radius 1 is out of reach of 4H4 for y_A.** `offcentre/4H4_yA_t9-20_R1_31069_points.txt` holds all 31,069 points of 4H4
 in the open disk D(c_A, 1), c_A = (9/20)(cos φ_A, sin φ_A), φ_A = π/6 − arcsin(1/(2|y_A|)) ≈ −15.23° (the mirror line of
 y_A). `offcentre/4H4_yA_t9-20_R1_31069_colouring.txt` is a 4-colouring that is proper on the complete unit-distance graph
 (177,979 edges, edge set proved complete in exact arithmetic) and gives (0,0) colour 0 (line 13187 of the point file)
-and y_A colour 1 (line 5595), so this point set does NOT force the pair:
+and y_A colour 1 (line 5595), so this point set does not force the pair:
 
     python -I tools/check_mono_colouring.py r5/offcentre/4H4_yA_t9-20_R1_31069_points.txt r5/offcentre/4H4_yA_t9-20_R1_31069_colouring.txt
 
 (log: `offcentre/4H4_yA_t9-20_R1_31069_check.log`). Forcing at radius 1 with this centre therefore needs points outside
-4H4; in 5H4 n D(c_A, 1) (110,037 points) this colouring does not extend (1,468 new points see all four colours).
+4H4; in 5H4 ∩ D(c_A, 1) (110,037 points) this colouring does not extend (1,468 new points see all four colours).
 
 **Certified forcing at radius 11/10 with the denser 5H4.** `offcentre/5H4_yA_t9-20_R11-10_132455_points.txt`: all
 132,455 points of 5H4 in the open disk D(c_A, 11/10) (same centre c_A as above). Every proper 4-colouring gives (0,0) and
@@ -150,11 +150,11 @@ radius below 217/200 that is not 4-colourable. Re-run:
 ## Overlapping point sets in the open disk
 
 The [overlap data and checker](overlap/README.md) give a 62,133-point test graph,
-five certified four-chromatic graphs and a minimum cover of 108 colouring families.
+five certified 4-chromatic graphs and a minimum cover of 108 colouring families.
 
 ## Three rounds of component swaps on a reflected graph
 
 The [122,011-vertex graph and six proof certificates](mirror/README.md) show
-that three rounds of component swaps from the given four-colouring of each
-half cannot yield a proper four-colouring of the union. Its chromatic number
+that three rounds of component swaps from the given 4-colouring of each
+half cannot yield a proper 4-colouring of the union. Its chromatic number
 is either four or five.

@@ -1,5 +1,5 @@
 """
-Decisive test for spindling below radius 1 (no new arithmetic needed).
+Test for spindling below radius 1 (no new arithmetic needed).
 
 A spindle rotation about a pivot c by the angle with cos = 1 - 1/(2 d^2) sends every point q at distance d
 from c to a point exactly 1 away from q. If a graph G inside the disk of radius r about c forces q to have

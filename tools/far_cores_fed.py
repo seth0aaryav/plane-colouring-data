@@ -1,5 +1,5 @@
 """
-far_cores with a FREE CANDIDATE POOL (30 Nov 2026). In tools/far_cores.py almost all the time goes into the
+far_cores with a FREE CANDIDATE POOL. In tools/far_cores.py almost all the time goes into the
 open-gadget solve that proposes the next unrefuted far-region pattern (W_A: 25,651 s of pattern generation vs 109 s of
 checks). But open 4H4 is exactly invariant under the 60-deg rotation and the mirror, and its centre is isolated, so every
 verified family colouring gives up to 36 genuine separating colourings for free (mirror x 6 rotations x centre colour

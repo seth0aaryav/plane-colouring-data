@@ -78,7 +78,7 @@ def main():
         st[int(i)] = v                                  # the last verdict per cube counts
     nu = sum(1 for i in range(66) if st.get(i) == "UNSAT")
     log(f"RESULT: {a.name}: {nu} of 66 cubes UNSAT, {sum(1 for i in range(66) if st.get(i) == 'unknown')} unknown, "
-        f"{66 - len(st)} not yet run" + (" - FORCED according to CaDiCaL: re-prove every cube with Kissat before any claim" if nu == 66 else ""))
+        f"{66 - len(st)} not yet run" + (" - FORCED according to CaDiCaL: re-prove every cube with Kissat before use" if nu == 66 else ""))
 
 
 if __name__ == "__main__":

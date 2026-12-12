@@ -8,7 +8,7 @@ Loop: take the farthest candidate of the formula's core not yet separated; write
 clause replaced by "y is not colour 0"; Kissat 4.0.4 solves it (tools/solve_cnf.py checks the model on every clause);
 then tools/edge_complete_check.py verifies the colouring on the COMPLETE unit-distance graph of FULL (all points,
 peeled ones included) and lists every candidate it separates. UNSAT for some y would make y FORCED (re-prove with
-both solvers before believing it); a time-out leaves y undecided.
+both solvers before use); a time-out leaves y undecided.
 Usage: python -I tools/centre_screen_kissat.py PREFIX FULL.txt OUTDIR [--minutes 20] [--rounds 12]
 """
 import argparse, math, os, re, subprocess, sys, time

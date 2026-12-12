@@ -26,6 +26,10 @@ radius1_separating_<p>_<q>.txt is a proper 4-colouring of the pool (one colour 0
 radius1_pool_points.txt; checked on all 65,759 exact unit edges) in which p and q get different colours. So the reflection
 construction does not apply to these pairs of this pool.
 
+The two-copy idea is J. Parts' construction of a 5-chromatic unit-distance graph in a disk of radius 1 (Polymath16,
+seventeenth thread, comments 27111-27155, 10-13 February 2021:
+https://dustingmixon.wordpress.com/2021/02/01/polymath16-seventeenth-thread-declaring-victory/#comment-27111).
+
 Check
 -----
 With tools/udg.py: load the pool (udg.load_points), list its exact unit edges (udg.unit_edges), and test that each colouring

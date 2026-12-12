@@ -5,14 +5,8 @@ __pycache__/
 third_party/
 data/*
 !data/polymath_4h4/
-runs/
-proofs/
 *.olean
 *.ilean
 lean/G773.out
-[p]aper/
-tools/tabucol
 *.bak
-tools/remote_setup.sh
-tools/campaign.py
 .DS_Store

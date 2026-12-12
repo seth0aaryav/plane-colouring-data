@@ -1,5 +1,5 @@
 """
-The infinite Parts ring (30 Nov 2026): is every 4-colouring of it a flip colouring?
+The infinite Parts ring: is every 4-colouring of it a flip colouring?
 
 M = the Z-span of the 54 unit vectors of H_4 (spokes) is a lattice of rank 4 (it lies in K = Q(sqrt-3, sqrt33), a
 4-dimensional Q-space); the infinite graph Gamma = Cay(M, spokes) has every point of degree 54 and no disk edge.

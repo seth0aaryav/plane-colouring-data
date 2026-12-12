@@ -1,5 +1,5 @@
 """
-Natural colours and witnesses in Parts' gadget 4H4 (30 Nov 2026).
+Natural colours and witnesses in Parts' gadget 4H4.
 
 For a separating colouring of open 4H4 and a circle point q, the ring of q is its 16 open neighbours other than the
 centre; nu(q) is the colour the ring misses (the ring always uses exactly 3 colours in every colouring found).

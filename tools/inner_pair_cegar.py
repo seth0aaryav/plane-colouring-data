@@ -1,5 +1,5 @@
 """
-Counterexample-guided search: does the open gadget O alone force (8/9, 0) and y_A to share a colour?  (1 Dec 2026)
+Counterexample-guided search: does the open gadget O alone force (8/9, 0) and y_A to share a colour? 
 
 Core C: the points of O within distance RC of the midpoint of the pair. Generator: the points of O within distance RG
 (> RC) of the midpoint, properly 4-coloured, colour(8/9) = 0, colour(y_A) != 0, plus every learned clause. Extender: the

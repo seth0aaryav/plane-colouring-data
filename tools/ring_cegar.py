@@ -1,5 +1,5 @@
 """
-Decide the ring-rigidity lemma by counterexample-guided search (1 Dec 2026).
+Decide the ring-rigidity lemma by counterexample-guided search.
 
 LEMMA(K): every 4-colouring of open 4H4 is a flip colouring on K (K = the rings of a set of circle points, plus (8/9,0);
 see tools/wa_core_rigidity.py for "flip" and NOTFLIP). Generator: Kissat (fresh each round, via tools/solve_cnf.py); extender: incremental CaDiCaL:
@@ -15,7 +15,7 @@ Each round: G proposes a colouring P of K (non-flip). X is asked whether P exten
                  colouring of open 4H4 restricts to such a colouring (the derived clauses hold in open 4H4), so the
                  LEMMA HOLDS (one solver; certify: each derived clause by its own small proof, then G's final UNSAT).
 Writes OUTDIR/log lines, OUTDIR/clauses.txt (every derived clause with its round) and, at the end, the final generator
-formula as DIMACS for certification. A proof or a counterexample also goes to runs/BIG_EVENTS.log.
+formula as DIMACS for certification. A proof or a counterexample also goes to runs/findings.log.
 Usage: python -I tools/ring_cegar.py OUTDIR --ring-angles a,b,... [--min-degree 16] [--gen-seconds 1800]
                                          [--ext-seconds 900] [--hours 6]
 """
@@ -33,7 +33,7 @@ def say(m):
 
 
 def big(m):
-    with open(os.path.join(ROOT, "runs", "BIG_EVENTS.log"), "a") as f:
+    with open(os.path.join(ROOT, "runs", "findings.log"), "a") as f:
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} BIG ring_cegar: {m}\n")
 
 
@@ -139,14 +139,14 @@ def main():
             say(f"round {rnd}: generator undecided after {time.time() - t0:.0f}s - stopping (RESULT: unknown)"); break
         if r is False:
             say(f"RESULT: LEMMA HOLDS according to CaDiCaL - the generator is UNSAT after {len(derived)} derived clauses "
-                f"(round {rnd}); certify every derived clause and the final generator before any claim")
+                f"(round {rnd}); certify every derived clause and the final generator before use")
             out = os.path.join(a.out, "final_generator.cnf")
             allc = FG + [c for d in derived for c in expand(d)]
             with open(out, "w") as f:
                 f.write(f"p cnf {max(top, max(abs(l) for c in allc for l in c))} {len(allc)}\n" +
                         "".join(" ".join(map(str, c)) + " 0\n" for c in allc))
             big(f"ring-rigidity lemma for the rings of {', '.join(f'{t:g}' for t in ra)} HOLDS according to CaDiCaL "
-                f"({len(derived)} derived clauses; {out}) - one solver, certify before any claim")
+                f"({len(derived)} derived clauses; {out}) - one solver, confirm with the second solver and drat-trim")
             return
         mdl = r
         P = [x(v, next(y for y in range(4) if x(v, y) in mdl)) for v in K]

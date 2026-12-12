@@ -1,6 +1,6 @@
 """
 Reduce 'a window W of circle points forces the pair' to a minimal list of LEMMAS about the punctured gadget G'
-(open 4H4 without its isolated centre), using the natural colours nu(q) (30 Nov 2026).
+(open 4H4 without its isolated centre), using the natural colours nu(q).
 
 Lemma types (each one says: G' plus one or two new vertices with the given neighbourhoods is NOT 4-colourable):
   P(q)        nu(q) != colour(p)                 [new vertex z ~ ring(q), z forced to p's colour: edges p-ring(q)]

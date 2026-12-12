@@ -1,5 +1,5 @@
 """
-Arithmetic colourings of the Parts ring (30 Nov 2026).
+Arithmetic colourings of the Parts ring.
 
 Every point of every Minkowski sum nH_m (any n, any m) lies in the ring R = Z[w, e^{i phi}, 1/6] inside
 K = Q(sqrt(-3), sqrt(33)), where w = (1 + sqrt(-3))/2 and e^{i phi} = (sqrt(33) + sqrt(-3))/6, and every unit

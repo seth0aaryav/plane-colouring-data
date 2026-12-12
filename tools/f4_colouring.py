@@ -1,5 +1,5 @@
 """
-The arithmetic 4-colourings of Parts' gadget (30 Nov 2026).
+The arithmetic 4-colourings of Parts' gadget.
 
 Every point of nH_m is z = x + iy in the ring R = O_K[1/3], K = Q(sqrt(-3), sqrt(33)). 2 splits in K into two primes
 P, P' with residue field F_4, and every unit vector of H_m is a unit at both, so z -> (z mod P) in F_4 is a proper

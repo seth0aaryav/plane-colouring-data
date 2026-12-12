@@ -1,5 +1,5 @@
 """
-Forced pairs under 5 colours (30 Nov 2026): the route to an explicit 6-chromatic unit-distance graph.
+Forced pairs under 5 colours: the route to an explicit 6-chromatic unit-distance graph.
 
 If some finite unit-distance graph G has two points a, b at distance d >= 1/2, d != 1, with colour(a) = colour(b) in
 EVERY 5-colouring, then G together with its rotation about a by 2 arcsin(1/(2d)) is not 5-colourable.
@@ -71,7 +71,7 @@ def main():
             t = time.time(); r = None
             while r is None and time.time() - t < 120:
                 Sv.conf_budget(50000); r = Sv.solve_limited()
-        v = "FORCED (UNSAT) !!!" if r is False else ("not forced" if r else "unknown")
+        v = "FORCED (UNSAT) " if r is False else ("not forced" if r else "unknown")
         if r is not True or found < 3:
             print(f"    pair at distance {da:.4f}: {v}", flush=True)
         found += (r is False)

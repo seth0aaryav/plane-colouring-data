@@ -8,11 +8,10 @@ Each round:
   3. drat-trim reports which points the proof used (the core). By the lemma in drat_check.py
      those points alone are still not 4-colourable;
   4. CaDiCaL and Kissat prove the core graph again from its own point file (tools/certify.py);
-     only if BOTH say "no 4-colouring" is it saved, as runs/g8168_resume_core<k>/ (so the other
-     searches and the evening report pick it up) and as results/g8168_<N>_points*.
+     only if BOTH say "no 4-colouring" is it saved, as runs/g8168_resume_core<k>/ and as results/g8168_<N>_points*.
 
 Usage (from the project folder):
-  python -I tools/core_loop.py [--rounds 10] [--copy-to OTHER_PROJECT_FOLDER]
+  python -I tools/core_loop.py [--rounds 10] [--copy-to DIR]
 """
 
 import argparse

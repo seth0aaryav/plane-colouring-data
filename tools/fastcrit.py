@@ -364,7 +364,7 @@ class Crit:
             if col is None:
                 self.cand.append(v)
                 self.log(f"v = {v}: CaDiCaL says G - v is NOT 4-colourable ({dt:.0f}s) -> CANDIDATE removable vertex; "
-                         f"re-prove with the field's certifier (both solvers) before believing it")
+                         f"re-prove with the field's certifier (both solvers) before use")
                 if self.save_candidate:
                     self.save_candidate(v)
                 continue
@@ -443,7 +443,7 @@ def main():
     def save_candidate(v):
         path = os.path.join(a.outdir, f"candidate_minus_{v}_points.txt")
         udg.save_points(path, np.asarray(A)[[i for i in range(n) if i != v]])
-        log(f"saved {path} ({n - 1} points) - certify it with both solvers before believing anything")
+        log(f"saved {path} ({n - 1} points) - certify it with both solvers before use")
 
     Crit(n, E, a.outdir, log, sync=a.sync, save_candidate=save_candidate).run()
 

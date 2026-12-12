@@ -2,7 +2,7 @@
 STRIP VARIANT (strip_certify.py): the region is the open rectangle |x| < L, |y| < W/2 of the strip of width W.
 Usage: python -I tools/strip_certify.py POINTS.txt W L [--k 4] [--solvers cadical195 kissat404]
 
-Original description: certify a unit-distance graph with points in the compositum K = Q(zeta84, sqrt5, sqrt11) (96 integers per line,
+certify a unit-distance graph with points in the compositum K = Q(zeta84, sqrt5, sqrt11) (96 integers per line,
 denominator 4704; tools/compfield.py), independently of the search that produced it:
 
   1. every pair of points at float distance within 1e-6 of 1 is decided EXACTLY (v * conj(v) == 4704^2), so the

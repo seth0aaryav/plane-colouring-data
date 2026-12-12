@@ -1,5 +1,5 @@
 """
-Warm-started search for a colouring of the whole open gadget O that separates (8/9,0) and y_A (1 Dec 2026).
+Warm-started search for a colouring of the whole open gadget O that separates (8/9,0) and y_A.
 1) Solve the sub-gadget of O within distance RHO of the midpoint of the pair (separation required) and keep its model.
 2) Solve the whole of O with separation required, with initial phases taken from that model (points outside the
    sub-gadget get phases from a flip colouring: rho_P, which is proper on O). A solution is an explicit colouring of O
