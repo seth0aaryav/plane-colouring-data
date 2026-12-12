@@ -2,7 +2,7 @@
 
 Certified point files and code by Aaryav Seth (2026).
 
-**In short.** For disks of radius below 1.15, the smallest 5-chromatic unit-distance graph we know of before this
+For disks of radius below 1.15, the smallest 5-chromatic unit-distance graph we know of before this
 work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
 5-chromatic unit-distance graphs with **1,770 to 8,450 vertices in open disks of radius 1.17 down to 1.05**: for
 example 2,098 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's

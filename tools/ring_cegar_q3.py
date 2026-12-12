@@ -1,7 +1,7 @@
 """
 ring_cegar_q3.py (1 Dec 2026): ring_cegar_q2 plus the symmetry break "colour 3 banned at w" (w = the first neighbour
 of (8/9,0) in PC.EDGES order, exactly as tools/far_cores.py) and --share-ban: DIMACS clause files implied by WF(S) AND
-(w not 3) (the W_A autopilot pool), imported WITHOUT colour renaming. Sound: B2(S) is invariant under swapping colours 2
+(w not 3) (the W_A clause pool), imported WITHOUT colour renaming. Sound: B2(S) is invariant under swapping colours 2
 and 3, so B2(S) AND (w not 3) is unsatisfiable iff B2(S) is; clauses implied by WF(S) stay implied after adding the unit.
 ring_cegar_q2.py (1 Dec 2026): tools/ring_cegar_wa.py with NOTFLIP on the small set Q* (--notflip-file) instead of on all
 of K, while the generator still proposes colours on all of K = rings + (8/9,0) (161 points), so that every extension check
