@@ -1,7 +1,7 @@
 """
 Overnight supervisor for the far-cores climbs (checks every 5 minutes until 15:00; never kills or pauses anything).
   - when a climb reports "STOP: NAME is FORCED", it runs tools/far_certify.py (Kissat re-proves every blocking clause and
-    the final step) on that target and logs the outcome - a claim still needs the user's OK;
+    the final step) on that target and logs the outcome - nothing is announced before a manual check;
   - when the planned climbs of a stage have all finished, it starts the next stage (new lock folder, longer time),
     keeping at most 4 climbs running;
   - after each finished climb it re-runs tools/mirror_family.py so mirrored colourings reach the family.
