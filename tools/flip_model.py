@@ -1,5 +1,5 @@
 """
-Flip model for W_A (30 Nov 2026, from idea 113).
+Flip model for W_A (30 Nov 2026).
 
 THEOREM (elementary): let rho = reduction modulo a prime P above 2 (into F_4) and c in F_4 minus {0}. Flipping the colours
 x -> x + c on any union of connected components of the "residue-c subgraph" (edges whose unit vector u has rho(u) = c)

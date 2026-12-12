@@ -1,5 +1,5 @@
 """
-Transport open-gadget clauses through the 12 symmetries of open 4H4 (1 Dec 2026, idea 3 of the morning brainstorm).
+Transport open-gadget clauses through the 12 symmetries of open 4H4 (1 Dec 2026).
 
 Open 4H4 (pair_cegar.PC.O, 8 integers per point: x = (x1 + x3 sqrt3 + x11 sqrt11 + x33 sqrt33)/2592, y likewise) is
 invariant under rotation by 60 degrees and under complex conjugation (H4 is), so a clause implied by the open-gadget

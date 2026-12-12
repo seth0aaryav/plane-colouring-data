@@ -1,5 +1,5 @@
 """
-Cold random sampling (idea 65): are the structure law and the orbit law (tools/orbit_law.py) artefacts of how the 71
+Cold random sampling: are the structure law and the orbit law (tools/orbit_law.py) artefacts of how the 71
 family colourings were found (many by searches seeded from earlier colourings, half of them mirror images)?
 This draws separating colourings of open 4H4 from COLD random starts (a random colour phase per vertex, CaDiCaL, no seed
 colouring, no circle points), extends each one to every circle point it can take (exactly, hexagon by hexagon, PC.maxadd),

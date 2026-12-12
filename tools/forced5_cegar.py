@@ -1,9 +1,9 @@
 """
-Overnight counterexample-guided search for a 5-colour FORCED PAIR in Parts' lattice (30 Nov 2026, idea 117).
+Overnight counterexample-guided search for a 5-colour FORCED PAIR in Parts' lattice (30 Nov 2026).
 
 Graph: a finite set G of lattice points (sums of the 54 unit vectors of H4), edges along the 54 unit vectors.
 Pair: (-u, v) for unit vectors u, v with u + v in 5M, so |u + v| = 5/3; every flip 5-colouring gives the pair the same
-colour (checked 30 Nov 21:47). Loop:
+colour (checked 30 Nov 2026). Loop:
   1. find a 5-colouring of G with colour(-u) != colour(v) (CaDiCaL, incremental);
      UNSAT -> the pair is FORCED in every 5-colouring of G: then G and its rotation about -u by 2 arcsin(3/10)
      form a unit-distance graph that is NOT 5-colourable (to be certified independently before any claim);

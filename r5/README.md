@@ -146,3 +146,15 @@ the disk (logs `offcentre/5H4_yA_t9-20_R217-200_128972_*.log`). With their mirro
 radius below 217/200 that is not 4-colourable. Re-run:
 
     python -I r5/offcentre/verify_gadget_m.py r5/offcentre/5H4_yA_t9-20_R217-200_128972_points.txt --m 4 --pair yA --t 9/20 --R 217/200 --drat
+
+## Overlapping point sets in the open disk
+
+The [overlap data and checker](overlap/README.md) give a 62,133-point test graph,
+five certified four-chromatic graphs and a minimum cover of 108 colouring families.
+
+## Three rounds of component swaps on a reflected graph
+
+The [122,011-vertex graph and six proof certificates](mirror/README.md) show
+that three rounds of component swaps from the given four-colouring of each
+half cannot yield a proper four-colouring of the union. Its chromatic number
+is either four or five.

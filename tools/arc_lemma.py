@@ -1,5 +1,5 @@
 """
-The ARC LEMMA for Parts' gadget 4H4 (30 Nov 18:40).
+The ARC LEMMA for Parts' gadget 4H4 (30 Nov 2026).
 
 Observed in all separating colourings found (74/74 today): with the centre coloured 0 and the pair point p = (8/9,0)
 coloured 1, colour 1 occurs on the 17-point arc of EVERY circle point (on 3 to 7 of its points), so no circle point

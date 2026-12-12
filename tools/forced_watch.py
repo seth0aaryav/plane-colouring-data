@@ -1,5 +1,5 @@
 """
-Certification watcher for climbs the overnight supervisor cannot certify (audit, 30 Nov 11:20): the supervisor looks
+Certification watcher for climbs the overnight supervisor cannot certify (30 Nov 2026): the supervisor looks
 target specs up only in far_ladder_arcs/windows28/windows/windows26.txt, so a "STOP: NAME is FORCED" from a climb on any
 other target list (s8_*, p9_*, f10*) would raise a KeyError in it before tools/far_certify.py runs.
 Every 2 minutes this scans runs/mono/far_ladder_*.log; for each new FORCED claim it takes the spec from far_ladder.KNOWN

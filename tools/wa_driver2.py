@@ -1,13 +1,13 @@
 """
-W_A driver 2 (30 Nov 15:35): as tools/wa_driver.py, but the workers are tools/far_cores_fed3.py with LIVE clause sharing
+W_A driver 2 (30 Nov 2026): as tools/wa_driver.py, but the workers are tools/far_cores_fed3.py with LIVE clause sharing
 inside each round (--share over this round's worker files), 45-minute rounds by default, and at start-up it first checks
 the worker logs of earlier rounds for a FORCED / NOT forced result that no driver has handled yet.
-30 Nov 16:15: a FORCED answer is certified on the round preload + ALL of that round's worker files (live sharing means
+30 Nov 2026: a FORCED answer is certified on the round preload + ALL of that round's worker files (live sharing means
 the FORCED worker also used other workers' clauses), also when the FORCED answer is found at start-up.
-30 Nov 16:25: per-round worker settings from runs/mono/wa_drive/next_round.json (written by tools/wa_autopilot.py),
+30 Nov 2026: per-round worker settings from runs/mono/wa_drive/next_round.json (written by tools/wa_autopilot.py),
 validated, with the old defaults as fallback; each round's settings are saved in rN/plan.json.
 Original description:
-W_A driver (30 Nov 14:45): keep the far-region CEGAR on the window W_A (27 circle points, 307.1..120.0 deg) going in
+W_A driver (30 Nov 2026): keep the far-region CEGAR on the window W_A (27 circle points, 307.1..120.0 deg) going in
 rounds until it is decided.
 Each round: (1) pool every W_A refutation clause found so far (all runs/mono/far_ladder_*/WA_{blocking,preload}.cnf and
 the driver's own rounds; duplicates removed; every one of them is an implied clause of the same formula - an UNSAT core

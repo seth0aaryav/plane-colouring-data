@@ -1,5 +1,5 @@
 """
-Linear 5-colourings of the lattice of a 5-chromatic unit-distance graph (1 Dec 2026, brainstorm idea 1: the 5-colour
+Linear 5-colourings of the lattice of a 5-chromatic unit-distance graph (1 Dec 2026: the 5-colour
 analogue of the mod-P theory of Parts' lattice, aimed at an explicit 6-chromatic graph).
 
 The graph's points (tools/udg.py format: 16 integers over 96 in the basis 1, s3, s5, s15, s11, s33, s55, s165 for x

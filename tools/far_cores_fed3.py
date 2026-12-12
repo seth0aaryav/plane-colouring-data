@@ -1,5 +1,5 @@
 """
-far_cores_fed3 (30 Nov 15:30): tools/far_cores_fed2.py plus LIVE CLAUSE SHARING (idea 88).
+far_cores_fed3 (30 Nov 2026): tools/far_cores_fed2.py plus LIVE CLAUSE SHARING.
  --skip-full   (or "skip_full": true for this worker in runs/mono/wa_drive/next_round.json) also skip candidates
                 already excluded by ANY known clause as a full colouring (clauses of other far regions included)
  --cubes DIR    (or "cubes": DIR in runs/mono/wa_drive/next_round.json) cube-and-conquer: claim a cube of the
@@ -22,7 +22,7 @@ from pysat.solvers import Solver
 SHARE = [None]; SKIPFULL = [False]; CUBES = [None]
 
 
-# ---- cube-and-conquer (30 Nov 17:15): the cube tree of tools/wa_cubes.py; claims are atomic renames ----
+# ---- cube-and-conquer (30 Nov 2026): the cube tree of tools/wa_cubes.py; claims are atomic renames ----
 def _cube_log(D, cid, what):
     with open(os.path.join(D, "log", cid + ".txt"), "a") as f:
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {what} pid {os.getpid()}\n")
@@ -105,14 +105,14 @@ def cegar_fed3(nv, base, guarded, Rvars, minutes, log, blockfile=None, phases=No
     shared = [0]; sh = Sharer(SHARE[0], blockfile)
     st = lambda: dict(iterations=it, core_sizes=sizes, t1=t1s, t2=t2s)
     bf = open(blockfile, "w") if blockfile else None
-    # phase of every clause (pool / refill / global / local), one line per clause, same order (30 Nov 16:55)
+    # phase of every clause (pool / refill / global / local), one line per clause, same order (30 Nov 2026)
     tf = open(blockfile[:-len("_blocking.cnf")] + "_blocking_phase.txt", "w") if blockfile and blockfile.endswith("_blocking.cnf") else None
     counts = {}
     cube, cube_note = [None], [False]                  # the claimed cube (cid, literals, path), if any
     vof = [(lits[0] - 1) // 4 for lits in Rvars]
     refuted = lambda Pset: any(all(-l in Pset for l in blk) for blk in blocks_so_far)
     # a candidate is a FULL colouring: it is already excluded when it agrees with every literal of some known clause,
-    # also of clauses from other far regions (other seeds) that the far-pattern test above cannot see (30 Nov 16:50)
+    # also of clauses from other far regions (other seeds) that the far-pattern test above cannot see (30 Nov 2026)
     full_refuted = lambda c: any(all(c[(-l - 1) >> 2] == (-l - 1) & 3 for l in blk) for blk in blocks_so_far)
     timeup = lambda: time.time() - t0 > 60 * minutes
     def sync(force=False):
@@ -296,7 +296,7 @@ if __name__ == "__main__":
             import json
             cfg0 = json.load(open(os.path.join(os.path.dirname(HERE), "runs/mono/wa_drive/next_round.json")))
             pw = cfg0.get("per_worker") or []
-            # a worker beyond the plan's list (autopilot top-up) takes the plan's "defaults" (17:55)
+            # a worker beyond the plan's list (autopilot top-up) takes the plan's "defaults"
             me0 = pw[shard[0]] if shard[0] < len(pw) and isinstance(pw[shard[0]], dict) else (cfg0.get("defaults") or {})
             SKIPFULL[0] = me0.get("skip_full") is True
         except Exception:
@@ -307,7 +307,7 @@ if __name__ == "__main__":
             cfg = json.load(open(os.path.join(os.path.dirname(HERE), "runs/mono/wa_drive/next_round.json")))
             cd, pw = cfg.get("cubes"), cfg.get("per_worker") or []
             me = pw[shard[0]] if shard and shard[0] < len(pw) and isinstance(pw[shard[0]], dict) else (cfg.get("defaults") or {})
-            # per-worker "cube": false keeps this worker on the whole space (cube A/B from round 6, 17:35)
+            # per-worker "cube": false keeps this worker on the whole space (cube A/B from round 6)
             if isinstance(cd, str) and os.path.isfile(os.path.join(os.path.dirname(HERE), cd, "manifest.json")) and me.get("cube", True) is not False:
                 CUBES[0] = os.path.join(os.path.dirname(HERE), cd)
         except Exception:

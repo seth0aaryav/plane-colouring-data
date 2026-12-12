@@ -1,5 +1,5 @@
 """
-Far-region core CEGAR (idea 36): decide whether open 4H4 + S (S = circle points) forces (0,0) and (8/9,0).
+Far-region core CEGAR: decide whether open 4H4 + S (S = circle points) forces (0,0) and (8/9,0).
 
 F = the separating formula (open 4H4 + S, (0,0) = colour 0, (8/9,0) = colour 1, colour 3 banned at one neighbour of
 (8/9,0): sound by the 2<->3 swap). The clauses that mention points of S are guarded by a selector `sel`. R = a fixed
