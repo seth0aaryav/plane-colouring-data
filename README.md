@@ -6,10 +6,25 @@ For disks of radius below 1.15, the smallest previously known 5-chromatic unit-d
 work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
 5-chromatic unit-distance graphs with **1,770 to 8,450 vertices in open disks of radius 1.17 down to 1.05**: for
 example 2,098 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
-G8168) has 8,168, and 8,450 vertices at radius 1.05, where it is the 31,171-vertex Polymath16 graph. Every claim can
-be re-checked from the published files with one command (see [Verify it yourself](#verify-it-yourself)).
+G8168) has 8,168, and 8,450 vertices at radius 1.05, where it is the 31,171-vertex Polymath16 graph. The listed point files can
+be checked with one command (see [Verify it yourself](#verify-it-yourself)).
 
 ![Vertices against disk radius: this repository's certified graphs and earlier constructions](results/frontier.png)
+
+## Research draft for review
+
+[A proposed proof of the strict inequality $r_5 < 1$](r5/strict-radius/strict-radius.pdf)
+uses a character rigidity theorem, a periodic family of weighted disks,
+and a geometric obstruction to four open colour classes with dense union.
+The argument is nonconstructive and awaits independent review.
+It supplies no explicit graph below radius one. The [LaTeX source](r5/strict-radius/strict-radius.tex)
+is included. The verification commands below check the computational
+results separately from the proposed proof.
+
+A [separate 84-bridge experiment](r5/mirror84/) gives a graph inside
+radius one with 122,011 vertices. It has a checked five-colouring
+and a restricted recolouring obstruction. Its exact chromatic number
+remains unresolved.
 
 ## Results
 

@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A proposed strict radius bound for five-chromatic unit-distance graphs},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ang}{^\circ}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.35em}
+\raggedbottom
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\small\scshape Research draft \quad 13 December 2026}\\[10pt]
+{\LARGE A proposed strict radius bound for\\[3pt]five-chromatic unit-distance graphs}
+\end{center}
+
+\begin{abstract}
+We give an argument for the existence of a finite five-chromatic unit-distance graph with real algebraic coordinates strictly inside the unit disk. The key external input is the rigidity theorem for invariant character laws in \cite{rigidity}. We adapt the associated transfer argument by repeating a disk with a continuous weight. A transverse averaging lemma reduces the resulting measurable colouring to disjoint open colour classes with dense union. We then show that their interfaces would force three unit circles whose arcs cannot partition the rim finely enough. The argument is nonconstructive and gives neither a vertex list nor an explicit numerical improvement in radius.
+\end{abstract}
+
+\section{Question and proof outline}
+
+Write $\D=\{x\in\R^2:|x|<1\}$. Throughout, adjacency means Euclidean distance exactly one. Let $r_5$ be the infimum of radii of disks containing finite point sets whose unit-distance graphs have chromatic number five. The strict inequality $r_5<1$ is the question discussed in \cite{small}.
+
+\begin{theorem}\label{main}
+Assuming the character rigidity result of \cite[Theorem 2.3]{rigidity}, there is a finite subset of $\D$ with real algebraic coordinates whose unit-distance graph has chromatic number exactly five. In particular $r_5<1$.
+\end{theorem}
+
+\noindent\textbf{Status.} This is a proposed proof for independent review. The external rigidity result is used as a theorem. The bounded-domain reduction and geometric argument below require their own verification. No claim of priority is made. Numerical searches are not premises of the proof.
+
+Put $E=(\overline{\mathbb Q}\cap\R)^2$, identified with the complex algebraic numbers. The proof has three steps.
+\begin{enumerate}
+\item A colouring of $E\cap\D$ gives measurable labels on $\D$ with zero monochromatic unit-distance incidence. A periodic weight ensures that averaging over plane motions preserves a copy of the disk.
+\item Such labels give four disjoint open sets, each avoiding unit distance, whose union is dense in $\D$.
+\item The boundaries of such sets force a configuration of equilateral triangles. Only one triangle can occur, and the associated circles leave too large an angular gap.
+\end{enumerate}
+Compactness then gives a finite set of the required kind.
+
+\section{Transfer to an open disk}
+
+Let $v(t)=(\cos t,\sin t)$ and let $\sigma$ be uniform probability measure on $S^1$. A weak $k$-colouring of $\D$ means a measurable partition $E_1,\ldots,E_k$ up to null sets, with indicators extended by zero off $\D$, such that
+\begin{equation}\label{zero}
+\sum_{i=1}^k \int_{\R^2}\int_{S^1}\ind_{E_i}(x)\ind_{E_i}(x+u)\,d\sigma(u)\,dx=0.
+\end{equation}
+Changing representatives on a null set does not affect this integral, by Fubini and translation invariance.
+
+\subsection{External input}
+
+We use the notation $K=E\cap S^1$ for the multiplicative group of algebraic rotations. Regard the additive group $E$ as discrete, let $D$ be its compact dual, and let
+\[
+ C=\{z\mapsto \exp(i\xi\cdot z):\xi\in\R^2\}\subset D.
+\]
+Here $C$ is Borel, being a countable union of compact sets. The action on characters is $(ud)(z)=d(uz)$. The rigidity theorem in \cite[Theorem 2.3]{rigidity} says that a $K$-invariant Borel probability on $D$ giving zero mass to $C$ is Haar probability.
+
+We recall the continuous-factor argument of \cite[Lemma 4.1 and the proof of Proposition 4.2]{rigidity}. For a probability-preserving action of $E\rtimes K$ on a standard probability space, write $T_z$ for translations on $L^2$ and $V_u$ for rotations, with $V_uT_zV_u^{-1}=T_{uz}$. The space
+\[
+ \mathcal H_c=\{f:\|T_z f-f\|_2\longrightarrow 0
+           \text{ as } z\in E\longrightarrow 0\}
+\]
+is the spectral subspace on $C$. Indeed, support on $C$ gives continuity by dominated convergence. Conversely, for a continuous vector its positive definite coefficient extends continuously to $\R^2$ by uniform continuity. Bochner's theorem and uniqueness of Fourier coefficients identify its spectral measure with the image of a finite measure on $\R^2$ under the displayed parametrisation of $C$.
+
+The bounded continuous vectors form a unital self-adjoint algebra, since translation is given by measure-preserving transformations. Truncation gives density of these bounded vectors in $\mathcal H_c$. The monotone class theorem identifies their $L^2$ closure with the $L^2$ space of the factor they generate. Thus projection $P$ onto $\mathcal H_c$ is conditional expectation. The space reduces translations and rotations. The translations on it extend by strong continuity to $\R^2$, preserving positivity by closedness of the positive cone.
+
+For a rotation-fixed vector $f$, the spectral measure of $b=f-Pf$ is $K$-invariant by covariance and Fourier uniqueness. It gives zero mass to $C$. Normalising when nonzero, rigidity implies that this measure is a multiple of Haar measure. Its Fourier coefficients vanish at nonzero $z\in E$. The mixed terms vanish by orthogonality, so
+\begin{equation}\label{projection}
+ \langle Pf,T_z Pf\rangle=\langle f,T_z f\rangle
+                       \qquad(0\ne z\in E).
+\end{equation}
+This conclusion applies to bounded weighted observables as well as indicators.
+
+\subsection{Retaining the domain under averaging}
+
+\begin{proposition}\label{transfer}
+A proper $k$-colouring of $E\cap\D$ gives a weak $k$-colouring of $\D$.
+\end{proposition}
+\begin{proof}
+Use centres $5\Z^2$ and repeat the original colouring on the algebraic points of every translated disk. Translation by a centre preserves $E$, and points from distinct disks are more than one unit apart. Write
+\[
+ w(x)=\max\{0,1-\dist(x,5\Z^2)\}.
+\]
+For $z\in E$ let $b_i(z)$ be $w(z)$ if the repeated label is $i$, and zero otherwise, taking all coordinates zero outside the disks. Then
+\[
+ \sum_i b_i(z)=w(z),\qquad
+ b_i(z)b_i(z+u)=0\quad(z\in E,\ u\in K).
+\]
+
+Let $\Omega$ be the orbit closure of this array in $([0,1]^k)^E$ under the pullback action $(g b)(z)=b(g^{-1}z)$ of $E\rtimes K$. This compact space is metrizable. The acting group is a countable extension of abelian groups and hence amenable. Averaging a point mass over a F{\o}lner sequence and taking a weak subsequential limit gives an invariant probability $\mu$ on $\Omega$. All the displayed zero products persist on the orbit closure, since they are closed conditions on pairs of coordinates and the motions preserve algebraic unit displacements.
+
+For every $\omega\in\Omega$ the function $z\mapsto\sum_i\omega_i(z)$ is the restriction of a continuous function $W_\omega$ on $\R^2$ of the form
+\[
+ W_\omega(x)=w(\eta x+s),\qquad |\eta|=1,\quad
+ s\in\R^2/5\Z^2 .
+\]
+Indeed every orbit point has this form for the sum. The parameter space is compact and the map into $[0,1]^E$ is continuous. The extension is unique by density of $E$, and is $1$-Lipschitz uniformly. The function $(x,\omega)\mapsto W_\omega(x)$ is jointly measurable, for example by evaluating the sums at a Borel choice of algebraic approximants converging to $x$. No choice of a measurable orientation or phase is needed.
+
+For the Koopman action by inverse pullback let $f_i(\omega)=\omega_i(0)$. Then $T_zf_i(\omega)=\omega_i(z)$ and rotations fix $f_i$. Put $p_i=Pf_i$. These are nonnegative. Moreover $\sum_i f_i$ belongs to $\mathcal H_c$ by the Lipschitz estimate. Consequently, for all real $x$,
+\[
+ \sum_i T_xp_i=W_\bullet(x)\quad\text{in }L^2(\mu).
+\]
+By \eqref{projection} the correlations $\langle p_i,T_u p_i\rangle$ vanish for $u\in K$. Density of $K$ in the unit circle and strong continuity extend the identity to every $u\in S^1$. Unitarity gives
+\[
+ \langle T_xp_i,T_{x+u}p_i\rangle=0
+                   \qquad(x\in\R^2,\ u\in S^1).
+\]
+
+Choose jointly measurable versions $H_i(x,\omega)$ of $T_xp_i$ for almost every $x$, with values in $[0,1]$. To construct them on each bounded box, approximate the continuous $L^2(\mu)$-valued map by finite-valued measurable maps with summable uniform errors. Represent their finitely many values by measurable functions and take a product-space limit. The limit represents the required $L^2(\mu)$ class for almost every $x$ by Fubini and subsequence convergence. Use disjoint boxes to cover the plane and clamp values to $[0,1]$.
+
+The exceptional spatial set is null at both endpoints for almost every $(x,u)$ by translation invariance. Tonelli applied to the nonnegative products now gives a single sample $\omega$ with
+\[
+ \sum_i H_i(x,\omega)=W_\omega(x)\ \text{for a.e. }x,\qquad
+ H_i(x,\omega)H_i(x+u,\omega)=0\ \text{for a.e. }(x,u)
+\]
+for every $i$. We may impose these requirements on a countable exhaustion of the plane before selecting the sample. Take any one of the open disks where $W_\omega$ is positive. At almost every point there, assign the first index with positive $H_i$. The products above exclude equal labels for almost every unit pair. Translate this disk to $\D$ to obtain \eqref{zero}.
+\end{proof}
+
+\section{From positive area to open colour classes}
+
+\begin{lemma}\label{average}
+Let $X$ be an open ball and $E_i$ bounded Borel sets for a finite list of indices. Suppose $E_i$ meets every open subball of $Y_i$ in positive area, where $Y_i$ is an open ball. Suppose $X+v(I_i)\subset Y_i$ for compact intervals $I_i$ of lengths in $(0,2\pi)$. For distinct $j,i$ suppose the maps
+\[
+  (s,t)\mapsto v(t)-v(s)\qquad ((s,t)\in I_j\times I_i)
+\]
+are injective and have absolute Jacobian $|\sin(t-s)|\ge c_{ij}>0$. Put
+$f_i(x)=\int_{I_i}\ind_{E_i}(x+v(t))\,dt$. For every continuous nonnegative nonzero $h$ compactly supported in $X$,
+\[
+ \int_{\R^2} h(x)\prod_i f_i(x)\,dx>0.
+\]
+\end{lemma}
+\begin{proof}
+Start with the empty product. Given the conclusion for indices $S$, add an index $j$ by considering
+\[
+ G(y)=\int_{I_j} h(y-v(s))\prod_{i\in S}f_i(y-v(s))\,ds.
+\]
+This function is continuous. Approximate the indicators for $i\in S$ by continuous compactly supported $g_i$ with values in $[0,1]$ in $L^1$. Expanding the difference of products one factor at a time bounds the error in $G$, uniformly in $y$, by
+\[
+ \|h\|_\infty \sum_{i\in S}
+    \frac{\|\ind_{E_i}-g_i\|_1}{c_{ij}}
+          \prod_{\ell\in S\setminus\{i\}} |I_\ell|.
+\]
+For the term indexed by $i$ integrate the error at $y+v(t)-v(s)$ in $s,t$ using the change of variables in the hypothesis. Thus $G$ is a uniform limit of continuous functions. This step avoids any assumption that $f_i$ itself is continuous.
+
+The integral of $G$ is $|I_j|$ times the preceding positive integral. Also $G$ vanishes outside $Y_j$. Hence $G$ is positive on an open ball there. Its integral against $\ind_{E_j}$ is positive, and Fubini identifies this with the required integral for $S\cup\{j\}$.
+\end{proof}
+
+\begin{proposition}\label{open}
+A weak $k$-colouring of $\D$ gives $k$ pairwise disjoint open sets with dense union in $\D$, each avoiding unit distance.
+\end{proposition}
+\begin{proof}
+Take Borel representatives $E_i$ and let $F_i$ be their relative essential supports in $\D$, namely the points whose every neighbourhood meets $E_i$ in positive area. They are closed in $\D$, cover it and contain $E_i$ up to null sets by second countability. Remove their relative boundaries to obtain a dense open $O$ on which the list $P(x)=\{i:x\in F_i\}$ is locally constant.
+
+Let $H_i$ be the closed set in $\D$ of points whose unit circle misses $\inter F_i$. Its complement is open since it is a union of translates of an open set, intersected with $\D$. We claim that $H_i\cap F_i$ cover $O$. Otherwise take $x_0\in O$ outside all of them. For each $i\in P(x_0)$, its unit circle meets $\inter F_i$ in a nonempty arc. Select one direction per index from these arcs, avoiding directions parallel to any earlier choice. Choose small balls $Y_i$ about the chosen neighbours inside $\inter F_i$. By the inverse function theorem we can take angular intervals about the directions and a ball $X$ about $x_0$ satisfying Lemma~\ref{average}, with $P$ constant on $X$.
+
+On a positive-area subset of $X$ all $f_i$ for $i\in P(x_0)$ are positive. Almost every point there belongs to an $E_i$ with $i\in P(x_0)$. Its circular average for that label is at least $f_i/(2\pi)>0$, contradicting \eqref{zero}. This proves the claim.
+
+The relative interiors in $O$ of this finite closed cover have dense union in $O$. They are open in the plane. Each is contained in $H_i\cap\inter F_i$ for its index and thus contains no unit pair. Subtracting the closures of all preceding interiors from each interior gives disjoint open sets. Only a finite union of boundaries can be lost from the union, which therefore stays dense.
+\end{proof}
+
+\section{Geometry of a dense open colouring}
+
+Suppose that four disjoint open unit-distance-free sets $U_i$ have dense union $U$ in $\D$. From here on let $F_i$ be the relative closure of $U_i$. Call an open region \emph{solid} in colour $i$ if all points of $U$ in it have that colour. All angles in the geometric argument are in degrees.
+
+Any finite configuration inside $\D$ can be translated by an arbitrarily small common vector into $U$, by intersecting finitely many open dense sets of translations near zero. Consequently two solid regions of the same colour cannot contain the ends of a unit segment. Likewise a point with a solid neighbourhood belongs to just one $F_i$.
+
+\begin{lemma}\label{local}
+Suppose an open $V\subset\D$ uses at most two colours on $U$. The ends of every unit segment in $V$ (only its endpoints need to lie in $V$) have solid neighbourhoods of different colours. In particular $V$ cannot contain a circular arc of radius $\rho>1/2$ and angular length $L<180\ang$ with
+\[
+ L>2\alpha,\qquad \alpha=2\arcsin(1/(2\rho)).
+\]
+\end{lemma}
+\begin{proof}
+We use a local argument related to \cite[Lemma 3.3]{kruskal}. Let the endpoints be $x,y$, and write $e(t)$ for the rotation of $y-x$ by $t$. Consider a walk starting at $x$ with four unit steps
+\[
+ e(0),\quad -e(s),\quad e(a),\quad -e(t).
+\]
+For small fixed nonzero $a$ all vertices are in $V$ at $(s,t)=(0,a)$ and the walk closes. The endpoint derivatives in $s,t$ are independent. Hence all sufficiently small displacements are possible with the walk in $V$, uniformly for nearby starting points, by the inverse function theorem and openness. Two points of $U$ near $x$ can be so joined. Translate the walk slightly into $U$ while preserving the endpoint labels by openness. Two-colour alternation gives the same label at both ends. This proves solidity near $x$, and likewise near $y$. Their colours differ by the unit segment. On the stated arc every point has a unit neighbour on the arc at angular separation $\alpha$. The local solid colour would be constant by connectedness, contradicting a unit chord.
+\end{proof}
+
+\begin{lemma}\label{continuum}
+Every open ball in $\D$ meeting two colours of $U$ contains a nontrivial compact connected subset of $F_i\cap F_j$ for some $i\ne j$.
+\end{lemma}
+\begin{proof}
+Take a thin closed rectangle inside the ball joining points of the two opens, with opposite short sides wholly inside the respective opens. Subdivide into a fine rectangular mesh. Label each cell by a colour of $U$ in its interior. For sufficiently fine mesh, all cells touching either short side have the intended label by compactness.
+
+Mark shared edges separating a cell of the first end colour from one of any other colour. Marked degree at interior grid vertices is even by cyclic order. There are no marked edges incident to the short sides, and an odd number of incidences along each long side. By parity some connected marked chain joins the long sides. Pass to a Hausdorff convergent subsequence as the mesh shrinks. Its limit is connected, meets both long sides and lies in the union of the three closed intersections involving the first colour.
+
+One intersection contains a relatively open piece of this limit by finite closed covering. Choose a point in that piece and a small closed ball about it missing some of the limit and meeting the limit only in the piece. On each approximating chain start near the point and follow the chain to the first hit of the small sphere. A further subsequence limit of these subchains is the required nontrivial continuum.
+\end{proof}
+
+\begin{lemma}\label{circle}
+Every nontrivial compact connected set $J\subset F_A\cap F_B$, for distinct labels $A,B$, lies on a unit circle.
+\end{lemma}
+\begin{proof}
+The open set
+\[
+ V_J=\{y\in\D:\min_{z\in J}|y-z|<1<\max_{z\in J}|y-z|\}
+\]
+uses only the remaining two colours on $U$. Indeed some $z\in J$ has $|y-z|=1$ by connectedness. If $y\in U_A$, points of $U_A$ approaching $z$ translate by $y-z$ into $U_A$, a contradiction. Likewise for $B$.
+
+Call $z\in J$ a corner if all sufficiently short nonzero differences from $z$ to $J$ lie in a sector of width strictly below $180\ang$. There are only countably many corners. Enlarge the sector slightly to rational angular endpoints and choose a reciprocal integer cutoff distance. For fixed such data two points at distance below the cutoff would put a vector and its negative into the same sector. The set $J$ is uncountable by projecting onto a line through two distinct points. Choose a noncorner $z\ne 0$.
+
+The visible unit arc about $z$ inside $\D$ has angular length $2\arccos(|z|/2)$ strictly between $120\ang$ and $180\ang$. Take a closed subarc of length $L>120\ang$. Assume $J$ lies on no unit circle. Points of the subarc outside $V_J$ can have only one type of contact throughout the subarc, either minimum distance one or maximum distance one. Indeed both at the same point would put $J$ on a unit circle. A minimum at $z+v$ and maximum at $z+w$ for distinct unit vectors give, for all $d\in J-z$,
+\[
+ v\cdot d\le |d|^2/2\le w\cdot d .
+\]
+The limiting directions as $d\to0$ lie in the intersection of two semicircles of directions, of width $\angle(v,w)<180\ang$. Slightly widening it captures all sufficiently short nonzero differences by compactness, contradicting the choice of $z$.
+
+If there are only minimum contacts, decrease the radius about $z$ slightly. All minima become strictly below one by using $z$ itself, and all maxima remain above one uniformly by compactness. For maximum contacts increase the radius slightly. With no contacts keep the original radius. The new arc stays in $\D$, lies in $V_J$, and still has $L>2\alpha$ as in Lemma~\ref{local}. This is impossible.
+\end{proof}
+
+\section{The centres and the final contradiction}
+
+Call a point $p\in\D$ \emph{strong} if it has an open solid sector of positive radius in each of the four colours, with vertex $p$ omitted, and two differently coloured sectors contain opposite directions in their angular interiors.
+
+\begin{lemma}\label{strong}
+If $F_A\cap F_B$ contains a nondegenerate unit arc with centre $p$, then $p\in\D$ and $p$ is strong.
+\end{lemma}
+\begin{proof}
+Choose an interior point $z\ne0$ of the arc and a compact subarc $J$ with $z$ interior. On the visible unit arc about $z$, distance to points of $J$ crosses one transversally at $z$ except in the two normal directions. Thus all points of the visible arc except possibly $p$ and $2z-p$ belong to $V_J$. At most one exception lies in $\D$ since they are two units apart. If neither lies there, Lemma~\ref{local} applies. If the visible exception is $2z-p$, write $z=p+u$. For nearby $p+u'\in J$ with $u'\ne u$ the squared distance from $2z-p$ is $5-4u\cdot u'>1$. On a closed visible subarc longer than $120\ang$ containing the exception in its interior, the maximum distance to $J$ thus stays above one. A slight radius decrease works as in Lemma~\ref{circle}. Hence $p$ lies inside $\D$.
+
+Take the direction of $p$ as angle zero about $z$. Choose the angular orientation so that the visible interval $(-l,r)$ has $l>0$ and $r>60\ang$, possible since $l+r>120\ang$. Except at zero it is inside $V_J$. Every angle in $(0,60\ang)$ has a neighbour $60\ang$ ahead or behind inside the interval and off zero. Otherwise $l+r\le120\ang$. Lemma~\ref{local} and connectedness give the same local solid colour, say $C$, throughout $(0,60\ang)$. For all sufficiently small $h>0$, the points at $-h$ and $60\ang+h$ have the fourth colour $D'$ locally, by comparison with $60\ang-h$ and $h$ respectively.
+
+These statements give solid sectors at $p$. Let $t$ be a unit tangent at $z$ to $J$. For small nonzero $d$ in narrow cones about $t$ or $-t$, the point $p+d$ belongs to $V_J$. In fact choose fixed unit vectors $u_+,u_-$ close to $u$ on opposite sides along $J-p$. The two quantities
+\[
+ |p+d-(p+u_\pm)|^2-1=|d|^2-2d\cdot u_\pm
+\]
+have opposite signs uniformly in sufficiently narrow cones for sufficiently small lengths. Let $y$ be the point at angle $60\ang$ about $z$. It lies in $V_J$, so $y+d$ lies in $V_J$ for small $d$ and is a unit neighbour of $p+d$. Lemma~\ref{local} gives a constant solid colour on each connected sector. The points at $\pm h$ approach $p$ along the two tangent directions, giving the two colours $C,D'$.
+
+Finally $y\in F_C\cap F_{D'}$ by the points at $60\ang\pm h$. Vary $z$ on a small subarc, keeping the same orientation and $r>60\ang$. The equilateral triangle identity makes $y$ a fixed rotation of $z$ by $60\ang$ or $-60\ang$ about $p$. This gives a nondegenerate unit arc in $F_C\cap F_{D'}$ about $p$, even if the names of the two sides interchange as $z$ varies. Applying the preceding sector argument to this arc gives the two missing colours at $p$.
+\end{proof}
+
+\begin{lemma}\label{crossing}
+For a strong point $p$ and any $y\in\overline{\D}$ with $|y-p|=1$, all strong points sufficiently near $y$ lie on that same circle. An intersection in $\D$ of two distinct unit circles about strong points is strong. Three such circles cannot meet in $\D$.
+\end{lemma}
+\begin{proof}
+For each colour choose a unit direction $u$ in its solid sector at $p$ with $(y-p)\cdot u\ne0$. For $x$ close to $y$ consider
+\[
+ |x-(p+tu)|^2-1 .
+\]
+At $t=0$ its sign specifies the side of the circle. At a fixed small positive $t$ its sign is opposite to that of $(y-p)\cdot u$, uniformly near $y$. Thus on one side a zero occurs inside the chosen sector. No point of $U$ of that colour occurs there, since otherwise a small translation into $U$ would produce a monochromatic unit pair.
+
+Each colour is excluded on at least one side. Also each side excludes at least one colour, using the two opposite directions in the definition of strong, rotated together slightly if needed to give opposite nonzero dot products. This works even at a rim limit $y$, restricting $x$ to $\D$. Every sufficiently nearby point off the circle therefore has a neighbourhood missing some colour and cannot be strong.
+
+Two distinct such circles meeting inside $\D$ are transverse, since their centres are less than two units apart. In a sufficiently small ball at a crossing the four open local quadrants all meet $U$. No colour can occur in two quadrants as their side signs differ. Each quadrant is consequently solid in its own colour and contains a straight open sector. Opposite quadrants contain opposite directions strictly inside their tangent cones. This proves strength. Three circles would give three distinct tangent lines and six different sign patterns, requiring six colours. To see the patterns, take directions strictly between consecutive tangent lines and move a sufficiently short distance along each.
+\end{proof}
+
+\begin{proposition}\label{impossible}
+There are no four disjoint open unit-distance-free sets with dense union in $\D$.
+\end{proposition}
+\begin{proof}
+At least two colours occur, since $\D$ contains a unit pair. Lemmas~\ref{continuum}--\ref{strong} give a strong point, as a nontrivial connected subset of a circle contains a nondegenerate arc. For each strong $p$, every sufficiently small ball about it meets several colours. Repeating the argument there gives strong points $q_n$ with $\big||q_n-p|-1\big|\to0$. Pass to a subsequence converging to $y\in\overline{\D}$. Lemma~\ref{crossing} forces $|q_n-p|=1$ eventually, even if $y$ lies on the rim.
+
+Thus every strong point $p$ has a strong unit neighbour $q$. In particular $p\ne0$. The visible arc about $p$ contains $q$ and is longer than $120\ang$, so one of the two rotations of $q$ by $\pm60\ang$ about $p$ lies in $\D$. This point is strong by Lemma~\ref{crossing}. Each vertex of this equilateral triangle already has two strong neighbours, the maximum by the same lemma.
+
+Distinct such triangles must be disjoint. For each triangle the union of the three visible unit arcs about its vertices is connected and contains all three vertices. The unions for disjoint triangles cannot intersect, since a crossing would give a strong point with neighbours in both triangles, contrary to the degree bound and the established triangles. Fixing any vertex of one triangle, the other connected union is therefore strictly inside or strictly outside its unit circle. Applying this in both orders shows all nine cross distances have the same strict sign relative to one.
+
+If all exceed one, six points of $\D$ are mutually at least one apart. Some two directions differ by at most $60\ang$, giving squared distance at most $r^2+s^2-rs\le\max(r,s)^2<1$ for the two radii. If all cross distances are below one, move the first triangle's centroid to zero and denote its vertices by $q_i$. For every vertex $x$ of the second, some $q_i$ has $x\cdot q_i\le-|x|/(2\sqrt3)$. Thus
+\[
+ |x|^2+|x|/\sqrt3+1/3\le |x-q_i|^2<1,
+\]
+so $|x|<1/\sqrt3$. This is impossible since the mean squared radius of the second triangle's vertices is $1/3$ plus the squared norm of its centroid.
+
+There is therefore just one triangle of strong points. Outside their three unit circles every point has a solid neighbourhood, since a ball missing those circles and meeting two colours would produce another strong centre by Lemmas~\ref{continuum}--\ref{strong}.
+
+The three circles cut the limiting rim in at most six distinct points. There is a gap strictly longer than $60\ang$. Otherwise the points would be six equally spaced points, yet the endpoints from the circle about $p$ delimit an arc of angular length $2\arccos(|p|/2)$ strictly between $120\ang$ and $180\ang$. Take a closed subarc of the gap still longer than $60\ang$. Moving it slightly inward concentrically avoids all three circles by compactness. The resulting arc is locally solid and hence solid in one colour by connectedness. For a sufficiently small move its length in angle exceeds the angular separation of a unit chord. Translating that chord slightly into $U$ yields the contradiction.
+\end{proof}
+
+\section{The finite conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A proper four-colouring of $E\cap\D$ would give a weak four-colouring by Proposition~\ref{transfer}, then disjoint open sets with dense union by Proposition~\ref{open}, contradicting Proposition~\ref{impossible}. Enumerate $E\cap\D$. If every finite initial segment admitted a four-colouring, the finitely branching tree of these colourings ordered by restriction would have an infinite branch. So some finite initial segment is not four-colourable.
+
+Take an inclusion-minimal such subset $S$. Removing one vertex permits four colours, and putting it back with a fresh colour gives five. The induced unit-distance graph on $S$ thus has chromatic number exactly five. Since $S$ is finite, $m=\max_{x\in S}|x|<1$. The open disk of radius $(1+m)/2$ contains $S$ and has radius strictly below one.
+\end{proof}
+
+\noindent\textbf{Scope.} The conclusion gives no bound on the size of $S$. In particular it makes no claim that a specific candidate graph in a computational search has chromatic number five.
+
+\begin{thebibliography}{9}
+\bibitem{rigidity}
+\emph{The Euclidean plane is not five-colorable}, preprint, 23 September 2026.
+See the theorem \emph{Rigidity of wild character laws} in Section 2, its proof in Sections 2--3, and the continuous-factor lemma and forward transfer in Section 4. We use the character theorem as an external input and adapt the transfer to a continuously weighted periodic collection of disks.
+\bibitem{kruskal}
+C.~P. Kruskal, \emph{The chromatic number of the plane: the bounded case},
+Lemma 3.3. \href{https://www.cs.umd.edu/~kruskal/papers/color.pdf}{University of Maryland manuscript}.
+\bibitem{small}
+C. Shukla, \emph{Small 5-chromatic unit-distance graphs in disks of radius $3/2$, $5/4$ and $23/20$}, 2026. \href{https://arxiv.org/abs/2611.06269}{arXiv:2611.06269}.
+\end{thebibliography}
+\end{document}
