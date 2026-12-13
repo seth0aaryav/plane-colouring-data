@@ -70,13 +70,15 @@ def main():
         print(f"4-colourable according to {name}: {sat}   ({time.time() - t:.0f}s)", flush=True)
         ok = ok and (sat is False)
 
+    if bool(args.parent) != bool(args.parent_colouring):
+        ap.error("--parent and --parent-colouring must be provided together")
     if args.parent and args.parent_colouring:
         P = udg.load_points(args.parent)
         index = {tuple(r): i for i, r in enumerate(P.tolist())}
         pcol = [int(x) for x in open(args.parent_colouring).read().split()]
         subset = all(tuple(r) in index for r in A.tolist())
         print(f"every point is a point of {os.path.basename(args.parent)}: {subset}")
-        five = subset and udg.is_proper([pcol[index[tuple(r)]] for r in A.tolist()], E)
+        five = subset and len(pcol) == len(P) and set(pcol) <= set(range(5)) and udg.is_proper([pcol[index[tuple(r)]] for r in A.tolist()], E)
         print(f"the parent's published 5-colouring is proper on this graph: {five}")
     else:
         with Solver(name=args.solvers[0], bootstrap_with=udg.colouring_cnf(n, E, 5, None)) as s:
@@ -88,6 +90,8 @@ def main():
         print(f"5-colouring found by SAT and checked proper: {five}")
     ok = ok and bool(five)
     print("RESULT:", f"CERTIFIED 5-chromatic unit-distance graph, {n} points, in the disk" if ok else "NOT certified")
+    if not ok:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

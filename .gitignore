@@ -10,3 +10,7 @@ data/*
 lean/G773.out
 *.bak
 .DS_Store
+.venv/
+tools/tabucol
+!lean/test/k5_r.lrat
+!lean/test/k5_bad.lrat

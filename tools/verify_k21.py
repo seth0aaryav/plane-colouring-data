@@ -127,6 +127,8 @@ def main():
         f.write("".join(" ".join(map(str, p)) + "\n" for p in P))
     print(f"wrote {a.out} (12 integers per line, x = (1/49) sum c_j xi^j) for tools/hept_certify.py")
     print("RESULT:", "file checks PASSED (non-4-colourability is checked separately)" if ok else "file checks FAILED")
+    if not ok:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

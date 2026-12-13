@@ -31,8 +31,10 @@ COEF = [[prod(p for i, p in enumerate(PRIMES) if (m & n) >> i & 1) for n in rang
 
 def load_points(path):
     A = np.loadtxt(path, dtype=np.int64, ndmin=2)
-    assert A.ndim == 2 and A.shape[1] == 16, "expected 16 integers per line"
-    assert len({tuple(r) for r in A.tolist()}) == len(A), "repeated point"
+    if A.ndim != 2 or A.shape[1] != 16:
+        raise ValueError("expected 16 integers per line")
+    if len({tuple(r) for r in A.tolist()}) != len(A):
+        raise ValueError("repeated point")
     return A
 
 
@@ -47,7 +49,10 @@ def to_float(A):
 
 def exact_sq_dist(D):
     """D: [m, 16] integer differences. Returns [m, 8]: 96^2 * |d|^2 in the basis (exact)."""
-    D = D.astype(object) if np.abs(D).max() > 10 ** 6 else D.astype(np.int64)
+    if not len(D):
+        return np.zeros((0, NB), dtype=np.int64)
+    # abs(INT64_MIN) overflows in int64. Compare the extrema separately.
+    D = D.astype(object) if D.min() < -10**6 or D.max() > 10**6 else D.astype(np.int64)
     out = np.zeros((len(D), NB), dtype=D.dtype)
     for half in (0, NB):
         V = D[:, half:half + NB]
@@ -59,6 +64,18 @@ def exact_sq_dist(D):
 
 def unit_edges(A):
     """All pairs (i < j) at distance exactly 1."""
+    if len(A) < 2:
+        return []
+    if A.min() < -10**6 or A.max() > 10**6:
+        # Large coefficients can lose the unit displacement when converted to float.
+        # Subtract in Python integers first and avoid quadratic storage.
+        obj = A.astype(object)
+        edges = []
+        for i in range(len(A) - 1):
+            sq = exact_sq_dist(obj[i + 1:] - obj[i])
+            keep = (sq[:, 0] == DEN**2) & (sq[:, 1:] == 0).all(axis=1)
+            edges.extend((i, i + 1 + k) for k in np.flatnonzero(keep).tolist())
+        return edges
     P = to_float(A)
     cand = cKDTree(P).query_pairs(1 + 1e-6, output_type="ndarray")
     dist = np.linalg.norm(P[cand[:, 0]] - P[cand[:, 1]], axis=1)
@@ -99,7 +116,7 @@ def max_sq_dist_from(A, cx, cy, scale=10 ** 30):
 
 
 def inside_open_disk(A, cx, cy, r):
-    return max_sq_dist_from(A, cx, cy) < Fraction(r) ** 2
+    return Fraction(r) > 0 and max_sq_dist_from(A, cx, cy) < Fraction(r) ** 2
 
 
 def adjacency(n, E):

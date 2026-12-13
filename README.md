@@ -2,36 +2,31 @@
 
 Certified point files and code by Aaryav Seth (2026).
 
-For disks of radius below 1.15, the smallest previously known 5-chromatic unit-distance graph before this
-work had 31,171 vertices (the Polymath16 graph in a closed disk of radius 1). This repository gives certified
-5-chromatic unit-distance graphs with **1,770 to 8,450 vertices in open disks of radius 1.17 down to 1.05**: for
-example 2,098 vertices in an open disk of radius 23/20, where the smallest earlier example we know of (Shukla's
-G8168) has 8,168, and 8,450 vertices at radius 1.05, where it is the 31,171-vertex Polymath16 graph. The listed point files can
-be checked with one command (see [Verify it yourself](#verify-it-yourself)).
+This repository contains **19 distinct graphs in 21 open disks**. The smallest graph has
+1,770 vertices. The smallest listed radius is 1.05, with 8,450 vertices.
+The [table](#results) lists the open disk tested for each graph. It makes no claim
+that a listed radius or vertex count is optimal.
 
-![Vertices against disk radius: this repository's certified graphs and earlier constructions](results/frontier.png)
+| Evidence | Scope | How to check |
+|---|---|---|
+| Point files and stored 5-colourings | Exact geometry and an upper bound of five for every row | [Fast checks](#verify-it-yourself) |
+| Recorded CaDiCaL and Kissat runs | Both solvers reported that four colours are impossible for the listed graphs | [Repeat the SAT runs](#repeat-the-sat-runs) |
+| Lean proof with bundled LRAT data | Shukla's separate 773-vertex example only | [Lean replay](lean/README.md) |
 
-## Research draft for review
+The solver logs record past computations. A fresh solve or independent proof replay is
+needed to check a lower bound. The two solvers share the same formula generator.
+No external audit or peer review is claimed. [Audit guide](REPRODUCIBILITY.md).
 
-[A proposed proof of the strict inequality $r_5 < 1$](r5/strict-radius/strict-radius.pdf)
-uses a character rigidity theorem, a periodic family of weighted disks,
-and a geometric obstruction to four open colour classes with dense union.
-The argument is nonconstructive and awaits independent review.
-It supplies no explicit graph below radius one. The [LaTeX source](r5/strict-radius/strict-radius.tex)
-is included. The verification commands below check the computational
-results separately from the proposed proof.
+Research drafts and unresolved experiments are [indexed separately](r5/RESEARCH.md).
+**No graph in this table establishes a radius below one.**
 
-A [separate 84-bridge experiment](r5/mirror84/) gives a graph inside
-radius one with 122,011 vertices. It has a checked five-colouring
-and a restricted recolouring obstruction. Its exact chromatic number
-remains unresolved.
+![Vertex counts by disk radius for the listed results and earlier constructions](results/frontier.png)
 
 ## Results
 
-Every graph below was re-proved **not 4-colourable** from its point file alone by two independent SAT solvers
-(CaDiCaL 1.9.5 and Kissat 4.0.4), with all unit-distance edges and the strict disk membership decided in exact
-arithmetic, and it has a checked 5-colouring (stored in `results/colourings5/`). The same data in machine-readable
-form, with exact centres and radii: `results/HEADLINE.tsv`.
+Each [manifest row](results/HEADLINE.tsv) gives the exact centre, radius, point file and
+stored colouring. These graphs have reported two-solver lower bounds and directly
+checkable five-colour upper bounds.
 
 | Open disk radius | Centre | Vertices | Edges | Point file |
 |---|---|---|---|---|
@@ -74,37 +69,47 @@ checked by drat-trim (later steps use Kissat proofs of the formula with its vert
 - 1.0938: 3,482 -> 3,302 -> 3,240 -> 3,111 -> 3,052 -> 3,010
 - 1.0926: 3,550 -> 3,417 -> 3,354 -> 3,342 -> 3,215 -> 3,180 -> 3,147 -> 3,120 -> 3,105 -> 3,095
 
-The final graph of each chain was then certified on its own like every other graph (logs
-`results/*_core_of_*_certify_cadical195_kissat404.txt`).
-
-`results/` holds the certified graphs, each with both solvers'
-logs (`*_cadical195.txt`, `*_kissat404.txt`); `results/FRONTIER.tsv` lists them.
+The final graph of each chain was checked separately. See the solver logs in
+[results](results/) and the larger [frontier list](results/FRONTIER.tsv).
 
 ## Verify it yourself
 
-    pip install "numpy>=2.0" "scipy>=1.11"
-    python -I tools/verify_all.py --quick      # a few seconds
+Use CPython 3.12 in a virtual environment. From the repository root on macOS or Linux run
 
-checks, for all 21 rows of the table: every data file against `CHECKSUMS.sha256`; in exact arithmetic, the number
-of points, the number of pairs at distance exactly 1, and that every point lies strictly inside the stated open disk;
-and that the stored 5-colouring is proper. Then
+    python3.12 -m venv .venv
+    . .venv/bin/activate
+    python -m pip install -r requirements-check.txt
+    make check
 
-    pip install --pre -r requirements.txt
-    python -I tools/verify_all.py --graph 1    # adds CaDiCaL and Kissat on the 1,770-vertex graph (about 30 minutes)
-    python -I tools/verify_all.py --all        # all 21 rows (many hours)
+This runs the arithmetic and verifier tests, checks the files listed in
+`CHECKSUMS.sha256`, compares the edge list with an exhaustive integer scan,
+tests strict containment and checks every stored 5-colouring. It uses stable packages
+and does not solve SAT. With no Make installed, run
+`python -I -m unittest discover -s tests -v` and `python -I tools/verify_all.py --quick`.
 
-re-proves that no 4-colouring exists, with `tools/certify.py` starting from the point file alone.
+For a short proof replay, [make lean](lean/README.md) checks the separate G773 example
+with Lean 4.36.0. The compressed proof is included. This step needs no SAT solver. With the SAT packages installed, `make example` runs both solvers on G773.
 
-**What has to be trusted.** Coordinates are integer vectors over Q(√3, √5, √11), and unit distances and disk
-membership are decided exactly (`tools/udg.py`, a short file). That no 4-colouring exists rests on two independent
-SAT solvers, each run on a freshly built formula; `--cnf out.cnf` writes that formula for any other solver, and
-`tools/drat_check.py` produces a DRAT proof with CaDiCaL and replays it with the independent checker drat-trim.
+## Repeat the SAT runs
+
+    python -m pip install -r requirements-sat.txt
+    make sat GRAPH=1
+    make all-sat
+
+The first target adds both solvers on one manifest row, numbered 1 through 21.
+Budget about 30 minutes for the first row. The second checks all 21 placements and
+solves once per distinct point file, which can take many hours. Results depend on
+hardware. The SAT environment pins the original PySAT development build, which
+bundles CaDiCaL 1.9.5 and Kissat 4.0.4. No global prerelease flag is needed.
+
+See the [reproduction guide](REPRODUCIBILITY.md) for the trust assumptions,
+third-party inputs, independent proof checking and build targets.
 
 ## The arithmetic structure of Parts' gadget
 
 Parts' gadget 4H4 lives in the field Q(√−3, √33), where 2 splits into two primes with residue field F₄. Reduction
 modulo either prime is an exact 4-colouring, and shifting it by a constant on cosets of a sublattice (index 8) gives a
-finite family of "flip colourings". All results below are certified by CaDiCaL and Kissat with drat-trim-checked proofs.
+finite family of "flip colourings". The [structure notes](structure/README.md) describe the solver checks and hypotheses for these separate results.
 
 - **All 4-colourings of Parts' lattice.** The lattice M spanned by the 54 unit vectors of H4 has exactly **9120**
   4-colourings, namely the flip colourings; every one is invariant under translation by 8M, and the 54 vectors are all
@@ -125,13 +130,11 @@ finite family of "flip colourings". All results below are certified by CaDiCaL a
 Scripts, formulas, solver logs and proof checks: `structure/README.md`, `structure/classify/`, `structure/flip16/`,
 `structure/windows/`.
 
-## r5 < 1: negative results for Parts' gadget, and a check of G440
+## Other research
 
-`r5/` holds 4-colourings, each proper on the complete unit-distance graph of its point set, showing that Parts'
-radius-1 gadget 4H4 does not force its pair when it is cut to the lens D(c, 0.9999) ∩ D(c', 0.9999), or when only
-36 of its 54 points on the unit circle are kept (strictly inside the circle the centre has no neighbours, so the
-forcing lives on the circle); the denser 5H4, 4H5 and 4H6 behave the same way. It also describes the independent check
-of E. deNeve's G440 and G442 (`tools/verify_k21.py`). See `r5/README.md`.
+[Research status and limitations](r5/RESEARCH.md) covers the theoretical draft,
+mirror experiments and negative findings for Parts' gadget. They are outside the
+headline verification path.
 
 ## Point files
 
@@ -153,14 +156,12 @@ table. On a laptop each solver took 11 to 48 minutes for the graphs with about 2
 5,287-vertex graph and up to about five hours for the 7,097-vertex graph `results/disk108_7097_points.txt` (the times are in the logs).
 `--cnf out.cnf` also writes the 4-colouring formula, to re-check with any other solver and proof checker.
 
-## Requirements
+## Optional search tools
 
-- Python 3.12 with the packages in `requirements.txt` (`pip install --pre -r requirements.txt`; PySAT 1.9.dev25
-  bundles CaDiCaL 1.9.5 and Kissat 4.0.4).
-- For the DRAT-proof tools: [drat-trim](https://github.com/marijnheule/drat-trim), built as `third_party/bin/drat-trim`.
-- For `lean/`: Lean 4 and the LRAT proof, which is not included (136 MB); see `lean/README.md`.
-
-`tools/hept_cegar_fast.py` also needs the compiled TabuCol local search: `cc -O3 -o tools/tabucol tools/tabucol.c`.
+Install `requirements.txt` for the solver and plotting environment.
+`make native` builds TabuCol and a checksum-pinned drat-trim with a C compiler.
+`make seeds` retrieves the third-party inputs. Both download steps use curl.
+See [reproducibility](REPRODUCIBILITY.md) for paths and caveats.
 
 ## Main tools
 
@@ -184,12 +185,12 @@ table. On a laptop each solver took 11 to 48 minutes for the graphs with about 2
 
 ## Third-party data
 
-Not included (please take these from the original sources): Shukla's graphs G5713 and G8168 and the other
-ancillary files of arXiv:2611.06269 (expected under `data/shukla_2611.06269/anc/`), and Heule and Przybocki's
-449-vertex graph (arXiv:2611.28518, https://github.com/bprzybocki/G449). Some tools and the growth runs seeded from
-G773 expect these files.
+Run `make seeds` to obtain Shukla's G773, G5713 and G8168 with their colourings
+from [arXiv:2611.06269v1](https://arxiv.org/abs/2611.06269v1), and Heule and
+Przybocki's [G449](https://github.com/bprzybocki/G449) from a pinned revision.
+The fetched data retain their original terms. They are optional for the headline checks.
 
-Included: `lean/g773/points.txt` is Shukla's 773-point graph G773 (from arXiv:2611.06269), used by the Lean proof.
+For Lean, `lean/g773/points.txt` is Shukla's 773-point graph G773 (from arXiv:2611.06269), used by the Lean proof.
 It is his data and is not covered by this repository's licence.
 
 ## Licence

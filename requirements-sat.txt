@@ -1,0 +1,4 @@
+-r requirements-check.txt
+# The historical solver pair requires this specific development build.
+python-sat==1.9.dev25
+six==1.17.0
