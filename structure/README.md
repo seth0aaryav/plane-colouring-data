@@ -71,25 +71,9 @@ proper on all 183,375 edges of the complete unit-distance graph, with the pair s
     cat r5/points/4H4_open.txt structure/flip_arc_9.7_67.1_circle_points.txt > /tmp/arc.txt
     python -I tools/check_mono_colouring.py /tmp/arc.txt structure/flip_arc_9.7_67.1_colouring.txt --pair
 
-## 5. Conjecture (open)
+## 5. Three windows with restricted colourings
 
-**Flip completeness.** A set of circle points, added to the open gadget, forces (0,0) and (8/9,0) to share a colour
-exactly when no flip colouring separates them.
-
-Since no flip colouring separates any arc of 10 consecutive circle points (60°), the conjecture would imply that every
-such arc forces the pair. Two copies of the open gadget with such an arc would then give **r5 < 1**, by the argument
-in `r5/README.md`.
-
-We have not proved the conjecture. In the finite gadget, flips and defects reach into every neighbourhood, so it is
-not a local statement. SAT proofs at the scale of the full gadget did not finish in 2 hours: even Parts' own forcing
-theorem was still open for CaDiCaL after 2 hours.
-
-## 6. Windows: the flip half (computer-assisted)
-
-The conjecture splits into two halves for a window W of circle points. A colouring of the open gadget O plus W is
-either flip on the 16-point rings of W (together with (8/9,0)) or it is not.
-
-The first half is a theorem for three windows: **no 4-colouring of O ∪ W that is flip on the rings of W and
+For the open gadget O and a window W of circle points, the checked result is that **no 4-colouring of O ∪ W that is flip on the rings of W and
 (8/9,0) gives (0,0) and (8/9,0) different colours.** This is proved for:
 - W = the 10 circle points from −33.6° to 26.4°;
 - W = the 10 circle points from 7.1° to 67.1°;
@@ -97,9 +81,6 @@ The first half is a theorem for three windows: **no 4-colouring of O ∪ W that 
 
 Each formula is unsatisfiable according to CaDiCaL and Kissat, with a DRAT proof checked by drat-trim. The formulas,
 proofs and details are in `windows/README.md`.
-
-So the 10-point window forces the pair, and r5 < 1 follows, as soon as **every 4-colouring of O is flip on the 161
-points next to the window** (the ring rigidity of the gadget). That statement is open.
 
 ## All 4-colourings of Parts' lattice and the rigidity threshold
 
@@ -122,5 +103,4 @@ points next to the window** (the ring rigidity of the gadget). That statement is
 - `flip14/`: for the window of 10 circle points from 187.1 to 247.1 degrees, a 14-point set Q' ((8/9,0) and 13 ring
   points) on which flip already forces the pair: `flip_on_Q14.cnf` (2,984 clauses) is UNSAT for CaDiCaL and Kissat, with
   the DRAT proof `flip_on_Q14.drat` verified by drat-trim; every single deletion is SAT with a checked model
-  (`verify.log`, `verify_qmin.py`, run with the repository root as its first argument). So r5 < 1 would follow from: every
-  4-colouring of the open gadget is flip on these 14 points.
+  (`verify.log`, `verify_qmin.py`, run with the repository root as its first argument).

@@ -14,3 +14,10 @@ lean/G773.out
 tools/tabucol
 !lean/test/k5_r.lrat
 !lean/test/k5_bad.lrat
+
+# Local research excluded from the published data set
+/r5/strict-radius/
+/r5/mirror/
+/r5/mirror84/
+/r5/RESEARCH.md
+/results/r5_open_candidates/

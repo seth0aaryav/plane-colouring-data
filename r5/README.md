@@ -1,4 +1,4 @@
-# Negative results for r5 < 1 through Parts' gadget
+# Finite disk data and checks
 
 Notation (Parts): H is the 7-vertex wheel (the origin and the six unit vectors at multiples of 60 degrees),
 Hm is the union of the copies of H rotated by j·arcsin(1/√12) for |j| ≤ m, and nHm is the n-fold Minkowski sum
@@ -8,7 +8,7 @@ share a colour, and two copies rotated about the origin by θ = 2 arcsin(9/16) g
 **The forcing lives on the unit circle.** Strictly inside the unit circle the centre (0,0) of 4H4 has no neighbours at
 all: its unit neighbours are exactly the 54 points of 4H4 on the circle, the spokes of H4 (the same holds for 5H4, 4H5
 and 4H6, with 54, 66 and 78 circle points). So the open gadgets (`points/*_open.txt`) trivially do not force the pair;
-they are the bases of the sets below. The question for r5 < 1 is which circle points can be kept.
+they are the bases of the sets below.
 
 Each set below comes with a 4-colouring that is proper on its **complete** unit-distance graph and gives (0,0) and
 (8/9,0) different colours, so there the pair is **not forced**:
@@ -22,14 +22,7 @@ Each set below comes with a 4-colouring that is proper on its **complete** unit-
 | 4H6 strictly inside plus 52 of its 78 circle points | 195,113 | 1,008,750 | `points/4H6_open.txt` + `points/4H6_circle52.txt` |
 
 For the last three rows append the circle file to the open file, and the matching colouring files likewise
-(`colourings/*_open.txt` then `colourings/*_circle*.txt`). In the lens, two copies spun about the origin would fit in a
-disk of radius 0.9999.
-
-**Why the circle points matter for r5.** A set S of circle points that, added to the open gadget, forces the pair and
-spans an arc shorter than 180° - θ ≈ 111.5° would give r5 < 1: copy 1 (open + S) and copy 2 rotated by θ have all their
-circle points in one open half-plane, and moving the centre a little into that half-plane puts the 5-chromatic union
-strictly inside a disk of radius < 1. Any S with at most two points is useless here (the centre then has at most two
-neighbours, so it can always avoid the colour of (8/9,0)).
+(`colourings/*_open.txt` then `colourings/*_circle*.txt`).
 
 **No set of at most 3 circle points forces the pair.** `r5/circle/` holds 43 colourings of 4H4 strictly inside the
 circle plus a set of circle points (`*_points.txt`: the added circle points, to append to `points/4H4_open.txt`;
@@ -43,7 +36,7 @@ It rebuilds, for each colouring, the largest set of circle points that can be ad
 writes those extensions to OUTDIR to be checked with `tools/check_mono_colouring.py`, and prints the size of the
 smallest set of circle points meeting every complement (here 4).
 
-**An open question.** In the first 36 of these colourings (34 extensions plus `triples_T_*`), the circle points that
+**Separating colourings.** In the first 36 of these colourings (34 extensions plus `triples_T_*`), the circle points that
 cannot be added leave no gap wider than 50.3 degrees around the circle. Another one, `hitting_all_ext_fc1_*` (found by
 fixing the colours of the points farthest from the missing circle point and learning which of those patterns cannot
 extend), breaks this: it takes 36 circle points in four runs of nine consecutive points (around 8°, 98°, 188° and 278°),
@@ -51,9 +44,7 @@ so its blocked points leave a gap of 69.6°. In particular the 7 circle points n
 not force the pair, and neither do the 7 nearest 180°; cold CaDiCaL and Kissat had not found a colouring for either in
 20 minutes. Six more (`hitting_all_ext_fcP9a1-3_*` and their mirror images `hitting_all_ext_fcMfcP9a1-3_*`, 36 circle
 points each) show that the 9 consecutive circle points from 9.7° to 67.1°, from 26.4° to 76.8° and from 43.2° to 93.6°
-(and the mirror images of these three arcs) do not force the pair either. For the maximal sets of circle points inside an arc of less than 180° - θ ≈ 111.5° (22 of them up to the
-mirror), neither solver found a separating colouring in 20 minutes each for each of the 18 tried. If one of them forces the pair, two copies (the second rotated by
-θ), moved slightly, give r5 < 1. These are time-outs, not proofs.
+(and the mirror images of these three arcs) do not force the pair either.
 
 `colourings/*_open_centre_*.txt` are further colourings of the open gadgets (as noted above, the centre is isolated there).
 
@@ -152,13 +143,6 @@ radius below 217/200 that is not 4-colourable. Re-run:
 The [overlap data and checker](overlap/README.md) give a 62,133-point test graph,
 five certified 4-chromatic graphs and a minimum cover of 108 colouring families.
 
-## Three rounds of component swaps on a reflected graph
-
-The [122,011-vertex graph and six proof certificates](mirror/README.md) show
-that three rounds of component swaps from the given 4-colouring of each
-half cannot yield a proper 4-colouring of the union. Its chromatic number
-is either four or five.
-
 ## Disk restrictions and a rotational extension
 
 The [disk certificates and checker](disk-certificates/README.md) prove
@@ -170,10 +154,7 @@ both have chromatic number four. The extension has at least 17 Kempe
 equivalence classes of four-colourings. The checker also certifies
 eight four-chromatic graphs formed by reflecting subsets of the extension.
 
-## Boundary colourings
+## Finite precolouring certificates
 
-[Three alternating sectors near the rim](boundary/README.md) cannot
-each be monochromatic in a proper four-colouring of the open unit disk,
-even within an arbitrarily thin outer band. The proof leaves the three
-intervening sectors free. A separate exact checker verifies finite
-precolouring obstructions on a forest and on integer grids.
+The [forest and grid checks](boundary/README.md) verify contradictions under
+the specified partial colour assignments.

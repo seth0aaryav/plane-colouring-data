@@ -17,8 +17,8 @@ The solver logs record past computations. A fresh solve or independent proof rep
 needed to check a lower bound. The two solvers share the same formula generator.
 No external audit or peer review is claimed. [Audit guide](REPRODUCIBILITY.md).
 
-Research drafts and unresolved experiments are [indexed separately](r5/RESEARCH.md).
-**No graph in this table establishes a radius below one.**
+The smallest open disk in the table has radius **1.05**. All results below
+are tied to point files, stored colourings, solver output or proof data.
 
 ![Vertex counts by disk radius for the listed results and earlier constructions](results/frontier.png)
 
@@ -53,10 +53,6 @@ checkable five-colour upper bounds.
 | 105/100 = 1.05 | (-0.0315, 0.015) | **8,450** | 51,128 | `results/leanwalk_r1.05_8450_points.txt` |
 
 The rows with radius 1.08, 1.075 and 1.0725 are the same graph: it lies strictly inside each of these open disks about its centre.
-
-For comparison: Shukla (arXiv:2611.06269) gave 773, 5,713 and 8,168 vertices in open disks of radius 3/2, 5/4 and
-23/20; for every radius between 1 and 1.15 the smallest earlier example we know of is the 31,171-vertex Polymath16
-graph in a closed disk of radius 1. A graph in a disk also lies in every larger disk with the same centre.
 
 Every row whose point file is named `*_core_of_*` comes from repeatedly keeping only the vertices used by a DRAT proof
 checked by drat-trim (later steps use Kissat proofs of the formula with its vertices renumbered):
@@ -105,36 +101,14 @@ bundles CaDiCaL 1.9.5 and Kissat 4.0.4. No global prerelease flag is needed.
 See the [reproduction guide](REPRODUCIBILITY.md) for the trust assumptions,
 third-party inputs, independent proof checking and build targets.
 
-## The arithmetic structure of Parts' gadget
+## Additional data with checkers
 
-Parts' gadget 4H4 lives in the field Q(√−3, √33), where 2 splits into two primes with residue field F₄. Reduction
-modulo either prime is an exact 4-colouring, and shifting it by a constant on cosets of a sublattice (index 8) gives a
-finite family of "flip colourings". The [structure notes](structure/README.md) describe the solver checks and hypotheses for these separate results.
-
-- **All 4-colourings of Parts' lattice.** The lattice M spanned by the 54 unit vectors of H4 has exactly **9120**
-  4-colourings, namely the flip colourings; every one is invariant under translation by 8M, and the 54 vectors are all
-  the unit vectors in M. Two points of M share a colour in every 4-colouring exactly when their difference lies in 8M.
-  The same 9120 colourings are all the 4-colourings of every larger span M_m (m ≥ 2) and of the Polymath16 ring
-  Z[ω, ω₃]; this gives a checked proof of a count found by computer by T. Hubai (Polymath16, 2018).
-- **Rigidity threshold.** The Moser lattice (span of 1, ω, ω₃, ωω₃) has uncountably many 4-colourings, while the Moser
-  lattice together with its mirror image (30 unit vectors) has exactly the 9120; the certificate is a ball of 3,451 points.
-- **Local rigidity.** In every 4-colouring of 3H4 (23,083 points) the whole of 2H4 is coloured by a flip colouring.
-- **A 13-point hypothesis for r5 < 1.** For a window of ten consecutive circle points (from −33.6° to 26.4°), no
-  4-colouring that is flip on 16 explicit points separates Parts' pair, and no proper subset of these 16 points
-  suffices; for the ten circle points from 187.1° to 247.1°, 14 points suffice (`structure/flip14/`), and for the
-  sixteen circle points from 129.7° to 232.9° (an arc of 103.2°), 13 points suffice (`structure/flip13/`; CaDiCaL,
-  Kissat, drat-trim, minimal with checked models; a scan of all windows of 10 to 16 points found nothing smaller). So
-  r5 < 1 would follow from one finite statement: every 4-colouring of the open gadget is flip on these 13 points. Only 12 points of the open gadget (the points of 8M at distance at least 1/2 from the centre) can ever be
-  forced to share the centre's colour.
-
-Scripts, formulas, solver logs and proof checks: `structure/README.md`, `structure/classify/`, `structure/flip16/`,
-`structure/windows/`.
-
-## Other research
-
-[Research status and limitations](r5/RESEARCH.md) covers the theoretical draft,
-mirror experiments and negative findings for Parts' gadget. They are outside the
-headline verification path.
+- [Four-colourings and disk tests](r5/README.md) include explicit separating
+  colourings, disk constraints and checks on finite graphs.
+- [Lattice and window computations](structure/README.md) include solver logs,
+  checked colourings and the precise constraints used in the formulas.
+- [Finite precolouring certificates](r5/boundary/) check forced conflicts
+  on a forest and on five integer-grid configurations.
 
 ## Point files
 
