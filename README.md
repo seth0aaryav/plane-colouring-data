@@ -105,7 +105,8 @@ third-party inputs, independent proof checking and build targets.
 
 - [r5 < 1](r5/below_one/README.md): statements and status of a non-constructive
   proof that some finite unit-distance graph inside the open unit disk is not
-  4-colourable, with the explicit bound r5 < 0.945 (interval certificates included).
+  4-colourable, with the explicit bounds r5 < 0.945 and r5 ≤ sqrt(1 - R* + R*²) = 0.94155...
+  (interval certificates included).
   It uses one external input, which OpenAI formalised in Lean.
   The [three-circle colouring checks](r5/three_circle/README.md) cover the matching
   lower bound r5 ≥ sqrt(4/3 - 1/sqrt3) = 0.86947...

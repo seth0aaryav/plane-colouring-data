@@ -1,0 +1,62 @@
+=== library self-test against 60-digit mpmath (validation only)
+PI width (ulps): 264
+atan max width (ulps): 228
+tests: 54238 FAILED: 0
+=== local lemma at the centred triangle
+(B1) direction pieces: 64, interval cells: 512, smallest certified lower bound of grad V_i.v: 1.9380
+(B1) index used per piece (edge: i-sequence):
+    R 0001111111111111
+    T 2222222211111111
+    L 0002222222222222
+    B 0000000000000000
+(B2) boxes: 16; min V-arc length lower bound 48.7576 deg; min clearance of other cuts 46.3790 deg
+(B3) exact identity (2 - 1/sqrt3)^2 == 4R*^2 - 1 in Q(sqrt3): True ; 2 - 1/sqrt3 > 0: True
+(B3) enclosure of V(0,R*) - c(R*): [-2.488e-17, 2.608e-17] rad (contains 0: True)
+    float: rho = R* + 1e-06: V(0,rho) - c(rho) = 2.801369e-04 deg
+    float: rho = R* + 0.0001: V(0,rho) - c(rho) = 2.801151e-02 deg
+    float: rho = R* + 0.001: V(0,rho) - c(rho) = 2.799173e-01 deg
+validation: 20000 random (g, rho) re-checked in float, 0 violations
+local lemma: t0 = 1/16, h = 1/1024, FAILED = 0, time 5.8s
+=== N3(a,b) away from the centre
+domain bound: |g|=0.51 gives |p|^2 >= 0.887882 > R_up^2 = 0.886699
+N3(a,b) uniform, away from centre:  certified boxes 568, excluded OUT 694 CENTRAL 18 NOA 0, inside local square 16, splits 0
+smallest certified margin 4.8633 deg at box (-0.09375, -0.0625, -0.0625, -0.03125, 0.8694727656738905)
+test radii used: min 0.793437 max 0.8694727657 (R* = 0.8694728657)
+validation: 9088 sampled configurations re-checked in float, 0 violations
+FAILED = 0   time 3.1s
+=== N3(c) rim triples
+N3(c) uniform rim triples: certified boxes 692, splits 26, empty 0
+smallest certified margin 0.6279 deg at f2 in [72.500,75.000] deg, f3 in [147.500,150.000] deg, t = [0.86947,0.90556],[0.86947,0.94165],[0.86947,0.94165]
+validation: 6920 sampled configurations re-checked in float, 0 violations
+FAILED = 0   time 2.7s
+=== N2 and cluster bounds
+(I2) N2 uniform: d0 = atan(49/1000) in [2.805249, 2.805249] deg
+     certified boxes 157328, splits 157288, FAILED 0; smallest margin R_T^2 - |x_in|^2 >= 3.553e-06 at ('A', 0.04946435546875, 0.049696533203125, 0.9365720702427173, 0.9371359291046376, 0.8737018071386035, 0.8739837365695636)
+     validation: 629312 sampled (s,t,d) re-checked in float, 0 violations
+(I3) rho0 = 0.8694727656739 (< R* = 0.8694728656742)
+     gamma range on rim [66.89086, 70.20782] deg, W <= 3.31697 deg, c(rho0) <= 70.20783 deg
+     (a) two nested pairs: 90 - d0 - W - c >= 13.6700 deg  -> True
+     (b) single family:   360 - 2 gmax - 3 d0 - c >= 140.9608 deg  -> True
+FAILED = 0   time 36.1s
+=== N1
+(I1) N1 uniform: top-level g-boxes 324, q-boxes meeting the annulus 232
+     certified 4D boxes 36192, splits 0, excluded (triangle) 168, excluded (q) 792
+     smallest margin R_T^2 - |x_in|^2 >= 0.2991 at (-0.25, -0.1875, -0.375, -0.3125, -0.3125, -0.25, -0.9375, -0.875)
+     validation: 108576 sampled (T,q) re-checked in float, 0 violations
+FAILED = 0   time 8.4s
+=== NEGATIVE CONTROLS (each must report FAILED > 0)
+--- local lemma demanding derivative > 2.05
+NEGATIVE CONTROL: demanded grad V_i . v > 41/20; failed direction pieces: 4 (failures expected)
+--- N3(a,b) without the local square
+NEGATIVE CONTROL (--no-skip): failures are expected near g = 0
+FAILED = 4   time 3.0s
+--- N2 with d0 = atan(0.047) = 2.69 deg
+     certified boxes 190974, splits 209027, FAILED 18093; smallest margin R_T^2 - |x_in|^2 >= 1.224e-08 at ('A', 0.04806153869628906, 0.048076080322265624, 0.9411886646746898, 0.9412062852641248, 0.8695785892108113, 0.8696138303896813)
+     NEGATIVE CONTROL with tau0 = 47/1000: failures expected
+--- N1 demanding the crossing inside D_0.45
+     NEGATIVE CONTROL: crossing demanded inside D_r, r = 0.45; failures expected
+FAILED = 25235   time 9.9s
+--- N3(c) at R = 0.93 (superset known false)
+NEGATIVE CONTROL at R = 93/100 (rim [0.838969, 0.930000], rho < r+(R)): failures expected
+FAILED = 19605   time 263.6s
+=== done

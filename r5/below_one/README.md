@@ -1,4 +1,4 @@
-# r5 is less than 1 (explicitly, less than 0.945)
+# r5 is less than 1 (explicitly, at most sqrt(1 - R* + R*²) = 0.94155...)
 
 Here r5 is the infimum of the radii of disks that contain a finite unit-distance graph that is not
 4-colourable. Polymath16 proved 0.86947 < r5 ≤ 1. The upper bound comes from 4H4 in the closed unit disk; see
@@ -45,8 +45,16 @@ chord of length one on the circle |x| = ρ.
   (max(r-, 1/2), r+), the circle |x| = ρ contains an arc longer than c(ρ) that meets none of the three unit circles
   about the given points.
 
-A sharper bound, r5 ≤ sqrt(1 - R* + R*²) = 0.94155..., follows from a finer version of the same certificates. It
-is not claimed here because it has had fewer checks.
+**Theorem 1″ (sharper explicit bound).** Let R_T = sqrt(1 - R* + R*²) = 0.9415467054... This is the radius at
+which r+(R_T) = R*. Assuming Theorem R, for every R > R_T the open disk D_R contains a finite unit-distance graph
+that is not 4-colourable. Consequently r5 ≤ R_T.
+
+This uses the same argument as Theorem 1′, with N1-N3 certified uniformly for all R in (R_T, 0.9416468] and with a
+local lemma at the centred unit triangle, where the margin tends to zero as R decreases to R_T. Excluding every R
+in that range is enough, because a colouring of D_R restricts to D_R' for R' < R.
+
+The certificates in [certificates_sharp](certificates_sharp/) were written independently of those for Theorem 1′.
+They use exact integer fixed-point interval arithmetic and no floating point in any certified quantity.
 
 **Theorem 2.** For every R > 0, the disk D_R contains a finite unit-distance graph that is not 4-colourable
 if and only if D_R has no weak measurable 4-colouring. Consequently r5 is the largest R such that D_R has a
