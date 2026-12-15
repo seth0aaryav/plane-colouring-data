@@ -7,7 +7,7 @@ per hexagon), then every set S of circle points with S n B_i = {} lies inside a 
 addable points), so S does not force the pair. Hence a forcing set must meet every B_i, and its size is at least the
 minimum hitting set of {B_i}. Each extension (open + addable) is written out to be verified on the complete graph.
 Usage: python -I tools/hitting_bound.py OUTDIR COLOURING [COLOURING ...] [--open OPEN_POINTS]
-       (colourings of the open point file, default runs/mono/4H4_open1.txt; longer files are cut to the open points,
+       (colourings of the open point file; longer files are cut to the open points,
        which come first)
 """
 import itertools, math, os, sys

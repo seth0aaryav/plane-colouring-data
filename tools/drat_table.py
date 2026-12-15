@@ -4,7 +4,7 @@ Checked DRAT proofs for the headline rows (results/HEADLINE.tsv) that so far res
 For each graph: re-check that its points lie in the open disk (exact), write its 4-colouring formula exactly as
 certify.py writes it (same triangle fixed), then run tools/drat_check.py, which has CaDiCaL write a DRAT proof and
 drat-trim check it and report the core points. A core with fewer points is a smaller 5-chromatic graph by the core
-lemma (it is certified by the same checked proof). Up to --workers graphs at a time; logs in runs/drat_table/.
+lemma (it is certified by the same checked proof). Up to --workers graphs at a time; logs in OUTDIR.
 
 Usage: python -I tools/drat_table.py [--workers 3] [--only NAME ...]
 """

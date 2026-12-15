@@ -2,13 +2,13 @@
 Repeated shrinking through checked proofs.
 
 Each round:
-  1. take the smallest point set saved by ANY search on g8168 (runs/g8168_*/best_vertices.txt);
+  1. take the smallest point set saved from searches on g8168 (best_vertices.txt in each search directory);
   2. write its 4-colouring formula, have CaDiCaL write a full DRAT proof, and check it with
      drat-trim (tools/drat_check.py) - so this set gets an independent, checked proof;
   3. drat-trim reports which points the proof used (the core). By the lemma in drat_check.py
      those points alone are still not 4-colourable;
   4. CaDiCaL and Kissat prove the core graph again from its own point file (tools/certify.py);
-     only if BOTH say "no 4-colouring" is it saved, as runs/g8168_resume_core<k>/ and as results/g8168_<N>_points*.
+     only if both report no 4-colouring is it saved, and copied to results/g8168_<N>_points*.
 
 Usage (from the project folder):
   python -I tools/core_loop.py [--rounds 10] [--copy-to DIR]

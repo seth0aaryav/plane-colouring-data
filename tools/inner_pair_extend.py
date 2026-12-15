@@ -1,7 +1,7 @@
 """
 Extend a separating colouring of a sub-gadget to the whole open gadget O.
 The sub-gadget of O within distance 1.2 of the midpoint of (8/9,0) and y_A has colourings that separate the pair
-(runs/mono/pairs_in_O/sub_rho1.2.cnf is satisfiable). Take one (CaDiCaL binary), fix its colours on the points within
+(the restricted formula is satisfiable). Take one (CaDiCaL binary), fix its colours on the points within
 distance R of the midpoint, and ask whether the whole of O can be coloured with these colours (the separation is then
 inherited). SAT: an explicit colouring of O that separates the pair (checked on every edge of O; O does NOT force it).
 UNSAT: this partial colouring does not extend (try a smaller R). Time-outs say nothing.

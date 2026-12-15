@@ -3,7 +3,7 @@ Exact re-check of a "pair NOT forced" answer of a mono-pair formula (tools/monop
 
 monopair builds edges from unit-vector types seen at sampled points. A missed type would drop edges, so a colouring
 of the formula might not be a colouring of the real unit-distance graph. This tool removes that gap:
-  1. FULL = the whole point set (before peeling), e.g. runs/mono/4H4_open1.txt (8 integers per line over den).
+  1. FULL = the whole point set (before peeling), e.g. an open-gadget point file (8 integers per line over den).
   2. Exact edges from every unit-vector type of the formula (differences of its edges, each checked |u|^2 = 1 exactly)
      applied to every point of FULL; then COMPLETENESS: for every point, the number of points at floating-point
      distance within 1e-6 of 1 (k-d tree annulus count) must equal its number of exact unit neighbours. Points where it

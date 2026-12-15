@@ -14,8 +14,7 @@ symmetry.) UNSAT = a is saturated.
 Step 2, for each pair of saturated vertices at distance >= 1/2 that are not adjacent: is G 5-colourable with colour(a) = 0,
 colour(b) = 1? UNSAT = the pair is FORCED according to CaDiCaL - a one-solver claim, written out as a DIMACS file to be
 re-proved by Kissat and drat-trim; the distance is then checked exactly.
-Edges are exact (tools/udg.py). Writes OUTDIR/<name>_saturated.txt and log lines; a FORCED pair also goes to
-runs/findings.log.
+Edges are exact (tools/udg.py). Writes OUTDIR/<name>_saturated.txt and log lines.
 Usage: python -I tools/five_saturation.py OUTDIR POINTS [POINTS ...]
 """
 import os, sys, time

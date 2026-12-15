@@ -10,7 +10,7 @@ the rotation angles are those of the exact unit vectors, and the copies that cre
 unit-distance edges (per new point) are added greedily. The union is written as a seed file for
 tools/cegar_disk.py, which grows it further until it is not 4-colourable.
 
-Usage: python -I tools/spindle.py OUT_POINTS.txt --radius 0.99 [--units runs/units_expanded.txt]
+Usage: python -I tools/spindle.py OUT_POINTS.txt --radius 0.99 [--units UNITS.txt]
                                   [--copies 4] [--near 0.4376726 -0.3379010]
 Prints the exact centre to use (a rational approximation is fine for certify.py if the radius
 is padded by 1e-8).

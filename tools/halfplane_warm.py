@@ -6,7 +6,7 @@ mono-pair formula with the circle points outside W deleted is solved by CaDiCaL 
 from known separating colourings of related formulas (the 0.9999 lens, the open disk), mapped point by point. A model
 is accepted only after it is checked here against EVERY clause of F_W (and it separates the pair, since F_W contains
 both unit clauses). SATISFIABLE = W does not force the pair. Budget overrun = unknown.
-Usage: python -I tools/halfplane_warm.py runs/mono/m_1 MODEL:POINTS [MODEL:POINTS ...] [--budget 3000000]
+Usage: python -I tools/halfplane_warm.py MONO_DIR MODEL:POINTS [MODEL:POINTS ...] [--budget 3000000]
 """
 import argparse, math, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

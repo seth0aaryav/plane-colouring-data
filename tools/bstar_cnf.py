@@ -5,7 +5,7 @@ WF(S): open 4H4 + the circle points S, colour(0,0) = 0, colour(8/9,0) = 1 (exact
 NOTFLIP(K): exact colours on K and, for all 144 (prime, c, permutation) triples, K is not flip (tools/wa_core_rigidity).
 With the certified flip half for (S, K) (tools/flip_hyp_min.py), B*(S) UNSAT means S FORCES the pair, so r5 < 1.
 
-Usage: python -I tools/bstar_cnf.py OUT.cnf --angles a,b,... --core-file runs/mono/flip_hyp/seed11/Qmin_*.txt
+Usage: python -I tools/bstar_cnf.py OUT.cnf --angles a,b,... --core-file QMIN.txt
 """
 import argparse, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

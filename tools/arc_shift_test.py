@@ -1,7 +1,7 @@
 """
 Can the radius-1 gadget be pushed strictly inside a smaller disk by moving the centre?
 
-Setting. F = the mono-pair formula of 4H4 in the CLOSED unit disk (tools/monopair.py, e.g. runs/mono/m_1):
+F is the mono-pair formula of 4H4 in the closed unit disk (tools/monopair.py, given a monopair output directory):
 colour(0,0) = 0, colour(8/9,0) = 1 is unsatisfiable (Polymath16: the pair is forced). Strictly inside points
 (|p| < 1) can be moved a little without leaving a disk of radius < 1; only the points ON the unit circle matter.
 
@@ -16,7 +16,7 @@ Test. For every maximal set W of circle points inside some open half-plane (up t
 fixes both special points), the circle points outside W are deleted (their "has a colour" clause dropped) and
 Kissat looks for a separating 4-colouring, checked against every clause by tools/solve_cnf.py.
 SATISFIABLE = W does not force the pair. A time-out is reported as unknown (forcing is a hard UNSAT question).
-Usage: python -I tools/arc_shift_test.py runs/mono/m_1 OUTDIR [--workers 3] [--minutes 25]
+Usage: python -I tools/arc_shift_test.py MONO_DIR OUTDIR [--workers 3] [--minutes 25]
 """
 import argparse, math, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor

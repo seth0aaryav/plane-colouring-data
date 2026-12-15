@@ -14,7 +14,7 @@ Edges are found by exact lookup along exact unit vectors; a missed unit distance
 so "not k-colourable" stays valid. Every claim must be re-checked by tools/comp_certify.py (all pairs, exact
 arithmetic, rigorous disk check, two solvers).
 
-Usage: python -I tools/comp_cegar.py OUTDIR --radius 99/100 [--centre 0 0] [--units runs/comp/units_union.txt]
+Usage: python -I tools/comp_cegar.py OUTDIR --radius 99/100 [--centre 0 0] [--units UNITS.txt]
                                      [--seed-file S1 --seed-file S2 ...] [--k 4] [--batch 60] [--hours 100]
 """
 import argparse, os, sys, time

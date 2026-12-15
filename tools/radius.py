@@ -1,13 +1,13 @@
 """
-Smaller-disk search: find a 5-chromatic subgraph that fits in a SMALLER disk.
+Smaller-disk search: find a 5-chromatic subgraph that fits in a smaller disk.
 
-Idea: keep only the points within distance r of a centre c, and ask whether what is left
+Keep only the points within distance r of a centre c, and ask whether what is left
 still cannot be 4-coloured. More points never make colouring easier, so the answer is
 monotone in r and a binary search finds the smallest r that works for that centre.
 Then the centre is moved to the middle of the surviving points and the search repeats.
 
-Only sets PROVEN not 4-colourable (solver says UNSAT) are ever saved. A test that hits its
-time limit counts as "not proven", so the saved radius is always valid but may not be the
+Only sets the solver reports unsatisfiable are saved. A test that hits its
+time limit is treated as inconclusive, so the saved radius is valid but may not be the
 smallest possible. certify.py re-checks any result from the point file alone.
 
 Usage:

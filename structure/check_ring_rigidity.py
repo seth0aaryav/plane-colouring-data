@@ -1,7 +1,7 @@
 """
 Local rigidity of 4-colourings of Parts' lattice: a self-contained check (needs data/polymath_4h4/H4.txt and PySAT).
 
-Setting. H4 is the origin and the 54 unit vectors of data/polymath_4h4/H4.txt (Parts: the wheel H rotated by
+H4 is the origin and the 54 unit vectors of data/polymath_4h4/H4.txt (Parts: the wheel H rotated by
 j*arcsin(1/sqrt(12)), |j| <= 4). They lie in K = Q(sqrt(-3), sqrt(33)); M is their Z-span (a lattice of rank 4).
 The prime 2 splits in K into two primes P, P' with residue field F_4. Reduction rho_w (w = P or P') is additive and
 non-zero on every unit vector, so z -> rho_w(z) is a proper 4-colouring of the unit-distance graph on M (edges along

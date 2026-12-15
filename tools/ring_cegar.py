@@ -15,7 +15,7 @@ Each round: G proposes a colouring P of K (non-flip). X is asked whether P exten
                  colouring of open 4H4 restricts to such a colouring (the derived clauses hold in open 4H4), so the
                  LEMMA HOLDS (one solver; certify: each derived clause by its own small proof, then G's final UNSAT).
 Writes OUTDIR/log lines, OUTDIR/clauses.txt (every derived clause with its round) and, at the end, the final generator
-formula as DIMACS for certification. A proof or a counterexample also goes to runs/findings.log.
+formula as DIMACS for certification.
 Usage: python -I tools/ring_cegar.py OUTDIR --ring-angles a,b,... [--min-degree 16] [--gen-seconds 1800]
                                          [--ext-seconds 900] [--hours 6]
 """

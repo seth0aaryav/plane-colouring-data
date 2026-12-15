@@ -10,7 +10,7 @@ Which of the 54 unit-circle points of 4H4 carry Parts' forcing?  Find a LARGE se
    conflict budget; a colouring is accepted only after an exact check on every clause.
 3. The final colouring of (interior + S) is written out; tools/check_mono_colouring.py re-checks it on the complete
    unit-distance graph from scratch.
-Usage: python -I tools/circle_study.py OPEN_POINTS.txt COLOURING [COLOURING ...] --closed runs/mono/m_1 --out PREFIX
+Usage: python -I tools/circle_study.py OPEN_POINTS.txt COLOURING [COLOURING ...] --closed MONO_DIR --out PREFIX
 """
 import argparse, itertools, math, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
