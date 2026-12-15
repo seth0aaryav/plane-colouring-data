@@ -1,0 +1,83 @@
+# r5 is less than 1
+
+Here r5 is the infimum of the radii of disks that contain a finite unit-distance graph that is not
+4-colourable. Polymath16 proved 0.86947 < r5 ≤ 1. The upper bound comes from 4H4 in the closed unit disk; see
+[the r5 data](../README.md).
+
+Status: these are statements only. The proofs are not part of this repository, and they have not been
+peer reviewed. The checks for the three-circle colouring are in [three_circle](../three_circle/).
+
+## Notation
+
+- D is the open unit disk, and D_R is the open disk of radius R about the origin.
+- A set is unit-distance-free if it contains no two points at distance one.
+- A weak measurable k-colouring of an open set Ω is a partition of Ω, up to a null set, into Borel sets
+  E_1, ..., E_k such that
+
+      sum_i ∫∫ 1_{E_i}(x) 1_{E_i}(x + u) dσ(u) dx = 0,
+
+  where σ is arc length on the unit circle and the indicators vanish outside Ω. In words: for almost every
+  pair (x, u) with |u| = 1, the points x and x + u do not lie in the same E_i.
+
+## Statements
+
+**Theorem 1.** There is a finite unit-distance graph with real algebraic coordinates, contained in the open
+unit disk, that is not 4-colourable. Consequently r5 < 1.
+
+The argument is not constructive. It gives no explicit graph, no vertex count and no explicit radius below 1.
+It uses one external input, Theorem R below.
+
+**Theorem 2.** For every R > 0, the disk D_R contains a finite unit-distance graph that is not 4-colourable
+if and only if D_R has no weak measurable 4-colouring. Consequently r5 is the largest R such that D_R has a
+weak measurable 4-colouring. One direction uses Theorem R: that no weak measurable 4-colouring gives such a
+graph.
+
+**Theorem 3.** This one uses no external input. There are no four pairwise disjoint open sets U_1, U_2, U_3,
+U_4 in D, each unit-distance-free, whose union is dense in D.
+
+**Corollary 4.** D is not the union of four relatively closed subsets of D, none of which contains two points
+at distance one.
+
+**Proposition 5 (the three-circle colouring).** Let R* = sqrt(4/3 - 1/sqrt3) = 0.8694728656742...
+- For 0 < R ≤ R*, the four classes of the three-circle colouring, intersected with D_R, are disjoint open
+  unit-distance-free sets whose union is D_R minus finitely many circular arcs.
+- For R > R*, one class contains two points at distance one.
+- So r5 ≥ R*. This agrees with the lower bound 0.86947 of Polymath16.
+
+Exact identities at R*, an explicit pair for every R > R* and a random search are in
+[three_circle](../three_circle/).
+
+**Conjecture.** r5 = R*. By Theorem 2 this says that no open disk of radius larger than R* has a weak
+measurable 4-colouring. Theorem 3 gives this at radius 1 only; the radii between R* and 1 are open.
+
+## Conditional bound for six colours
+
+Write r6 for the infimum of the radii of disks that contain a finite unit-distance graph that is not
+5-colourable.
+
+**Claim.** Assume the proofs in OpenAI (2026) are correct as written, together with Theorem R. Then every open
+disk of radius larger than 2 + 1/sqrt3 = 2.5773... contains a finite unit-distance graph that is not
+5-colourable. So r6 ≤ 2 + 1/sqrt3.
+
+This depends on how those proofs read the colouring, not only on their final statement.
+- Every step reads the colouring only within distance about 2 of a centre point.
+- A covering lemma sets the radius: a cover of a closed disk of radius ρ by relatively open sets, with every
+  point in at most two of them, has a member of diameter at least sqrt3·ρ.
+
+## External input
+
+Theorem R is the rigidity theorem of OpenAI (2026). Let D be the dual group of the algebraic numbers, taken
+with the discrete topology. Let ν be a probability measure on D with two properties:
+- ν is invariant under multiplication by every algebraic number of modulus one;
+- ν gives measure zero to the subgroup of characters z ↦ exp(i⟨ξ, z⟩), ξ in the plane.
+
+Then ν is Haar measure. OpenAI's repository contains a Lean formalisation of this statement:
+`OAI.PlaneFiveColor.Spectral.wild_fourier` in `lean/OAI`. It has not been rebuilt for this repository.
+
+## References
+
+- OpenAI, The Euclidean plane is not five-colorable (23 September 2026), https://github.com/openai/math.
+- D. H. J. Polymath, On the chromatic number of circular disks and infinite strips in the plane,
+  Geombinatorics 30(4) (2021), 190-201.
+- N. G. de Bruijn and P. Erdős, A colour problem for infinite graphs and a problem in the theory of relations,
+  Indag. Math. 13 (1951), 369-373.

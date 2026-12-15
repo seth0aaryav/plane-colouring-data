@@ -1,0 +1,22 @@
+Part 1: exact identities at R* = sqrt(4/3 - 1/sqrt3) = 0.8694728656742
+  [ok] triangle sides are 1
+  [ok] |q+|^2 = |q-|^2 = 4/3 - 1/sqrt3
+  [ok] q+ on C_3 and q- on C_2
+  [ok] q+ outside C_2 and q- outside C_3
+  [ok] q+ and q- strictly inside C_1
+  [ok] |q+ - q-| = 1
+Part 2: explicit same-colour unit pair for R > R*
+  R = 0.8694739: (-0.5, 0.711325477) and (+0.5, 0.711325477), colours 1, 1, distance to nearest circle 6.11e-07 -> ok
+  R = 0.8704729: (-0.5, 0.711935856) and (+0.5, 0.711935856), colours 1, 1, distance to nearest circle 6.11e-04 -> ok
+  R = 0.9000000: (-0.5, 0.729828171) and (+0.5, 0.729828171), colours 1, 1, distance to nearest circle 1.85e-02 -> ok
+  R = 1.0000000: (-0.5, 0.788675135) and (+0.5, 0.788675135), colours 1, 1, distance to nearest circle 7.74e-02 -> ok
+Part 3: random unit-distance pairs, 1000000 samples per radius, points within 1e-9 of a circle skipped
+  R = 0.5000000: 0 pairs tested, 0 same-colour pairs
+  R = 0.8000000: 259014 pairs tested, 0 same-colour pairs
+  R = 0.8600000: 303768 pairs tested, 0 same-colour pairs
+  R = 0.8693729: 310764 pairs tested, 0 same-colour pairs
+  R = 0.8694729: 310346 pairs tested, 0 same-colour pairs
+  R = 0.8704729: 310789 pairs tested, 0 same-colour pairs (R > R*: such pairs exist)
+  R = 0.8800000: 317967 pairs tested, 3 same-colour pairs (R > R*: such pairs exist)
+  R = 0.9000000: 330553 pairs tested, 34 same-colour pairs (R > R*: such pairs exist)
+RESULT: all checks passed

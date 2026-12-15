@@ -1,5 +1,8 @@
 # Finite disk data and checks
 
+See [below_one](below_one/README.md) for the statement r5 < 1 and its status, and [three_circle](three_circle/README.md)
+for checks of the three-circle colouring behind r5 ≥ 0.86947.
+
 Notation (Parts): H is the 7-vertex wheel (the origin and the six unit vectors at multiples of 60 degrees),
 Hm is the union of the copies of H rotated by j·arcsin(1/√12) for |j| ≤ m, and nHm is the n-fold Minkowski sum
 Hm + ... + Hm (all sums, no trimming). 4H4 in the closed unit disk (31,639 points) forces (0,0) and (8/9,0) to
