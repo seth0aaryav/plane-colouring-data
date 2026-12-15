@@ -1,0 +1,14 @@
+== python -I n1_crossing.py 0.945
+   N1 domain: triangles at R=0.945, q radius in [0.8781864619, 0.9450000000], crossing required in |x|^2 < 0.893025000000
+R=0.945: N1 boxes certified 3891, excluded 5328, splits 3, FAILED 0; worst certified |x_in|^2 <= 0.89293 (|x_in| <= 0.9449, R=0.945)
+== python -I n2_nested_pairs.py 0.945
+R=0.945 float estimate: max nested separation ~ 2.51913 deg
+R=0.945: CERTIFIED nested rim pairs have angular separation < 2.530000 deg (340 boxes, max |x_in|^2 = 0.89297 < R^2 = 0.89302)
+   rho=0.878186262 (< r+): gamma over rim zone in [66.40949, 69.41055] deg, width W=3.00106 deg; chord c(rho) <= 69.41056 deg
+== python -I n3_triangles.py 0.945
+R=0.945: certified boxes 383, excluded 584, splits 2, FAILED 0, skipped(local disk) 0
+   smallest certified margin 0.415983 deg on box (0.0, 0.020000000000000018, -0.020000000000000018, 0.0, 0.8781862619470135)
+== python -I n3_rim_triples.py 0.945
+   rim-triple domain: s in [0.8781864619, 0.9450000000], rho grid in [0.500001, 0.8781862619]
+R=0.945: rim triples: 4101 boxes processed, 4098 certified, 3 splits, FAILED 0
+   smallest certified margin 1.5884 deg (box [208.0, 212.0, 284.0, 286.0, (0, 0), (0, 0), (0, 0)], rho=0.878186)

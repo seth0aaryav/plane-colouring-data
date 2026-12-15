@@ -1,4 +1,4 @@
-# r5 is less than 1
+# r5 is less than 1 (explicitly, less than 0.945)
 
 Here r5 is the infimum of the radii of disks that contain a finite unit-distance graph that is not
 4-colourable. Polymath16 proved 0.86947 < r5 ≤ 1. The upper bound comes from 4H4 in the closed unit disk; see
@@ -26,6 +26,27 @@ unit disk, that is not 4-colourable. Consequently r5 < 1.
 
 The argument is not constructive. It gives no explicit graph, no vertex count and no explicit radius below 1.
 It uses one external input, Theorem R below.
+
+**Theorem 1′ (explicit bound).** Assuming Theorem R, the open disk of radius 0.945 contains a finite
+unit-distance graph that is not 4-colourable. Consequently r5 < 0.945.
+
+This follows the same route as Theorem 1. The difference is that the topological step (Theorem 3 below) is extended
+from the unit disk to D_R with R = 0.945. That extension needs three numerical facts about unit circles centred in
+D_R, which are certified by interval arithmetic in [certificates](certificates/). Write
+r± = (1 ± sqrt(4R² - 3))/2, A_R = {r- < |x| < r+}, and c(ρ) = 2 arcsin(1/(2ρ)) for the angle subtended by a
+chord of length one on the circle |x| = ρ.
+
+- **N1.** Take a unit equilateral triangle with all vertices in the closed disk of radius R and at least one vertex in
+  A_R, and a point q with r+ ≤ |q| ≤ R. Then the unit circle about some vertex meets the unit circle about q at a
+  point x with |x| < R.
+- **N2.** Take two points p, q with r+ ≤ |p|, |q| ≤ R whose unit circles do not meet inside D_R. Then the angle
+  between p and q, seen from the origin, is less than 2.53°.
+- **N3.** Take either such a triangle or any three points with radii in [r+, R]. Then for some ρ in
+  (max(r-, 1/2), r+), the circle |x| = ρ contains an arc longer than c(ρ) that meets none of the three unit circles
+  about the given points.
+
+A sharper bound, r5 ≤ sqrt(1 - R* + R*²) = 0.94155..., follows from a finer version of the same certificates. It
+is not claimed here because it has had fewer checks.
 
 **Theorem 2.** For every R > 0, the disk D_R contains a finite unit-distance graph that is not 4-colourable
 if and only if D_R has no weak measurable 4-colouring. Consequently r5 is the largest R such that D_R has a
