@@ -9,8 +9,9 @@ Here r5 is the infimum of the radii of disks that contain a finite unit-distance
     r5 = R* = sqrt(4/3 - 1/sqrt3) = 0.8694728656742...
 
 More precisely:
-- every finite unit-distance graph inside an open disk of radius R* is 4-colourable (the three-circle colouring,
-  Proposition 5);
+- every finite unit-distance graph inside a closed disk of radius R* is 4-colourable. The open disk follows from the
+  three-circle colouring (Proposition 5), and a short rotation argument handles the boundary circle. So the
+  infimum that defines r5 is not attained;
 - for every R > R*, the open disk of radius R contains a finite unit-distance graph with real algebraic
   coordinates that is not 4-colourable.
 
@@ -19,7 +20,7 @@ R > R* the disk D_R has no four disjoint open unit-distance-free sets with dense
 Theorem 2 below, the transfer step that uses Theorem R.
 
 The proof of (*) is topological, using unit circles about "strong points" where three or four colours meet, plus
-two inequalities checked by computer:
+two numerical inequalities:
 - **N4.** For every unit equilateral triangle T with all vertices in D_{R1}, where R1 = R* + 10⁻³, R_II(T) ≤ R*.
   Here R_II(T) is the least radius at which the three-circle colour table about T forces a same-colour unit pair.
   Equality holds only for the centred triangle. The certificate proves the sharper bound
@@ -29,6 +30,10 @@ two inequalities checked by computer:
   a maximum over a two-parameter family of cut angles of the circles about strong points near the rim. The margin
   tends to 0 at two corners as R decreases to R*, and is handled there by a local analysis with exact values in
   Q(sqrt3).
+
+N4 also has a proof by hand, with constants checked in interval arithmetic. The computer is needed only for (†\*).
+Without (†\*), the same argument still gives, by hand and assuming Theorem R, the bound
+r5 ≤ sqrt(3/2 - 1/sqrt2) = 0.89044...
 
 It is enough to check R just above R*, because a colouring of D_R restricts to D_R' for every R' < R. The
 certificates are in [certificates_exact](certificates_exact/). (†\*) is certified twice, by two implementations
