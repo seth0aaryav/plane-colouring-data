@@ -103,6 +103,8 @@ third-party inputs, independent proof checking and build targets.
 
 ## Additional data with checkers
 
+- [The exact value r5 = sqrt(4/3 - 1/sqrt3) = 0.86947...](r5/below_one/README.md), assuming one external
+  theorem: statement, status and interval certificates. Earlier steps on the same page:
 - [r5 < 1](r5/below_one/README.md): statements and status of a non-constructive
   proof that some finite unit-distance graph inside the open unit disk is not
   4-colourable, with the explicit bounds r5 < 0.945 and r5 ≤ sqrt(1 - R* + R*²) = 0.94155...

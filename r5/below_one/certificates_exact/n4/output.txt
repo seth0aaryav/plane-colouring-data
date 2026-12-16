@@ -1,0 +1,138 @@
+=== N4 run Wed Dec 16 11:16:12 IST 2026
+=== library self-test against 60-digit mpmath (validation only)
+tests: 54238 FAILED: 0
+
+=== [A] Route A: sharp N4, kappa*, beta = 1/10, all |g| < 1/sqrt3 (analytic reduction + interval constants)
+Route A (analytic N4), kappa = kappa*, beta = 1/10
+  R* in [0.869472865674201, 0.869472865674201]   kappa* in [0.409055241105, 0.409055241105]   R_T ~ 0.941546705411
+  [PASS] exact: 1/4 + c^2 == R*^2  (value of every W_i at g = 0) 
+  [PASS] exact: 3*rho^2 == 1 
+  [PASS] exact: (sqrt3/2)*rho == 1/2  (validity threshold |b| < 1/2 <=> |g| < rho on the worst ray) 
+  [PASS] exact: c - rho == 1 - sqrt3/2 
+  [PASS] c - rho > 0  (t_i >= c - s > 0 for s < rho) (c - rho = 0.133975)
+  [PASS] linear coefficient L = 2R*k - c <= 0 (L = 2R*kappa* - c = 0 exactly by definition)
+  [PASS] A2 = 9/64 - b^2 >= 0  (P convex) (A2 = 0.130625)
+  [PASS] P(0) = A0 < 0 (A0 in [-0.276925266, -0.276925266])
+  [PASS] P(rho) < 0 (P(rho) in [-0.064110879, -0.064110879])
+  [PASS] R* - k rho - b rho^2 > 0 (= 0.599971)
+  [PASS] gmax(R_T) < rho  (every unit triangle in D_R, R <= R_T, is covered) (gmax(R*) = 0.422650, gmax(R_T) = 0.509141, rho = 0.577350)
+  [PASS] R8 domain: gmax(R* + 1e-3) < rho (gmax(R1) in [0.423871713, 0.423871713])
+  [PASS] R8 domain: chosen witness has |b_i| <= (sqrt3/2) gmax(R1) < 0.37, i.e. >= 30 deg - asin(0.37) from every excluded direction (|b| <= 0.367084; angular margin >= 8.2844 deg)
+  illustration: F(s) vs R* - k s - b s^2 at sample points (interval point evaluations)
+    s=1/10000      F(s)=0.869431957558  bound=0.869431959150  (F-R*)/s=-0.409081  margin=1.592e-09
+    s=1/1000       F(s)=0.869063551278  bound=0.869063710433  (F-R*)/s=-0.409314  margin=1.592e-07
+    s=1/100        F(s)=0.865356482346  bound=0.865372313263  (F-R*)/s=-0.411638  margin=1.583e-05
+    s=1/10         F(s)=0.826072285987  bound=0.827567341564  (F-R*)/s=-0.434006  margin=1.495e-03
+    s=3/10         F(s)=0.726438893176  bound=0.737756293343  (F-R*)/s=-0.476780  margin=1.132e-02
+    s=42/100       F(s)=0.661317597821  bound=0.680029664410  (F-R*)/s=-0.495608  margin=1.871e-02
+    s=50914/100000 F(s)=0.612802208344  bound=0.635284126258  (F-R*)/s=-0.504126  margin=2.248e-02
+    s=57/100       F(s)=0.581044448385  bound=0.603821378244  (F-R*)/s=-0.506015  margin=2.278e-02
+Route A: 13 checks, FAILED: 0
+Route A CERTIFIED: R_II(T) <= F(|g|) < R* - kappa*|g| - 1/10|g|^2 for 0 < |g| < 1/sqrt3; R_II(T) <= R* at g = 0
+
+=== [B] Route B: Taylor local lemma (|g| <= 0.03) + interval boxes (0.03 <= |g| <= 0.52), K = 2/5, no symmetry
+Route B: claim  min_i W_i(g) <= R* - 2/5|g| - 0|g|^2  on |g| <= 13/25  (local lemma on |g| <= 3/100)
+  (L) value at 0: R* exactly (identity 1/4 + c^2 = R*^2); gradient (c/R*, 0) = (2kappa*, 0) exactly
+      Hessian bounds on |a|,|b| <= s0: W_aa <= 0.41473, |W_ab| <= 0.01245, W_bb <= -0.76108  ->  Lam = 0.427179
+      need (Lam/2 + B) s0 = 0.00640768 <= kappa* - K = 0.00905524 : PASS
+  (B) boxes: verified 1738 (by witness V_1,V_2,V_3: [556, 591, 591]), skipped inner 38, outer 220, splits 280, smallest side 0.000488
+      refuted-at-centre 0, unresolved at hmin 0
+      exact area accounting: verified+inner+outer+failed = 1 of the square [-17/32,17/32]^2 -> complete tiling
+Route B: time 0.0s, FAILED: 0
+Route B CERTIFIED: R_II(T) <= min_i W_i <= R* - 2/5|g| - 0|g|^2 for every unit triangle with |g| <= 0.520000000
+=== [B'] Route B boxes on 0.005 <= |g| <= 0.52 for Route A's sharp claim (kappa*, beta = 1/10)
+  (B) boxes: verified 14936 (by witness V_1,V_2,V_3: [4346, 5295, 5295]), skipped inner 92, outer 222, splits 4698, smallest side 3.81e-06
+      refuted-at-centre 0, unresolved at hmin 0
+      exact area accounting: verified+inner+outer+failed = 1 of the square [-17/32,17/32]^2 -> complete tiling
+Route B: time 0.3s, FAILED: 0
+Route B CERTIFIED: R_II(T) <= min_i W_i <= R* - kstar|g| - 1/10|g|^2 for every unit triangle with |g| <= 0.520000000
+
+=== [R8] referee R8's form: all vertices in D_R1, R1 = R* + 1e-3 (monotonicity), explicit witness margin
+R8 domain: unit triangles with all vertices in D_R1, R1 = R* + 1/1000 in [0.870472865674, 0.870472865674];
+           |g| < gmax(R1) in [0.423871712900, 0.423871712900]  ->  boxes cover the disk |g| <= smax = 0.423871712900
+witness validity demanded: |b_i| < 9/20 on every box, i.e. u_i at least 3.2563 deg from every excluded direction
+Route B: claim  min_i W_i(g) <= R* - 2/5|g| - 0|g|^2  on |g| <= gmax(R1)  (local lemma on |g| <= 3/100)
+  (L) value at 0: R* exactly (identity 1/4 + c^2 = R*^2); gradient (c/R*, 0) = (2kappa*, 0) exactly
+      Hessian bounds on |a|,|b| <= s0: W_aa <= 0.41473, |W_ab| <= 0.01245, W_bb <= -0.76108  ->  Lam = 0.427179
+      need (Lam/2 + B) s0 = 0.00640768 <= kappa* - K = 0.00905524 : PASS
+  (B) boxes: verified 1434 (by witness V_1,V_2,V_3: [454, 490, 490]), skipped inner 38, outer 524, splits 280, smallest side 0.000488
+      refuted-at-centre 0, unresolved at hmin 0
+      exact area accounting: verified+inner+outer+failed = 1 of the square [-17/32,17/32]^2 -> complete tiling
+Route B: time 0.0s, FAILED: 0
+Route B CERTIFIED: R_II(T) <= min_i W_i <= R* - 2/5|g| - 0|g|^2 for every unit triangle with |g| <= 0.423871713 (contains every unit triangle with all vertices in D_R1, R1 = R* + 1/1000)
+      refuted-at-centre 0, unresolved at hmin 0
+      exact area accounting: verified+inner+outer+failed = 1 of the square [-17/32,17/32]^2 -> complete tiling
+Route B: time 0.3s, FAILED: 0
+Route B CERTIFIED: R_II(T) <= min_i W_i <= R* - kstar|g| - 1/10|g|^2 for every unit triangle with |g| <= 0.423871713 (contains every unit triangle with all vertices in D_R1, R1 = R* + 1/1000)
+
+=== [C] equality case: certified R_II(centred) >= R* - 1e-9 (all colour-matched valid pairs, rhombus lemma)
+exact band-rule colour table vs E2 table (3b): 0 mismatches over 36 (circle, piece, side) entries
+T: g = (0, 0), orientation p_1 at 90 deg;  18 colour-matched valid candidates (6 translate, 12 rotation)
+target: R_II(T) > 0.869472864674201
+lowest certified candidate bounds:
+   translate C2,C3 out        piece ( 60,120) deg colour 1 : min h >= 0.869472864677360
+   translate C1,C2 out        piece (300,360) deg colour 3 : min h >= 0.869472864677360
+   translate C1,C3 out        piece (180,240) deg colour 2 : min h >= 0.869472864677360
+   rotation C2 in/in          piece (240,300) deg colour 1 : min h >= 1.149051719247473
+   rotation C2 out/out        piece (240,300) deg colour 3 : min h >= 1.149051719247473
+   rotation C1 in/in          piece (120,180) deg colour 3 : min h >= 1.149051719247473
+certified: R_II(T) >= 0.869472864677360   (time 0.5s)
+LOWER-BOUND FAILED: 0
+=== [C'] the closed form is the exact R_II: certified R_II(T) >= W(T) - 1e-9 at four non-centred T
+--- g = (0,1/10)
+closed-form witness value W(T) = min_i W_i in [0.826072285986954, 0.826072285986954]; target W(T) - 1/1000000000
+certified: R_II(T) >= 0.826072285021046   (time 0.5s)
+LOWER-BOUND FAILED: 0
+--- g = (3/10,-1/10)
+closed-form witness value W(T) = min_i W_i in [0.688364801758564, 0.688364801758564]; target W(T) - 1/1000000000
+certified: R_II(T) >= 0.688364801084502   (time 0.4s)
+LOWER-BOUND FAILED: 0
+--- g = (-21/50,1/25)
+closed-form witness value W(T) = min_i W_i in [0.589411259467127, 0.589411259467127]; target W(T) - 1/1000000000
+certified: R_II(T) >= 0.589411258568786   (time 0.4s)
+LOWER-BOUND FAILED: 0
+--- g = (1/5,1/5)
+closed-form witness value W(T) = min_i W_i in [0.663027234595045, 0.663027234595045]; target W(T) - 1/1000000000
+certified: R_II(T) >= 0.663027233974183   (time 0.4s)
+LOWER-BOUND FAILED: 0
+
+
+=== NEGATIVE CONTROLS: each certifier run on a FALSE claim must report FAILED > 0
+--- Route A, slope 0.5
+  [FAIL] linear coefficient L = 2R*k - c <= 0 (L in [0.158148, 0.158148])
+Route A: 13 checks, FAILED: 1
+--- Route A, slope 0.4091 (> kappa*)
+  [FAIL] linear coefficient L = 2R*k - c <= 0 (L in [7.78333e-05, 7.78333e-05])
+Route A: 13 checks, FAILED: 1
+--- Route A, beta = 0.2
+  [FAIL] P(rho) < 0 (P(rho) in [0.052550063, 0.052550063])
+Route A: 13 checks, FAILED: 1
+--- Route B, slope 0.5
+      need (Lam/2 + B) s0 = 0.00640768 <= kappa* - K = -0.0909448 : FAIL
+      refuted-at-centre 2722, unresolved at hmin 7760
+Route B: time 2.0s, FAILED: 10483
+--- Route B, slope 0.41 (local lemma)
+      need (Lam/2 + B) s0 = 0.00640768 <= kappa* - K = -0.000944759 : FAIL
+Route B: time 0.0s, FAILED: 1
+--- Route B, smax 0.62 > 1/sqrt3 (validity)
+      refuted-at-centre 300, unresolved at hmin 20648
+Route B: time 1.6s, FAILED: 20948
+--- Route B, R8 domain, slope 0.5
+      refuted-at-centre 2162, unresolved at hmin 5492
+Route B: time 1.4s, FAILED: 7655
+--- Route B, R8 domain, witness margin |b| < 0.1 (unattainable)
+      refuted-at-centre 4080, unresolved at hmin 2578
+Route B: time 0.4s, FAILED: 6658
+--- lower bound demanding R_II(centred) > R* + 1e-9
+certified: R_II(T) >= 0.869472857699470   (time 0.5s)
+LOWER-BOUND FAILED: 6
+=== FALSIFICATION (rigorous): the false claims are refuted by certified lower bounds on R_II itself
+--- R_II <= R* - 0.5|g| at g = (0, 1/10)
+certified: R_II(T) >= 0.822109986680331   (time 0.4s)
+negative control: the claim R_II(T) <= R* - 1/2|g|  (|g| = 1/10) is FALSE at this T (certified: R_II(T) > R* - K|g|)
+LOWER-BOUND FAILED: 0
+--- R_II <= R* - 0.41|g| at g = (0, 1/1000)
+certified: R_II(T) >= 0.869063040776049   (time 0.4s)
+negative control: the claim R_II(T) <= R* - 41/100|g|  (|g| = 1/1000) is FALSE at this T (certified: R_II(T) > R* - K|g|)
+LOWER-BOUND FAILED: 0
+=== done Wed Dec 16 11:16:23 IST 2026

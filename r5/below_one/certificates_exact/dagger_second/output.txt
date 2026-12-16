@@ -1,0 +1,77 @@
+== c3_cert.py (own certificate) ==
+R* in [0.8694728656742012261473147063035907898703, 0.8694728656742012261473147063035907921272]  R1 in [0.870472865674201226147314706303590789437, 0.8704728656742012261473147063035907924462]
+[C0] X=cos(phi)-t on C1 box >= 0.443376  (needs >0)
+[C1 dg/dphi>0] boxes ok=30 FAILED=0 min-lower-bound=0.0196119 
+beta ranges: theta2(R1)>= 35.057656 deg; beta1(R*)<= 84.896091 deg
+[C3a dgB/dbeta<0 on [theta2,60deg]] boxes ok=44 FAILED=0 min-lower-bound=0.0247767 
+[C3b margin>0 on [60,72]deg] boxes ok=4 FAILED=0 min-lower-bound=0.00221086 (radians)
+[C3c dgB/dbeta>0 on [72deg,beta1]] boxes ok=15 FAILED=0 min-lower-bound=0.00154374 
+[C3x XB>0 (atan branch)] boxes ok=1 FAILED=0 min-lower-bound=0.0766871 
+[C2/C4 sym] dcos_ds: OK (exact)
+[C2/C4 sym] dcos_drho: OK (exact)
+[C2/C4 sym] dt_dtheta: OK (exact)
+[C2/C4 sym] branchA_on_circle: OK (exact)
+[C2/C4 sym] t_at_theta2: OK (numeric 40-digit residual 0.0e+00)
+[C2/C4 sym] xB_at_theta2: OK (numeric 40-digit residual 0.0e+00)
+[C2/C4 sym] yB_at_theta2: OK (exact)
+[C2/C4 sym] t_at_beta1: OK (exact)
+[C2/C4 sym] xB_at_beta1: OK (numeric 40-digit residual 0.0e+00)
+[C2/C4 sym] yB_at_beta1: OK (numeric 40-digit residual 0.0e+00)
+[C4 exact] q*=2/sqrt3-1:True sqrt(4R*^2-1)=2-1/sqrt3:True |z|^2=1/3:True z=(1/sqrt3)e(120):True |x2|=R*:True cross>0:True c(1/sqrt3)=120:True
+   => at R*: g(corner2) = arg z = 120deg = c(r+*), so F2(R*) = 360-120-240 = 0;  F1(R*) = 360-3*120 = 0
+[C4 dF1/dR>0 (redundant)] boxes ok=1 FAILED=0 min-lower-bound=163.289 
+[C4 dF2/dR>0 (redundant)] boxes ok=1 FAILED=0 min-lower-bound=77.603 
+[info] F1(R1) in [10.39509704, 10.39509704] deg
+[info] F2(R1) in [4.938327252, 4.938327252] deg
+SUMMARY FAILED counts: {'C0': 0, 'C1 dg/dphi>0': 0, 'C3a dgB/dbeta<0 on [theta2,60deg]': 0, 'C3b margin>0 on [60,72]deg': 0, 'C3c dgB/dbeta>0 on [72deg,beta1]': 0, 'C3x XB>0 (atan branch)': 0, 'C2/C4 symbolic identities': 0, 'C4 exact corner values': 0, 'C4 dF1/dR>0 (redundant)': 0, 'C4 dF2/dR>0 (redundant)': 0}
+TOTAL FAILED = 0  time 0.5s
+(dagger*) on (R*, R1]: CERTIFIED
+exit=0
+== c3_symbolic.py (sympy check of the first certificate's formulas) ==
+  gam_s = d gamma/ds                                             EXACT
+  (M1) d cos gamma/ds = (s^2-rho^2+1)/(2 rho s^2)                EXACT
+  (M1) d cos gamma/drho = (rho^2-s^2+1)/(2 s rho^2)              EXACT
+  (M2) d n^2/dx = 2 t sin x                                      EXACT
+  (M2) d n^2/dt = 2(t - cos x)                                   EXACT
+  (M3) theta_x = (1 - t cos x)/n^2                               EXACT
+  (M3) theta_t = sin x/n^2                                       EXACT
+  n_x = t sin x/n                                                EXACT
+  n_t = (t - cos x)/n                                            EXACT
+  (M4) c'(rho) = -2/(rho sqrt(4rho^2-1)) < 0                     EXACT
+  (M4) r+'(R) = 2R/sqrt(4R^2-3) > 0                              EXACT
+  fp_x = theta_x + gam_s(n) n_x                                  NUMERIC residual 2.2e-190
+  fp_t = theta_t + gam_s(n) n_t                                  NUMERIC residual 2.2e-190
+  cos delta = h/2 + (sqrt3/2) sqrt(1-h^2)                        EXACT
+  sin delta = (sqrt3/2) h - sqrt(1-h^2)/2                        EXACT
+  h' = (t^2 - 1 + R^2)/(2t^2)                                    EXACT
+  delta' = h'/sqrt(1-h^2)  [d/dt(-acos h) = h'/sqrt(1-h^2)]      EXACT
+  g2' formula vs d/dt f+(delta(t);t)                             NUMERIC residual 9.0e-190
+  K' formula vs d/dt K                                           NUMERIC residual 9.0e-190
+  (b) d/dt (R^2+t^2-1)/(2Rt) = (t^2-R^2+1)/(2R t^2) > 0          EXACT
+  (b) |w_t + e(L)|^2 = R^2                                       EXACT
+  (b) cos(theta_end) = x-coord/R  [theta_end = pi - acos(.)]     EXACT
+  F2: x-coord of corner-2 point = sqrt(4R^2-1)/2                 EXACT
+  F2: |corner-2 point|^2 = R^2                                   EXACT
+  F2: L(t_c) = 30deg  (h(t_c) = sqrt3/2)                         EXACT
+  cos x = (1-u^2)/(1+u^2), u = tan(x/2)                          EXACT
+  sin x = 2u/(1+u^2), u = tan(x/2)                               EXACT
+Items marked NUMERIC are chain-rule compositions of the EXACT pieces above (theta_x, theta_t, n_x, n_t,
+gam_s, h', cos/sin delta, d(-acos h)/dh); the composite identity is additionally checked to 60 digits at 200 random points.
+SYMBOLIC FAILED = 0
+== c3_neg.py (negative controls, calibration, float cross-checks) ==
+[NEG] dg/dphi > 0.75 on C1 box (true min ~0.707): ok=1821 FAILED=1182 -> as expected
+[CAL] dg/dphi > 0.6 on C1 box: ok=691 FAILED=0 -> as expected
+[NEG] dgB/dbeta < 0 on [theta2, 70deg] (sign change ~66.6-67.2deg): ok=217 FAILED=2788 -> as expected
+[NEG] dgB/dbeta > 0 on [64deg, beta1]: ok=365 FAILED=2640 -> as expected
+[NEG] margin > 0.45 rad on [60,72]deg (true min ~0.4257): ok=1406 FAILED=1598 -> as expected
+[CAL] margin > 0.40 rad on [60,72]deg: ok=211 FAILED=0 -> as expected
+[NEG] F2(R) > 0 for R in [R*-1e-3, R*-1e-5] (false: F2<0 below R*): ok=0 FAILED=3005 -> as expected
+[NEG] F2(R) > 0.5deg for R in [R*, R1] (false near R*): ok=9 FAILED=2995 -> as expected
+[NEG] margin > 0 on branch B near corner 2, R in [R*-1e-3, R*-1e-5]: ok=0 FAILED=3005 -> as expected
+[CAL] F2(R) > 0 for R in [R*+1e-6, R1] (true): ok=7 FAILED=0 -> as expected
+[XCHK] point-interval dg/dphi vs float central difference, 300 pts: max |diff| = 4.50e-10
+[XCHK] R-R*=1e-06: grid min margin 0.011591 deg at t=0.42264, phi=0.000; F2=0.005432 F1=0.011591  (min>=min(F1,F2)-1e-9: True)
+[XCHK] R-R*=1e-05: grid min margin 0.093853 deg at t=0.15466, phi=29.984; F2=0.054268 F1=0.115789  (min>=min(F1,F2)-1e-9: True)
+[XCHK] R-R*=0.0001: grid min margin 0.626445 deg at t=0.15469, phi=29.943; F2=0.537596 F1=1.145521  (min>=min(F1,F2)-1e-9: True)
+[XCHK] R-R*=0.001: grid min margin 4.971033 deg at t=0.15345, phi=29.987; F2=4.938327 F1=10.395097  (min>=min(F1,F2)-1e-9: True)
+NEGATIVE-CONTROL SUITE: items not behaving as expected (FAILED) = 0

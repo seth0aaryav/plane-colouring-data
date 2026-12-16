@@ -1,8 +1,38 @@
-# r5 is less than 1 (explicitly, at most sqrt(1 - R* + R*²) = 0.94155...)
+# The exact value of r5
 
 Here r5 is the infimum of the radii of disks that contain a finite unit-distance graph that is not
 4-colourable. Polymath16 proved 0.86947 < r5 ≤ 1. The upper bound comes from 4H4 in the closed unit disk; see
 [the r5 data](../README.md).
+
+**Main theorem (exact value).** Assume Theorem R (below). Then
+
+    r5 = R* = sqrt(4/3 - 1/sqrt3) = 0.8694728656742...
+
+More precisely:
+- every finite unit-distance graph inside an open disk of radius R* is 4-colourable (the three-circle colouring,
+  Proposition 5);
+- for every R > R*, the open disk of radius R contains a finite unit-distance graph with real algebraic
+  coordinates that is not 4-colourable.
+
+Polymath16 had 0.86947 < r5 ≤ 1; this determines r5. The second part is the statement (*) below, which says that for
+R > R* the disk D_R has no four disjoint open unit-distance-free sets with dense union. It is combined with
+Theorem 2 below, the transfer step that uses Theorem R.
+
+The proof of (*) is topological, using unit circles about "strong points" where three or four colours meet, plus
+two inequalities checked by computer:
+- **N4.** For every unit equilateral triangle T with all vertices in D_{R1}, where R1 = R* + 10⁻³, R_II(T) ≤ R*.
+  Here R_II(T) is the least radius at which the three-circle colour table about T forces a same-colour unit pair.
+  Equality holds only for the centred triangle. The certificate proves the sharper bound
+  R_II(T) ≤ R* - κ|g| - |g|²/10 for 0 < |g| < 1/sqrt3, where κ = (1 - 1/(2 sqrt3))/(2R*) = 0.40906 and g is the
+  centroid of T.
+- **(†\*).** For every R in (R*, R* + 10⁻³], 360° - c(r+) - 2G(R; r+) > 0. Here c(ρ) = 2 arcsin(1/(2ρ)) and G is
+  a maximum over a two-parameter family of cut angles of the circles about strong points near the rim. The margin
+  tends to 0 at two corners as R decreases to R*, and is handled there by a local analysis with exact values in
+  Q(sqrt3).
+
+It is enough to check R just above R*, because a colouring of D_R restricts to D_R' for every R' < R. The
+certificates are in [certificates_exact](certificates_exact/). (†\*) is certified twice, by two implementations
+that share no code. Every run, and every negative control, is reproducible.
 
 Status: these are statements only. The proofs are not part of this repository, and they have not been
 peer reviewed. The checks for the three-circle colouring are in [three_circle](../three_circle/).

@@ -1,0 +1,92 @@
+=== DAGGER run Wed Dec 16 11:16:24 IST 2026
+=== fxiv library self-test against 60-digit mpmath (validation only)
+tests: 54238 FAILED: 0
+=== derivative formulas vs 50-digit finite differences (validation only)
+derivative formulas: 1600 interval enclosures checked against 50-digit finite differences, FAILED = 0
+=== [MAIN] (dagger*) on (R*, R*+1e-3]: exact values at R*, corner lemmas, boxes elsewhere
+(E) exact in Q(sqrt3): 4R*^2-3 = (2/sqrt3-1)^2, root>0: True;  4R*^2-1 = (2-1/sqrt3)^2, root>0: True;
+    2(2/sqrt3-1) = sqrt3-(2-1/sqrt3) [gamma(R*,1/sqrt3) = 120deg - c(R*)/2]: True;  r+(R*) = 1/sqrt3: True;  t_c(R*) = 2/sqrt3-1: True
+    interval enclosures: F1(R*) in [-7.394e-17, 7.308e-17], F2(R*) in [-5.291e-17, 5.378e-17] rad (contain 0: True, True)
+(F) F1, F2 strictly increasing in R (each term monotone; see report) and = 0 at R*  =>  F1, F2 > 0 on (R*, R_T].
+(dagger*) of R8 sec. 3.4:  360 - c(r+) - 2 G(R; r+) > 0,  G = max f+ over 1-R <= t <= r_-, 0 <= x <= mu(t)
+local analysis on R in [0.8694728657, 0.8704728657] (R* = 0.869472865674), 4 sub-slabs; eta2 = 3/100, x_a = 24.9984 deg, eta1 = 1/10
+  Slab[R in 0.869472866..0.869722866, r+ in 0.5773503..0.5801116]  t_c in [0.154395, 0.154701], N2: t in [0.130277, 0.184701]; N1: t >= 0.319888 (r_- >= 0.419888)
+    (a) f+_x > 0 on N2-box: 192 boxes, FAILED 0, min lower bound 0.9824
+    (c) g2'(t) < 0 on [t_c(Rhi), Tb]: 64 pieces, FAILED 0, max upper bound -2.9446
+    (d) K'(t) < 0 on [T1, 1 - rlo]: 64 pieces, FAILED 0, max upper bound -1.0354
+    (e) rest: certified 110, excluded 82, splits 0, FAILED 0, min certified Hhat 3.9059 deg
+    => for every R in this sub-slab: min of the (dagger*) margin = min(F1(R), F2(R)) exactly (F2(Rhi) <= 1.3236 deg < rest margin): True
+  Slab[R in 0.869722866..0.869972866, r+ in 0.5801116..0.5827816]  t_c in [0.154089, 0.154395], N2: t in [0.130027, 0.184395]; N1: t >= 0.317218 (r_- >= 0.417218)
+    (a) f+_x > 0 on N2-box: 192 boxes, FAILED 0, min lower bound 0.9838
+    (c) g2'(t) < 0 on [t_c(Rhi), Tb]: 64 pieces, FAILED 0, max upper bound -2.9679
+    (d) K'(t) < 0 on [T1, 1 - rlo]: 64 pieces, FAILED 0, max upper bound -0.9779
+    (e) rest: certified 111, excluded 81, splits 0, FAILED 0, min certified Hhat 5.2732 deg
+    => for every R in this sub-slab: min of the (dagger*) margin = min(F1(R), F2(R)) exactly (F2(Rhi) <= 2.5835 deg < rest margin): True
+  Slab[R in 0.869972866..0.870222866, r+ in 0.5827816..0.5853688]  t_c in [0.153784, 0.154089], N2: t in [0.129777, 0.184089]; N1: t >= 0.314631 (r_- >= 0.414631)
+    (a) f+_x > 0 on N2-box: 192 boxes, FAILED 0, min lower bound 0.9852
+    (c) g2'(t) < 0 on [t_c(Rhi), Tb]: 64 pieces, FAILED 0, max upper bound -2.9904
+    (d) K'(t) < 0 on [T1, 1 - rlo]: 64 pieces, FAILED 0, max upper bound -0.9226
+    (e) rest: certified 111, excluded 81, splits 0, FAILED 0, min certified Hhat 6.5749 deg
+    => for every R in this sub-slab: min of the (dagger*) margin = min(F1(R), F2(R)) exactly (F2(Rhi) <= 3.7865 deg < rest margin): True
+  Slab[R in 0.870222866..0.870472866, r+ in 0.5853688..0.5878807]  t_c in [0.153479, 0.153784], N2: t in [0.129527, 0.183784]; N1: t >= 0.312119 (r_- >= 0.412119)
+    (a) f+_x > 0 on N2-box: 192 boxes, FAILED 0, min lower bound 0.9864
+    (c) g2'(t) < 0 on [t_c(Rhi), Tb]: 64 pieces, FAILED 0, max upper bound -3.0124
+    (d) K'(t) < 0 on [T1, 1 - rlo]: 64 pieces, FAILED 0, max upper bound -0.8692
+    (e) rest: certified 111, excluded 81, splits 0, FAILED 0, min certified Hhat 7.8180 deg
+    => for every R in this sub-slab: min of the (dagger*) margin = min(F1(R), F2(R)) exactly (F2(Rhi) <= 4.9383 deg < rest margin): True
+smallest certified Hhat outside the corner neighbourhoods: 3.9059 deg
+float F2, F1 at R*+delta: 4.9383, 10.3951 deg (> 0 by (F); the rest margin <= F2 there)
+validation (float, not part of the proof): rest boxes 3661 points, 0 violations; corner conclusions (Hhat >= F2 on N2, >= F1 on N1) 10848 points, 0 violations
+CONCLUSION: (dagger*) holds for every R in (R*, R* + 1/1000]
+FAILED = 0   time 0.1s
+=== [ROBUSTNESS] same on (R*, R*+1e-2] with N1 width 0.05 (independent parameters)
+smallest certified Hhat outside the corner neighbourhoods: 3.9173 deg
+CONCLUSION: (dagger*) holds for every R in (R*, R* + 1/100]
+FAILED = 0   time 0.4s
+=== [EXTRA, not needed by monotonicity] (dagger*) on [R*+1e-3, R_T] by direct boxes
+  Slab[R in 0.938861805..0.941546705, r+ in 0.8625762..0.8694729]  boxes ok    128 out    128 split      0 FAILED 0   min certified Hhat   89.2397 deg  (float F2(R_lo) =   90.2246 deg)
+total: certified boxes 2255, excluded (outside domain) 2871, splits 2, FAILED 0
+smallest certified margin 0.26515 deg in Slab[R in 0.870472866..0.870722866, r+ in 0.5878807..0.5903234] at t in [0.394442,0.403281], u in [0.000000,0.033569]
+validation (float, not part of the proof): 4647 sampled points in certified boxes, 0 violations
+FAILED = 0   time 0.4s
+=== [EXTRA] W2 and separation bounds, numerical confirmation of R8 Lemmas W2', N, X
+(B) W2: Q(t) < r+^2 on t in [r+, R], R in [R*, R_T] (24 slabs): 768 pieces, smallest margin r+^2 - Q >= 0.14128
+    float: max Q over t is at t = r+ where Q = r_-^2 (e.g. R*: r_- = 0.422650 vs r+ = 0.577350)
+(S1) theta <= 71/2 deg on the case-C domain: certified 2846, excluded 3307, splits 3, FAILED 0 (largest certified upper bound 35.4035 deg)
+     => compatible pairs with a common crossing in D_R are at most 71 deg apart (float sup: c(R) <= c(R*) = 70.2078 deg)
+(S2) nested pairs: psi(r+) - c(R) <= 14.7614 deg < 16 deg: True   (float: 14.688 deg at R*, 2.744 deg at R_T)
+(S3) c(R_T) = [64.15165, 64.15165] deg > 64 deg: True;  max (R^2 + r_-^2) <= 0.93985 < 1: True
+FAILED = 0   time 0.5s
+=== brute force in the original pair space (validation of the reduction, not part of the proof)
+R = R* + 1.0e-06:  1600000 pairs,   54864 compatible ( 46608 nested,   8212 with a crossing in D_R); min G = 0.00543 deg at (s1,s2,phi) = (0.86947, 0.86947, 70.2077 deg); F1 = 0.01159, F2 = 0.00543 deg; max compatible phi = 70.2077 deg vs c(R) = 70.2077; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+R = R* + 1.0e-05:  1600000 pairs,   55627 compatible ( 46923 nested,   8650 with a crossing in D_R); min G = 0.05427 deg at (s1,s2,phi) = (0.86948, 0.86948, 70.2069 deg); F1 = 0.11579, F2 = 0.05427 deg; max compatible phi = 70.2069 deg vs c(R) = 70.2069; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+R = R* + 1.0e-04:  1600000 pairs,   55303 compatible ( 46848 nested,   8415 with a crossing in D_R); min G = 0.53760 deg at (s1,s2,phi) = (0.86957, 0.86957, 70.1986 deg); F1 = 1.14552, F2 = 0.53760 deg; max compatible phi = 70.1986 deg vs c(R) = 70.1986; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+R = R* + 1.0e-03:  1600000 pairs,   54546 compatible ( 45757 nested,   8733 with a crossing in D_R); min G = 4.93833 deg at (s1,s2,phi) = (0.87047, 0.87047, 70.1153 deg); F1 = 10.39510, F2 = 4.93833 deg; max compatible phi = 70.1153 deg vs c(R) = 70.1153; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+R = R* + 5.0e-03:  1600000 pairs,   49932 compatible ( 40235 nested,   9648 with a crossing in D_R); min G = 19.00659 deg at (s1,s2,phi) = (0.87447, 0.87447, 69.7479 deg); F1 = 38.44136, F2 = 19.00659 deg; max compatible phi = 69.7479 deg vs c(R) = 69.7479; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+R = R* + 1.0e-02:  1600000 pairs,   46780 compatible ( 35851 nested,  10878 with a crossing in D_R); min G = 30.87542 deg at (s1,s2,phi) = (0.87947, 0.87947, 69.2945 deg); F1 = 60.31581, F2 = 30.87542 deg; max compatible phi = 69.2945 deg vs c(R) = 69.2945; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+R = R* + 2.0e-02:  1600000 pairs,   42030 compatible ( 29566 nested,  12420 with a crossing in D_R); min G = 47.27281 deg at (s1,s2,phi) = (0.88947, 0.88947, 68.4066 deg); F1 = 87.92849, F2 = 47.27281 deg; max compatible phi = 68.4066 deg vs c(R) = 68.4066; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+R = R* + 4.0e-02:  1600000 pairs,   36567 compatible ( 21376 nested,  15157 with a crossing in D_R); min G = 68.84597 deg at (s1,s2,phi) = (0.90947, 0.90947, 66.7023 deg); F1 = 119.95571, F2 = 68.84597 deg; max compatible phi = 66.7023 deg vs c(R) = 66.7023; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+R = R* + 7.2e-02:  1600000 pairs,   31559 compatible ( 13483 nested,  18038 with a crossing in D_R); min G = 91.84968 deg at (s1,s2,phi) = (0.94155, 0.94155, 64.1516 deg); F1 = 149.37654, F2 = 91.84968 deg; max compatible phi = 64.1516 deg vs c(R) = 64.1516; violations V1 0 (G<=0: 0), V2 0, V3 0, V4 0
+total violations: 0  (float validation of the reduction; not part of the proof)
+=== NEGATIVE CONTROLS (each must report FAILED > 0)
+--- bulk on R in [R*-2e-4, R*-1e-4], below R*
+FAILED = 303   time 0.0s
+--- bulk with Lemma W dropped (visible arc only)
+FAILED = 3829   time 0.3s
+--- bulk demanding Hhat > F2(R_lo) + 1 deg
+FAILED = 1891   time 0.9s
+--- local demanding f+_x > 1.2 (true min ~1.0)
+FAILED = 840   time 0.1s
+--- local demanding g2' < -4 (true max ~-3.0)
+FAILED = 128   time 0.1s
+--- local demanding K' < -1.5 (true max ~-1.1)
+FAILED = 110   time 0.1s
+--- local with N1 of width 0.2 (K' changes sign)
+FAILED = 77   time 0.1s
+--- local without the corner lemmas
+FAILED = 11   time 0.1s
+--- W2 demanding Q < r_-^2 - 1e-3 (false: = r_-^2)
+FAILED = 54068   time 1.3s
+--- separation demanding theta <= 35 deg (sup 35.104)
+FAILED = 94   time 0.5s
+=== done Wed Dec 16 11:16:33 IST 2026
