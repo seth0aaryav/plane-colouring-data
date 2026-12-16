@@ -110,6 +110,8 @@ third-party inputs, independent proof checking and build targets.
   It uses one external input, which OpenAI formalised in Lean.
   The [three-circle colouring checks](r5/three_circle/README.md) cover the matching
   lower bound r5 ≥ sqrt(4/3 - 1/sqrt3) = 0.86947...
+- [Five colours in a disk of radius 1.08](r6/README.md): an exactly checked 5-colouring,
+  so every unit-distance graph in that disk is 5-colourable.
 - [Four-colourings and disk tests](r5/README.md) include explicit separating
   colourings, disk constraints and checks on finite graphs.
 - [Lattice and window computations](structure/README.md) include solver logs,

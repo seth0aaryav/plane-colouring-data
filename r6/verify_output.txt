@@ -1,0 +1,15 @@
+R=1.08 centres=9 exact faces=57 coloured in dump=57 missing=0
+violations=0 tight=48 colours used=5
+   tight: pair colour 4
+   tight: pair colour 4
+   tight: pair colour 4
+   tight: pair colour 4
+   tight: pair colour 4
+   tight: pair colour 3
+   tight: pair colour 3
+   tight: pair colour 3
+   tight: pair colour 3
+   tight: pair colour 3
+   tight: pair colour 4
+   tight: pair colour 4
+RESULT: VERIFIED
