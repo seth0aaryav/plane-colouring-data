@@ -23,7 +23,7 @@ are tied to point files, stored colourings, solver output or proof data.
 ![Vertex counts by disk radius for the listed results and earlier constructions](results/frontier.png)
 
 The accompanying paper, *Five-chromatic unit-distance graphs in small disks and the exact value of r5*, is
-[paper_exact_r5/paper_with_exact_r5.pdf](paper_exact_r5/paper_with_exact_r5.pdf), with its LaTeX source.
+[Five-chromatic unit-distance graphs in small disks and the exact value of r5.pdf](paper_exact_r5/Five-chromatic%20unit-distance%20graphs%20in%20small%20disks%20and%20the%20exact%20value%20of%20r5.pdf), with its LaTeX source.
 
 ## Results
 
