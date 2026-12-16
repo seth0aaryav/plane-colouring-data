@@ -1,0 +1,2390 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,booktabs,graphicx,hyperref,xcolor,enumitem,xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremR}{Theorem R}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Alg}{\mathbb A}
+\newcommand{\Ahat}{\widehat{\mathbb A}}
+\newcommand{\Xorb}{\mathcal X}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\Ccont}{\mathcal C}
+\newcommand{\Rs}{R_*}
+\newcommand{\Rh}{\hat R}
+\newcommand{\Rii}{R_{\mathrm{II}}}
+\newcommand{\Dag}{\textup{($\dagger^*$)}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\Jc}{\mathcal J}
+
+\title[5-chromatic unit-distance graphs in small disks]{Five-chromatic unit-distance graphs in small disks\\ and the exact value of $r_5$}
+\author{Aaryav Seth}
+\address{Independent researcher}
+\date{16 December 2026}
+
+\begin{document}
+\begin{abstract}
+Let $r_5$ be the infimum of the radii of disks containing a finite unit-distance graph that is not 4-colourable.
+The Polymath16 project showed $0.86947\le r_5\le1$, and the three-circle colouring gives
+$r_5\ge\Rs=\sqrt{4/3-1/\sqrt3}=0.86947286\ldots$. Assuming the rigidity theorem for wild character laws
+(Theorem~R) from a recent preprint proving that the plane has no proper 5-colouring, we prove $r_5=\Rs$: every finite
+unit-distance graph in a closed disk of radius $\Rs$ is 4-colourable, while for every $R>\Rs$ some finite
+unit-distance graph in a disk of radius $R$ is not. The key step, proved without Theorem~R, is that for $R>\Rs$ the
+open disk of radius $R$ contains no four disjoint open sets with dense union, none containing two points at
+distance $1$. In an inner annulus, points at which all four sets meet come in unit equilateral triangles; a band
+lemma spreads the four
+colours along the unit circles about the vertices, and an explicit pair of points at distance $1$ with the same
+forced colour excludes such triangles as soon as $R>\Rs$. The remaining configurations, with all these points near
+the boundary, are excluded by a test circle, using an inequality in two variables whose margin vanishes exactly at
+$\Rs$, at two limits of the three-circle colouring. We certify this inequality for $R$ close to $\Rs$ in interval
+arithmetic, with two independent programs. Without it, and still assuming Theorem~R, the argument gives
+$r_5\le\sqrt{3/2-1/\sqrt2}=0.89044\ldots$ by hand.
+
+Shukla recently gave 5-chromatic unit-distance graphs with $8168$ vertices in an open disk of radius
+$23/20$ and with $5713$ vertices in an open disk of radius $5/4$, and remarked that they can very likely
+be reduced. We construct much smaller ones with two simple methods. \emph{Core-centred regrowth} keeps the
+points of Shukla's $773$-vertex graph that lie in the target disk, centred at its centre, and adds points
+along unit vectors that block the solver's current 4-colouring until none is left. The \emph{radius walk}
+then shrinks the disk in small steps, each time regrowing the graph from the previous one, and re-chooses
+the centre when a step fails. We obtain a 5-chromatic unit-distance graph with $2098$ vertices in an open
+disk of radius $23/20$, $3.9$ times fewer than Shukla's, and one with $1770$ vertices in an open disk of
+radius $1.17$, more than three times fewer than his $5713$-vertex graph, which needs radius $5/4$; both are
+also certified by checked DRAT proofs. For radii from
+$1.0926$ up to (not including) $1.15$ our graphs have $2202$ to $3095$ vertices; the smallest earlier example that
+fits in such a disk is the $31171$-vertex Polymath16 graph in a closed disk of radius $1$, up to $14.2$ times larger.
+These graphs, too, are certified by checked DRAT proofs. The radius walk continues below that range, down to
+radius $1.065$; dropping the points outside a smaller disk and taking the core of a new proof gives radius $1.05$. We also
+reduce Shukla's $8168$-vertex graph to an induced subgraph with $3904$ vertices in his own disk. Every graph
+was shown non-4-colourable from its point file alone by two independent SAT solvers, with all edges and the
+disk membership decided in exact arithmetic. Towards an explicit 5-chromatic graph in a disk of radius below $1$, we
+study Parts' radius-one gadget. Reduction modulo the two primes above $2$ of its field gives explicit 4-colourings and
+a finite family of \emph{flip colourings}. We prove, with checked DRAT proofs, that the $9120$ flip colourings are all the
+4-colourings of the unit-distance graph of Parts' lattice, all of them periodic modulo eight times the lattice. Already
+the span of the Moser lattice and its mirror image has only these $9120$ colourings, while the Moser lattice itself has
+uncountably many. We also deduce, with a checked proof, a count that Hubai found by computer for the Polymath16 project: the 4-colourings of the
+ring generated by the sixth roots of unity and the rotation of the Moser spindle. For a window of ten consecutive points of
+the gadget on the unit circle we certify that no colouring that is flip on a set of just $16$ explicit points of the
+gadget separates its pair, and that no proper subset of these $16$ points suffices for this argument; for a window of
+sixteen circle points, $13$ points suffice. So an explicit 5-chromatic unit-distance graph in a disk of radius below $1$
+would follow from one explicit finite statement: that every 4-colouring of the open gadget is flip on these $13$ points. A mirror construction also
+widens the sets of circle points that would give such a graph from arcs of $111.5$ degrees to sets spanning up to
+$172.9$ degrees, and an off-centre version of it gives a certified forcing set of $4673$ points of the gadget in a
+disk of radius $9/8$, and a denser point set of the lattice forces the other candidate pair in a disk of radius $217/200$; in an
+off-centre disk of radius $1$, all $31069$ points of the gadget fail to force that pair (checked colouring). We certify which small sets of circle points do not force
+the pair, and we check the recently announced $440$- and $442$-vertex graphs in exact arithmetic. All data and code are
+public.
+We also give an exactly checked 5-colouring of an open disk of radius $1.08$, so every unit-distance graph in it
+is 5-colourable.
+\end{abstract}
+
+\maketitle
+\section{Introduction}
+
+The chromatic number of the plane, $\chi(\mathbb{R}^2)$, is the least number of colours needed so that
+no two points at distance exactly $1$ share a colour. The best established bounds are
+$5 \le \chi(\mathbb{R}^2) \le 7$; the lower bound is due to de~Grey~\cite{degrey}, who constructed a finite
+5-chromatic unit-distance graph. Much smaller such graphs were then found by computer, by Heule~\cite{heule,heuletrim} and by
+Parts~\cite{parts} ($509$ vertices); the smallest published one has $449$ vertices~\cite{heuleprz}, and graphs
+with $442$ and $440$ vertices were announced in November 2026 on the Polymath16 blog~\cite{polymath18}. We checked
+in exact arithmetic that the published formulas and proofs for the latter really concern the announced point sets
+(Section~\ref{sec:deneve}). These small graphs are spread out: Parts' graph needs a disk of radius
+$2.524$~\cite{shukla}, and the $449$-vertex graph one of radius about $2.145$.
+
+A related question asks how small a region can force five colours. Let $r_5$ be the infimum of the radii
+$r$ such that some unit-distance graph in a closed disk of radius $r$ is not 4-colourable. The Polymath16
+project showed $0.86947 \le r_5 \le 1$~\cite{polymathdisk}; the upper bound comes from a graph with $31171$
+vertices in a closed disk of radius exactly $1$. Parts also reported 5-chromatic graphs in disks of radius
+$1.25$, $1.09$ and $1.04$ with $11725$, $75793$ and $311509$ vertices~\cite{parts16}. Shukla~\cite{shukla} gave
+much smaller graphs in open disks of radius $3/2$, $5/4$ and $23/20$, with $773$, $5713$ and $8168$
+vertices, and noted that the last two ``can very likely be reduced''.
+
+This note answers that remark with graphs that are three to four times smaller, in disks that are as small
+or smaller, and it maps the smallest known size as a function of the radius between $1.05$ and $1.25$. It also
+reduces one route to an explicit 5-chromatic graph in a disk of radius below $1$ to a single explicit finite statement about $13$ points of Parts' gadget
+(Theorems~\ref{thm:sixteen}, \ref{thm:cond} and~\ref{thm:thirteen}),
+using a rigidity theorem for the 4-colourings of Parts' lattice (Theorem~\ref{thm:rigid}); both reductions are
+certified by checked DRAT proofs. Along the way we determine all 4-colourings of Parts' lattice: there are exactly $9120$, all
+periodic modulo eight times the lattice and given by reduction modulo the two primes above $2$ of its field
+(Theorem~\ref{thm:classify}). Thirty unit vectors already force this rigidity: the span of the Moser lattice and its
+mirror image has only these $9120$ colourings, while the Moser lattice itself has uncountably many
+(Theorem~\ref{thm:threshold}). The same count holds for the ring $\mathbb{Z}[\omega,\omega_3]$ studied in the Polymath16
+project (Corollary~\ref{cor:ring}), which gives a checked proof of a count found there by computer~\cite{hubai}.
+
+\begin{theorem}\label{thm:small}
+For each row of Table~\ref{tab:small} there is a 5-chromatic unit-distance graph with the given number of
+vertices and edges, all of whose vertices lie in the open disk with the given centre and radius.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lllrr}
+\toprule
+Radius & Centre & Vertices & Edges & Before \\
+\midrule
+$117/100$ & $(0,\,0)$ & $\mathbf{1770}$ & $8975$ & $8168$ \\
+$23/20$ & $(0,\,0)$ & $\mathbf{2098}$ & $10850$ & $8168$ \\
+$114/100$ & $(0,\,0)$ & $\mathbf{2202}$ & $11465$ & $31171$ \\
+$1125/1000$ & $(0,\,0)$ & $\mathbf{2202}$ & $11419$ & $31171$ \\
+$11125/10^4$ & $(0,\,0)$ & $\mathbf{2236}$ & $11552$ & $31171$ \\
+$111/100$ & $(-4/1000,\,1/100)$ & $\mathbf{2538}$ & $13383$ & $31171$ \\
+$11075/10^4$ & $(-9/1000,\,14/1000)$ & $\mathbf{2589}$ & $13680$ & $31171$ \\
+$1105/1000$ & $(-12/1000,\,19/1000)$ & $\mathbf{2716}$ & $14459$ & $31171$ \\
+$110/100$ & $(-12/1000,\,15/1000)$ & $\mathbf{2858}$ & $15296$ & $31171$ \\
+$10938/10^4$ & $(-17/1000,\,18/1000)$ & $\mathbf{3010}$ & $16102$ & $31171$ \\
+$10926/10^4$ & $(-15/1000,\,16/1000)$ & $\mathbf{3095}$ & $16566$ & $31171$ \\
+$109/100$ & $(-15/1000,\,16/1000)$ & $\mathbf{3900}$ & $21893$ & $31171$ \\
+$108/100$ & $(-17/1000,\,31/2000)$ & $\mathbf{4789}$ & $27211$ & $31171$ \\
+$1075/1000$ & $(-17/1000,\,31/2000)$ & $\mathbf{4789}$ & $27211$ & $31171$ \\
+$10725/10^4$ & $(-17/1000,\,31/2000)$ & $\mathbf{4789}$ & $27211$ & $31171$ \\
+$107/100$ & $(-33/2000,\,13/1000)$ & $\mathbf{5431}$ & $31309$ & $31171$ \\
+$1065/1000$ & $(-33/2000,\,13/1000)$ & $\mathbf{7533}$ & $44714$ & $31171$ \\
+$106/100$ & $(-37/2000,\,69/4000)$ & $\mathbf{7829}$ & $46786$ & $31171$ \\
+$1055/1000$ & $(-99/4000,\,9/500)$ & $\mathbf{8102}$ & $48779$ & $31171$ \\
+$105/100$ & $(-63/2000,\,3/200)$ & $\mathbf{8450}$ & $51128$ & $31171$ \\
+\bottomrule
+\end{tabular}
+\caption{New 5-chromatic unit-distance graphs in open disks (Theorem~\ref{thm:small}); each row is the
+smallest graph we know for its radius. ``Before'' is the smallest earlier example that fits in the disk:
+Shukla's $8168$-vertex graph in a disk of radius $23/20$~\cite{shukla} (his $5713$-vertex graph does not fit
+in radius $1.17$: its smallest enclosing circle has radius about $1.248$), and below that the Polymath16
+graph in a closed disk of radius $1$~\cite{polymathdisk}. A graph in a disk also lies in every larger disk
+with the same centre.}
+\label{tab:small}
+\end{table}
+
+\begin{theorem}\label{thm:main}
+There is a 5-chromatic unit-distance graph with $3904$ vertices and $19673$ edges, an induced subgraph of
+Shukla's $8168$-vertex graph, whose vertices all lie in the open disk of radius $23/20$ centred at
+$(7/16,\,-1693/5000)$.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Open disk radius & Earlier~\cite{parts16,polymathdisk} & Shukla~\cite{shukla} & This note & Reduction \\
+\midrule
+$23/20 = 1.15$ & $31171$ & $8168$ & $\mathbf{2098}$ & $74\%$ \\
+$5/4 = 1.25$   & $11725$ & $5713$ & $\mathbf{1770}$ & $69\%$ \\
+$3/2 = 1.5$    & $11725$ & $773$  & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Fewest vertices of a known 5-chromatic unit-distance graph in an open disk of the given
+radius. Entries for a radius also count graphs in smaller disks.}
+\label{tab:compare}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_frontier.pdf}
+\caption{Fewest vertices against disk radius. Blue: all graphs certified in this work (the line joins the
+graphs that are best for their radius). Orange: earlier examples.}
+\label{fig:frontier}
+\end{figure}
+
+Every graph of Table~\ref{tab:small} needs a disk of radius above $1$, and Theorem~\ref{thm:cond} is conditional. The
+exact value of $r_5$ comes from a different, non-constructive argument, described in Section~\ref{ex:subsec:exact} below.
+Section~\ref{sec:r5} studies how Parts' radius-$1$ construction could be pushed below radius $1$, with certified
+negative results, an off-centre mirror construction and an open question, and Section~\ref{sec:open} describes what else we tried at radius $1$.
+Sections~\ref{ex:sec:prelim}--\ref{ex:sec:threecircle} prove the exact value of $r_5$, and Section~\ref{sec:r6} gives a
+5-colouring of a disk of radius $1.08$.
+
+\subsection{The exact value of $r_5$}\label{ex:subsec:exact}
+
+The lower bound comes from the following colouring. Let $p_1,p_2,p_3$ be the vertices of the unit equilateral
+triangle centred at the origin, and let $C_i$ be the unit circle about $p_i$. The \emph{three-circle colouring}
+gives colour $0$ to the points inside all three circles, and colour $i$ to the points that are inside $C_i$ only,
+together with the points that are inside both circles other than $C_i$ but outside $C_i$. Points on the circles get
+no colour. Write $D_R=\{x\in\R^2:|x|<R\}$ and
+\[
+ \Rs=\sqrt{4/3-1/\sqrt3}=0.86947286567\ldots.
+\]
+In $D_{\Rs}$ the four colour classes contain no two points at distance $1$ (Proposition~\ref{ex:prop:threecircle}), so
+$r_5\ge\Rs$. The number $\Rs$ agrees with the Polymath16 bound to all quoted digits, but we have not been able to
+check whether their bound comes from this colouring. If it does, the lower bound is theirs and what we add is a
+complete written proof; we do not claim the colouring as new.
+
+Our main result assumes one theorem from the preprint~\cite{oai}, the rigidity theorem for wild character
+laws, stated as Theorem~R in Section~\ref{ex:sec:transfer}.
+
+\begin{theorem}[assuming Theorem~R]\label{ex:thm:main}
+$r_5=\Rs$.
+\end{theorem}
+
+\begin{corollary}\label{ex:cor:closed-disk}
+Every finite unit-distance graph in a closed disk of radius $\Rs$ is 4-colourable. Assuming Theorem~R, for every
+$R>\Rs$ the open disk $D_R$ contains a finite unit-distance graph with real algebraic coordinates that is not
+4-colourable.
+\end{corollary}
+
+So, assuming Theorem~R, the infimum that defines $r_5$ is not attained. The first sentence of Corollary~\ref{ex:cor:closed-disk} does not
+need Theorem~R. The proof of Theorem~\ref{ex:thm:main} uses two explicit inequalities. The first,
+Proposition~\ref{ex:prop:N4}, has a short proof by hand. The second, Proposition~\ref{ex:prop:dagger}, bounds the maximum
+of an explicit function of two real variables over an explicit compact set, for $\Rs<R\le\Rs+10^{-3}$. Its margin
+vanishes exactly at $R=\Rs$, at two configurations that are limits of the three-circle colouring, and we certified
+it in interval arithmetic with two independent programs (Section~\ref{ex:sec:daggercert}). Without it, the same argument
+shows by hand that $r_5\le\Rh=\sqrt{3/2-1/\sqrt2}=0.89044\ldots$, assuming Theorem~R (Remark~\ref{ex:rem:hand}).
+
+\begin{sloppypar}
+Theorem~R enters only through Lemma~\ref{ex:lem:factor}(e). OpenAI's repository~\cite{oai} contains a Lean
+formalisation of the statement we use, \texttt{OAI.\allowbreak PlaneFiveColor.\allowbreak Spectral.\allowbreak
+wild\_fourier}, which we did not compile. Lemma~\ref{ex:lem:factor}(e), Proposition~\ref{ex:prop:transfer},
+Theorem~\ref{ex:thm:main}, the second sentence of Corollary~\ref{ex:cor:closed-disk}, the last part of
+Theorem~\ref{ex:thm:char} and the bound $r_5\le\Rh$ of Remark~\ref{ex:rem:hand} are conditional on Theorem~R; all other
+results are proved here without it.
+\end{sloppypar}
+
+A \emph{weak measurable $k$-colouring} of an open set $\Omega\subseteq\R^2$ is a partition of $\Omega$, up to a null
+set, into Borel sets $E_1,\dots,E_k$ such that
+\begin{equation}\label{ex:eq:weak}
+ \sum_{i=1}^k\int_{\R^2}\int_{S^1}\ind_{E_i}(x)\,\ind_{E_i}(x+u)\,d\sigma(u)\,dx=0,
+\end{equation}
+where $\sigma$ is normalised arc length on the unit circle $S^1$ and the indicators vanish off $\Omega$. In other
+words, almost no unit pair is monochromatic.
+
+\begin{theorem}\label{ex:thm:char}
+Let $R>0$, and consider the statements:
+\begin{enumerate}[label=(\roman*)]
+\item $D_R$ contains a finite unit-distance graph that is not 4-colourable;
+\item $D_R$ contains no four pairwise disjoint open sets, none of which contains two points at distance $1$, whose
+union is dense in $D_R$;
+\item $D_R$ has no weak measurable 4-colouring.
+\end{enumerate}
+Then (i) holds exactly when $R>r_5$, and (i) implies (ii), which implies (iii). Assuming Theorem~R, (iii) implies
+(i), and so $r_5=\max\{R>0:\ D_R\text{ has a weak measurable 4-colouring}\}$.
+\end{theorem}
+
+\begin{theorem}\label{ex:thm:topo}
+Let $R>\Rs$. Then there are no four pairwise disjoint open sets
+$U_1,U_2,U_3,U_4\subseteq D_R$, none of which contains two points at distance $1$, whose union is dense in $D_R$.
+\end{theorem}
+
+\begin{corollary}\label{ex:cor:closed}
+For $R>\Rs$, the disk $D_R$ is not the union of four relatively closed subsets of $D_R$, none of which contains two
+points at distance $1$.
+\end{corollary}
+
+\begin{proposition}\label{ex:prop:threecircle}
+For $0<R\le\Rs$ the four colour classes of the three-circle colouring, cut down to $D_R$, are disjoint open sets
+without unit distances, and their union is $D_R$ minus finitely many circular arcs. For $R>\Rs$ each of the classes
+$1$, $2$ and $3$ contains two points at distance $1$. Every finite unit-distance graph in a closed disk of radius
+$\Rs$ is 4-colourable, and so $r_5\ge\Rs$.
+\end{proposition}
+
+So Theorem~\ref{ex:thm:topo} is sharp: its conclusion fails for every $R\le\Rs$. For the three-circle colouring in $D_{\Rs}$, the two inequalities that drive the proof hold with equality
+(Remark~\ref{ex:rem:tc-equalities}).
+
+The proof of Theorem~\ref{ex:thm:main} has three steps. Section~\ref{ex:sec:prelim} shows, assuming Theorem~R, that a
+proper 4-colouring of the algebraic points of $D_R$ gives a weak measurable 4-colouring of $D_R$, by averaging a
+periodic array of copies of the disk as in the transfer of~\cite{oai}, and turns a weak 4-colouring into four
+disjoint open unit-distance-free sets with dense union. Section~\ref{ex:sec:geometry} studies such sets in $D_R$. In
+the annulus of the points whose unit circle meets $D_R$ in an arc longer than $120^\circ$, the interfaces between
+colours lie on unit circles about \emph{strong} points, at which all four colours meet. A band lemma spreads the
+four colours at a crossing of two such circles along the whole visible part of each unit circle through the
+crossing. For a unit equilateral triangle of strong points this forces, near the circles about its vertices, the
+colours of the three-circle colouring, and Section~\ref{ex:sec:main} shows with an explicit pair of points that the
+forced colours contain a monochromatic unit pair inside $D_R$ as soon as $R>\Rs$. So no strong point lies in the
+annulus, and two strong points at distance $1$ have no common unit neighbour in $D_R$. The strong points then lie
+near the boundary, within an angle less than $120^\circ$ at the centre, and a circle about the centre just inside
+the outer edge of the annulus carries an arc that meets no interface and contains a unit chord. That such an arc
+exists is the inequality \Dag{} of Proposition~\ref{ex:prop:dagger}, which we need only for $R$ close to $\Rs$, as the
+property in Theorem~\ref{ex:thm:topo} passes to smaller disks. Compactness then gives finite graphs.
+
+Throughout, \emph{adjacent} means at distance exactly $1$, a set is \emph{unit-distance-free} if it contains no two
+adjacent points, $B(x,r)$ is the open disk of radius $r$ about $x$, $C_x$ is the unit circle about $x$,
+$v(t)=(\cos t,\sin t)$, and $\rot_\varphi$ is the rotation by $\varphi$ about the origin. Angles in
+Sections~\ref{ex:sec:geometry} to~\ref{ex:sec:threecircle} are in degrees.
+
+
+\section{Representation and exact arithmetic}
+
+We use Shukla's file format: each point is given by $16$ integers $a_0,\dots,a_{15}$ with
+\[
+x = \frac{1}{96}\sum_{k=0}^{7} a_k b_k, \qquad y = \frac{1}{96}\sum_{k=0}^{7} a_{8+k} b_k,
+\]
+where $b = (1,\sqrt3,\sqrt5,\sqrt{15},\sqrt{11},\sqrt{33},\sqrt{55},\sqrt{165})$. Products of basis
+elements are integer multiples of basis elements, so a squared distance is computed exactly as an
+integer vector, and two points are joined exactly when it equals $(96^2,0,\dots,0)$. Floating point is
+used only to shortlist candidate pairs; every edge is decided exactly. Membership in the open disk is
+proved with rigorous rational bounds on the coordinates. Our implementation was written independently
+of the verification script published with~\cite{shukla}, and it reproduces the vertex and edge counts
+of Shukla's graphs.
+
+\section{Colourings, cores and growth}\label{sec:cores}
+
+Let $G$ be a graph and fix a triangle $T$ in $G$. The 4-colouring formula has variables $x_{v,c}$
+($v \in V(G)$, $c \in \{1,2,3,4\}$), a clause $\bigvee_c x_{v,c}$ for every vertex, a clause
+$\neg x_{u,c} \vee \neg x_{v,c}$ for every edge and colour, and unit clauses fixing the three vertices
+of $T$ to colours $1,2,3$, which loses no generality. It is satisfiable if and only if $G$ is
+4-colourable.
+
+\begin{lemma}\label{lem:core}
+Let $C$ be an unsatisfiable subset of these clauses, and let $S$ be the set of vertices whose vertex
+clause or unit clause lies in $C$. Then the induced subgraph $G[S]$ is not 4-colourable.
+\end{lemma}
+
+\begin{proof}
+Suppose $G[S]$ has a 4-colouring $\varphi$. The vertices of $T \cap S$ are pairwise adjacent, so they
+receive distinct colours, and after permuting colours $\varphi$ agrees with the fixed colours on
+$T \cap S$. Set $x_{v,c}$ true exactly when $v \in S$ and $\varphi(v)=c$. Every vertex clause and unit
+clause in $C$ belongs to a vertex of $S$ and is satisfied. An edge clause
+$\neg x_{u,c}\vee\neg x_{v,c}$ is falsified only if $u,v \in S$ both receive colour $c$, which
+$\varphi$ forbids. So $C$ is satisfied, a contradiction.
+\end{proof}
+
+Unsatisfiable cores, and the lemma, were used in the same way by Heule~\cite{heule,heuletrim}, whose
+\emph{clausal proof trimming} extracts a core from a DRAT proof. A vertex with at most three neighbours can
+always be coloured last, so such vertices are removed (\emph{peeling}) until every vertex has degree at
+least four.
+
+\emph{Growth.} Fix an open disk $D$ and the set $U$ of the $118$ unit vectors that occur as edges of
+Shukla's graphs. Starting from a seed set of points in $D$, we repeat: ask a SAT solver (Kissat~4.0.4,
+through PySAT~\cite{pysat}) for a 4-colouring of the current graph; collect the points $p+u$ ($p$ present,
+$u\in U$) inside $D$ that cannot receive any colour given the colours of their neighbours; add a batch of
+them, preferring those that block the most colour pairs along Kempe chains. Every new point lies in the same
+field and its edges are decided exactly. When the solver reports that no 4-colouring exists, the graph is
+peeled and saved; it is then re-proved from scratch (Section~\ref{sec:verify}).
+
+\section{Core-centred regrowth}\label{sec:regrowth}
+
+Growth works best from a seed that is already nearly 5-chromatic. Shukla's $773$-vertex graph $G_{773}$ is
+centred at the origin and has smallest enclosing radius about $1.494$; $624$ of its points lie in the open
+disk of radius $5/4$ about the origin. Growing from these $624$ points inside that disk gave a 5-chromatic
+graph with $1911$ vertices in $26$ minutes, three times fewer than Shukla's $5713$ vertices at the same
+radius. Repeating one level down, the $1795$ points of that graph inside radius $6/5$ grew to a
+$1872$-vertex graph ($17$ minutes), and its $1695$ points inside radius $23/20$ grew to a $2172$-vertex
+graph ($41$ minutes), whose checked DRAT proof uses only $2138$ of its vertices; two of these have only three
+neighbours among the $2138$, and removing them leaves a $2136$-vertex graph, whose own checked DRAT proof uses only
+$2129$ of its vertices, and further checked proofs, with the vertices renumbered, reduce it to $2098$: the row with radius $23/20$ of Table~\ref{tab:small}. Growing directly from $G_{773}$ in radius $23/20$ also closed,
+with $2258$ vertices. By contrast, our earlier growth from the points of Shukla's $8168$-vertex graph, centred
+where he centred his disk, needed $4580$ to $6866$ vertices for radii between $1.08$ and $1.124$, and $13947$ for radius $1.075$.
+
+\section{The radius walk}\label{sec:walk}
+
+A large step in radius throws away much of the structure that makes the seed nearly 5-chromatic. The radius
+walk (\texttt{radius\_walk.py}) therefore moves in small steps: from a graph in a disk of radius $r$ it keeps
+the points inside radius $r-\delta$, regrows them as in Section~\ref{sec:cores}, and continues from the new
+graph; if a step does not close within a time limit, $\delta$ is halved. Starting from the $1872$-vertex graph
+at radius $6/5$ with $\delta = 0.01$, the walk certified the graphs in Table~\ref{tab:walk}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Radius & $1.19$ & $1.18$ & $1.17$ & $1.16$ & $1.15$ & $1.13$ & $1.12$ & $1.115$ & $1.1125$ \\
+\midrule
+Vertices & $1869$ & $1860$ & $1851$ & $2056$ & $2354$ & $2316$ & $2361$ & $2347$ & $2339$ \\
+\bottomrule
+\end{tabular}
+\caption{Graphs certified along the radius walk from the $1872$-vertex graph (centre $(0,0)$). A second walk
+with larger steps certified $2339$ vertices at radius $1.14$, $2292$ at $1.125$ and $2396$ at $1.1175$, and a
+walk from the $2172$-vertex graph certified $2278$ vertices at radius $1.14$.}
+\label{tab:walk}
+\end{table}
+
+Two observations stand out. First, the size barely changes from radius $1.25$ to $1.17$: the walk even
+\emph{lowered} the vertex count while shrinking the disk ($1872 \to 1851$), and the core of the checked DRAT proof
+for the $1851$-vertex graph is a $1811$-vertex graph, whose own checked proof uses only $1799$ of its vertices, and the
+checked proof for that graph uses only $1788$, and further checked proofs, with the vertices renumbered, reduce it to $1770$: the row with radius $117/100$ in Table~\ref{tab:small}. Below $1.17$ it grows slowly, by
+about $100$ to $200$ vertices per $0.01$ in radius at first and much more slowly below $1.15$. Second, the
+centred walk stopped at radius $1.1125$: steps to $1.11$ did not close with $\delta = 0.0025$ in $55$ minutes,
+nor with $\delta = 0.01$ in $130$ minutes. Moving the centre broke this wall. For the $2347$-vertex graph, the
+centre $(-0.004, 0.01)$ leaves only $17$ points outside radius $1.11$, against $30$ for the origin; growing
+from there closed with $2730$ vertices, and the $2669$ of them that its checked proof uses form the row with radius
+$111/100$ in Table~\ref{tab:small}. An off-centre
+walk (\texttt{radius\_walk\_shift.py}) re-chooses the centre at every step to drop the fewest points; its
+certified steps have $2803$, $2996$ and $3205$ vertices in radii $1.1075$, $1.105$ and $1.1025$, and an off-centre step from the $2730$-vertex
+graph gave $3226$ vertices in radius $1.10$ (the old record there had $7013$); the off-centre walk then went below
+$1.10$, with $3420$ vertices in radius $1.0975$ and $3482$ in radius $1.0938$; restarted from the $3302$-vertex core it closed radius $1.0926$ with $3550$ vertices.
+
+\paragraph{Peeling a proof core.} The core of a checked proof can fit a smaller disk once a few of its points are dropped. The $5049$-vertex core of a checked Kissat proof for the $5287$-vertex graph found for radius $1.075$ has only $12$ points outside the open disk of radius $1.0725$ about $(-17/1000,\,31/2000)$. Kissat refuted the other $5037$ points again, with a DRAT proof that \texttt{drat-trim} verified, and by Lemma~\ref{lem:core} the $4910$ vertices that this proof uses form a graph that is not 4-colourable and lies strictly inside the smaller disk, and it became the row with radius $1.0725$. Each such step needs a new solver call, but it starts from a graph that is already very close to 5-chromatic, while a step of the radius walk has to grow the graph back.
+
+\section{Reducing Shukla's graph}\label{sec:reduce}
+
+Theorem~\ref{thm:main} comes from removing vertices of Shukla's $8168$-vertex graph while keeping it
+5-chromatic, using the lemma in three ways: cores of an incremental solver (CaDiCaL~1.9.5) called with
+one selector variable per vertex; single-vertex deletions that keep the graph non-4-colourable; and cores
+of DRAT proofs checked by \texttt{drat-trim}~\cite{drattrim}. An incremental solver tends to return the same
+core again, so each round starts a fresh solver from the smallest set found so far. The first core had
+$4402$ vertices after about $2.9$ hours on one core of a laptop (Apple M3 Pro); fresh solvers and deletions
+brought this to $4324$ (Figure~\ref{fig:progress}). The checked DRAT proof of the $4324$-vertex graph used
+only $4172$ of its vertices; deletions reached $4135$, whose checked proof used only $4045$; further
+deletions gave a $3981$-vertex graph, whose checked proof uses only $3945$ of its vertices, and a checked proof for that $3945$-vertex graph, with its vertices renumbered, uses only $3904$: the graph of Theorem~\ref{thm:main}. Each pass of ``write a proof, check it, keep its core'' took about
+$2.5$ hours and removed $2$--$4\%$ of the vertices. Smaller graphs were much harder to prove: Shukla reports
+about $6$ minutes for Kissat on the $8168$-vertex graph~\cite{shukla}, while the $4045$-vertex graph took
+about $48$ minutes with CaDiCaL and $59$ minutes with Kissat.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_progress.pdf}
+\caption{Smallest vertex set saved by any search on Shukla's graph, over time. Every saved set had been
+shown non-4-colourable by the solver that found it; only some were re-proved independently.}
+\label{fig:progress}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_disk.pdf}
+\caption{Left: Shukla's graph with $8168$ vertices. Right: the subgraph of Theorem~\ref{thm:main}.
+The circle is the boundary of the disk of radius $23/20$. Edges are not drawn.}
+\label{fig:disk}
+\end{figure}
+
+\section{Verification}\label{sec:verify}
+
+Every graph in Theorems~\ref{thm:small} and~\ref{thm:main} and Table~\ref{tab:walk} was checked from its
+point file alone by an independent program (\texttt{certify.py}), which shares no state with the searches:
+\begin{enumerate}
+\item the points are distinct and lie in the open disk (exact rational bounds);
+\item the edges are all pairs at distance exactly $1$ (exact arithmetic);
+\item the 4-colouring formula is unsatisfiable according to CaDiCaL~1.9.5 and, separately, according to
+Kissat~4.0.4~\cite{solvers}, each run from scratch;
+\item a proper 5-colouring exists: for the graph of Theorem~\ref{thm:main}, Shukla's published 5-colouring
+restricted to it; for the others, a 5-colouring found by a SAT solver and checked edge by edge.
+\end{enumerate}
+In addition, \texttt{drat-trim}~\cite{drattrim} verified DRAT proofs written by CaDiCaL (where noted, by Kissat) for the following
+formulas: the $1851$-vertex graph in radius $1.17$ ($0.61$\,GB proof, checked in $1540$\,s), whose proof uses
+only $1811$ of its vertices, and that $1811$-vertex graph ($0.50$\,GB proof, written in $1106$\,s, checked in $1602$\,s),
+whose proof uses only $1799$, and that $1799$-vertex graph ($0.66$\,GB proof, written in $1701$\,s, checked in
+$1156$\,s), whose proof uses only $1788$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $1788$-vertex graph further, through $1778$, $1776$ and $1774$ vertices, to $1770$ (the last proof $0.49$\,GB, written in $815$\,s, checked in $575$\,s); the $2172$-vertex graph in radius $23/20$ ($0.75$\,GB proof, written in $2599$\,s, checked in
+$8662$\,s), whose proof uses only $2138$, and the $2136$-vertex graph obtained from it by peeling ($0.91$\,GB proof,
+written in $2953$\,s, checked in $5068$\,s), whose proof uses only $2129$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $2129$-vertex graph further, through $2106$ and $2103$ vertices, to $2098$ (the last proof $0.49$\,GB, written in $788$\,s, checked in $497$\,s); the $2278$-vertex graph in radius $1.14$ ($1.08$\,GB proof, written in
+$10914$\,s, checked in $2716$\,s), whose proof uses only $2250$, and that $2250$-vertex graph ($1.23$\,GB proof, written in $4415$\,s,
+checked in $4173$\,s), whose proof uses only $2239$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $2239$-vertex graph further, through $2220$ and $2209$ vertices, to $2202$ (the last proof $0.77$\,GB, written in $1070$\,s, checked in $637$\,s); the $2339$-vertex graph in radius $1.1125$ ($1.22$\,GB
+proof, written in $3564$\,s, checked in $3839$\,s), whose proof uses only $2292$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $2292$-vertex graph further, through $2260$ and $2242$ vertices, to $2236$ (the last proof $0.85$\,GB, written in $1212$\,s, checked in $716$\,s); the $2730$-vertex graph in radius $1.11$ ($1.21$\,GB proof, written
+in $4148$\,s, checked in $4758$\,s), whose proof uses only $2669$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $2669$-vertex graph further, through $2586$ and $2547$ vertices, to $2538$ (the last proof $1.05$\,GB, written in $1545$\,s); the
+$2292$-vertex graph in radius $1.125$ ($1.36$\,GB proof, written in $10836$\,s, checked in $3855$\,s), whose proof uses only $2261$, and that $2261$-vertex graph ($1.63$\,GB proof, written in $5773$\,s,
+checked in $4456$\,s), whose proof uses only $2248$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $2248$-vertex graph further, through $2221$ and $2208$ vertices, to $2202$ (the last proof $0.80$\,GB, written in $1072$\,s, checked in $654$\,s); the $2803$-vertex graph in radius $1.1075$ ($1.86$\,GB proof, written in $7056$\,s, checked in
+$3503$\,s), whose proof uses only $2726$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $2726$-vertex graph further, through $2641$ and $2607$ vertices, to $2589$ (the last proof $1.06$\,GB, written in $1423$\,s, checked in $702$\,s); the $2996$-vertex graph in radius $1.105$ ($1.22$\,GB proof, written in $3286$\,s,
+checked in $5369$\,s), whose proof uses only $2951$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $2951$-vertex graph further, through $2800$, $2758$, $2738$, $2730$ and $2724$ vertices, to $2716$ (the last proof $1.02$\,GB, written in $1225$\,s, checked in $642$\,s); the $3205$-vertex graph in radius $1.1025$ ($1.20$\,GB proof, written in $3266$\,s,
+checked in $5205$\,s), whose proof uses only $3132$; the $3226$-vertex graph in radius $1.10$ ($1.76$\,GB proof, written in $7230$\,s,
+checked in $5830$\,s), whose proof uses only $3131$, and that $3131$-vertex graph ($1.32$\,GB proof, written in $2812$\,s,
+checked in $1932$\,s), whose proof uses only $3085$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $3085$-vertex graph further, through $2969$, $2921$, $2895$, $2874$ and $2865$ vertices, to $2858$ (the last proof $1.07$\,GB, written in $1165$\,s, checked in $584$\,s); the $3420$-vertex graph in radius $1.0975$ ($2.02$\,GB proof, written in $8270$\,s,
+checked in $5802$\,s), whose proof uses only $3356$; the $3482$-vertex graph in radius $1.0938$ ($1.83$\,GB proof, written in
+$6884$\,s, checked in $5540$\,s), whose proof uses only $3302$, and that $3302$-vertex graph ($1.82$\,GB proof, written in
+$4357$\,s, checked in $3219$\,s), whose proof uses only $3240$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $3240$-vertex graph further, through $3111$ and $3052$ vertices, to $3010$ (the last proof $1.22$\,GB, written in $1564$\,s, checked in $719$\,s); the $3550$-vertex graph in radius $1.0926$ ($1.48$\,GB proof, written in $4074$\,s, checked in $2702$\,s), whose proof uses only $3417$, and that $3417$-vertex graph ($1.68$\,GB proof, written in $3708$\,s,
+checked in $5096$\,s), whose proof uses only $3354$, and that $3354$-vertex graph ($1.91$\,GB proof, written in $6447$\,s,
+checked in $4691$\,s), whose proof uses only $3342$, and checked proofs written by Kissat (for the formulas with their vertices renumbered) reduced that $3342$-vertex graph further, through $3215$, $3180$, $3147$, $3120$ and $3105$ vertices, to $3095$ (the last proof $1.18$\,GB, written in $1389$\,s, checked in $726$\,s); the
+$3981$-vertex graph from Section~\ref{sec:reduce} ($1.77$\,GB proof, written in $8127$\,s,
+checked in $6803$\,s), whose proof uses only $3945$, and that $3945$-vertex graph (with its vertices renumbered; $4.61$\,GB proof written by Kissat in $10357$\,s, checked in $5685$\,s), whose proof uses only $3904$ (the graph of Theorem~\ref{thm:main}), and the intermediate graphs with $4045$, $4135$, $4172$ and $4324$ vertices from
+Section~\ref{sec:reduce}; a $4682$-vertex graph in the open disk of radius $11263/10^4$ centred at
+$(448836/10^6,\,-335625/10^6)$; graphs with $5193$ and $5481$ vertices in radius $1.1392$; and grown graphs
+with $12759$, $13283$, $17687$ and $18901$ vertices in radii $1.12$, $1.14$, $1.08$ and $1.10$, and a second proof for the $17687$-vertex graph, written by Kissat for its formula with the vertices renumbered ($1.54$\,GB), which uses only $6866$ of its vertices. By Lemma~\ref{lem:core}
+each of these proofs also certifies the graph on the vertices it uses; the graphs with $1770$, $2098$, $2202$ (twice), $2236$, $2538$, $2589$, $2716$, $2858$, $3010$, $3095$, $3900$, $4789$, $5431$, $7533$, $7829$, $8102$ and $8450$ vertices
+obtained in this way are rows of Table~\ref{tab:small} (the $3132$-, $3356$-, $6866$-, $13947$-, $5287$-, $4910$-, $4896$- and $5687$-vertex ones are not: the $5687$-vertex graph was the row with radius $1.07$ until a smaller graph replaced it; the $4896$-vertex graph was the row with radius $1.075$ (and with radius $1.08$) until a smaller graph replaced it; the $4910$-vertex graph was the row with radius $1.0725$ until a smaller graph replaced it; the $5287$-vertex graph was the row with radius $1.075$ (and with radius $1.08$) until a smaller graph replaced it; the $13947$-vertex graph was the row with radius $1.075$ until the radius walk gave a smaller one; the $6866$-vertex graph was the row with radius $1.08$ until the radius walk gave a smaller one; the $2858$-vertex graph in radius
+$1.10$ also lies in a disk of radius $1.1025$, and the $3010$-vertex graph in radius $1.0938$ in one of radius $1.0975$; the $1788$-, $1799$-, $2129$-, $2138$-, $2239$-, $2248$-, $2250$-, $2261$-, $2292$-, $2669$-, $2726$-, $2738$-, $2895$-, $2951$-, $3085$-, $3131$-, $3147$-, $3240$-, $3302$-, $3342$-, $3354$- and $3417$-vertex ones were
+reduced further, as described above). These rows, and several of the other graphs, were also re-proved from their point files by CaDiCaL
+($2462$, $2166$, $5954$, $5578$, $4790$, $3118$, $4395$, $2806$, $2028$, $5942$, $3718$, $4066$, $3166$, $3163$, $3956$, $3654$, $1064$, $2628$, $4080$, $2217$, $3984$, $2757$, $2854$, $3701$, $3268$, $3540$, $2481$, $5048$, $4277$, $3506$, $2373$, $2340$, $4557$, $6181$, $3627$, $3824$, $7287$, $5397$, $11189$, $4692$, $7973$ and $25176$\,s for $1788$, $2129$, $2250$, $2951$, $3132$, $3131$, $3302$, $3417$, $3085$, $3354$, $2239$, $3342$, $2248$, $2292$, $2669$, $2726$, $1770$, $2098$, $3147$, $2202$, $3010$, $2202$, $2538$, $2589$, $2716$, $3095$, $2858$, $17549$, $13947$, $4420$, $4091$, $3960$, $6755$, $6859$, $5287$, $4910$, $7253$, $5687$, $4896$, $4789$, $5431$ and $8450$ vertices) and by Kissat ($664$, $916$, $913$, $1627$, $1790$, $1846$, $2567$, $1766$, $852$, $3343$, $1526$, $1514$, $1511$, $1764$, $1528$, $1240$, $696$, $744$, $1624$, $1123$, $1373$, $1187$, $1509$, $1374$, $1026$, $1674$, $1428$, $5443$, $4788$, $1538$, $1362$, $1518$, $2057$, $4165$, $2814$, $2655$, $4137$, $2958$, $1783$, $2680$, $5660$ and $16292$\,s); so were the $3240$-, $2236$-, $2895$-, $2738$-, $6866$-, $3900$-, $7533$-, $7829$- and $8102$-vertex graphs (their run times are omitted: the computer was asleep during them), the $3945$-vertex graph from Section~\ref{sec:reduce} ($5110$ and $5838$\,s) and the $3904$-vertex graph of Theorem~\ref{thm:main} (its run times are omitted for the same reason). All of these are wall-clock times, measured on a laptop that ran other jobs at the same time. Three of the runs listed were stopped for a while to give their core to other runs, and their times include those pauses: CaDiCaL for the $7253$- and $4896$-vertex graphs (about $45$ and $122$ minutes) and Kissat for the $7253$-vertex graph (about $4$ minutes); so does the $3513$\,s in which Kissat wrote the proof whose core is the $4896$-vertex graph, which was stopped for about $29$ minutes. The $8366$\,s in which Kissat wrote the proof whose core is the $4789$-vertex graph include a pause of about $110$ minutes, for the same reason. The $3974$\,s in which Kissat wrote the proof whose core is the $5431$-vertex graph, and the $2874$\,s in which \texttt{drat-trim} checked it, include pauses of about $19$ and $26$ minutes, for the same reason. The first checked proof for the $17687$-vertex graph uses only $7097$ of its vertices; that graph was the row with radius
+$1.08$ before (its own $6.5$\,GB proof was too large to check here). The earlier row with radius $1.075$ came from the subgraph of the $17687$-vertex graph induced by its $17549$ vertices in the open
+disk of radius $1.075$ with the same centre; \texttt{drat-trim} verified a DRAT proof written by CaDiCaL for its formula ($6.33$\,GB, written in $5434$\,s, checked in $4916$\,s), whose proof uses only $13947$ of its vertices, and by Lemma~\ref{lem:core} these $13947$ vertices formed the row until the radius walk gave a smaller one. The row with radius $1.09$ is one more step of the radius walk of Section~\ref{sec:walk}: the points of the $3095$-vertex
+graph of radius $1.0926$ inside radius $1.09$ (same centre) grew to a $4420$-vertex graph; \texttt{drat-trim} verified a DRAT proof written by CaDiCaL for its formula ($1.98$\,GB, written in $3234$\,s, checked in $2718$\,s), whose proof uses only $4395$ of its vertices, and a checked proof written by Kissat for its formula with the vertices renumbered ($1.63$\,GB, written in $1413$\,s, checked in $568$\,s) uses only $4091$ of those, a second such proof ($1.39$\,GB, written in $1240$\,s, checked in $535$\,s) only $3960$, and a third ($1.35$\,GB) only $3900$: by Lemma~\ref{lem:core} these $3900$ vertices form the row. The earlier row with radius $1.08$ was one more step of the radius walk of Section~\ref{sec:walk}: the $4055$ points of the $4091$-vertex graph (an earlier row with radius $1.09$) strictly inside radius $1.08$ about $(-23/2000,\,13/2000)$ grew to a $6755$-vertex graph; \texttt{drat-trim} verified a DRAT proof written by CaDiCaL for its formula ($2.52$\,GB, written in $4557$\,s, checked in $7453$\,s), whose proof uses only $6617$ of its vertices. The earlier row with radius $1.075$ was one more step of the radius walk of Section~\ref{sec:walk}: the $6709$ points of the $6755$-vertex graph that the radius walk reached at radius $1.08$ strictly inside radius $1.075$ about $(-33/2000,\,13/1000)$ grew to a $6859$-vertex graph; \texttt{drat-trim} verified a DRAT proof written by Kissat for its formula, with the vertices renumbered ($2.14$\,GB, written in $3959$\,s, checked in $1448$\,s), whose proof uses only $5287$ of its vertices, and by Lemma~\ref{lem:core} these $5287$ vertices formed the row until a smaller graph replaced it. The row with radius $1.08$ is the $4789$-vertex graph found for radius $1.0725$ (earlier the $4896$-vertex graph found for radius $1.075$): its points lie strictly inside the open disk of radius $1.08$ about the same centre too. The earlier row with radius $1.0725$ came from the points, strictly inside this disk, of the $5049$-vertex core of a checked Kissat proof for the $5287$-vertex graph found for radius $1.075$, $5037$ points: \texttt{drat-trim} verified a DRAT proof written by Kissat for their formula, with the vertices renumbered ($2.29$\,GB, written in $1909$\,s, checked in $899$\,s), and the proof uses only $4910$ of them; by Lemma~\ref{lem:core} these $4910$ vertices formed the row until a smaller graph replaced it. The earlier row with radius $1.075$ was the $4910$-vertex graph found for radius $1.0725$: its points lie strictly inside the open disk of radius $1.075$ about the same centre too. The earlier row with radius $1.07$ was one more step of the radius walk of Section~\ref{sec:walk}: the $6803$ points of the $6859$-vertex graph that the radius walk reached at radius $1.075$ strictly inside radius $1.07$ about $(-33/2000,\,13/1000)$ grew to a $7253$-vertex graph; \texttt{drat-trim} verified a DRAT proof written by Kissat for its formula, with the vertices renumbered ($2.98$\,GB, written in $3360$\,s, checked in $1456$\,s), whose proof uses only $5687$ of its vertices, and by Lemma~\ref{lem:core} these $5687$ vertices formed the row until a smaller graph replaced it. The earlier row with radius $1.075$ came from the core of a checked Kissat proof for the $5287$-vertex graph found for radius $1.075$, $5049$ points: \texttt{drat-trim} verified a DRAT proof written by Kissat for their formula, with the vertices renumbered ($2.01$\,GB, written in $3513$\,s, checked in $738$\,s), and the proof uses only $4896$ of them; by Lemma~\ref{lem:core} these $4896$ vertices formed the row until a smaller graph replaced it. The row with radius $1.0725$ comes from the core of a checked Kissat proof for the $4910$-vertex graph found for radius $1.0725$, $4910$ points: \texttt{drat-trim} verified a DRAT proof written by Kissat for their formula, with the vertices renumbered ($1.96$\,GB, written in $8366$\,s, checked in $848$\,s), and the proof uses only $4789$ of them; by Lemma~\ref{lem:core} these $4789$ vertices form the row. The row with radius $1.075$ is the $4789$-vertex graph found for radius $1.0725$: its points lie strictly inside the open disk of radius $1.075$ about the same centre too. The row with radius $1.07$ comes from the core of a checked Kissat proof for the $5687$-vertex graph found for radius $1.07$, $5687$ points: \texttt{drat-trim} verified a DRAT proof written by Kissat for their formula, with the vertices renumbered ($2.73$\,GB, written in $3974$\,s, checked in $2874$\,s), and the proof uses only $5431$ of them; by Lemma~\ref{lem:core} these $5431$ vertices form the row. The row with radius $1.065$ comes from the graph that the radius walk reached at radius $1.065$, $11978$ points: \texttt{drat-trim} verified a DRAT proof written by Kissat for their formula, with the vertices renumbered ($4.34$\,GB, written in $5699$\,s, checked in $2398$\,s), and the proof uses only $7533$ of them; by Lemma~\ref{lem:core} these $7533$ vertices form the row. The row with radius $1.06$ comes from the points, strictly inside this disk, of the $11978$-vertex graph that the radius walk reached at radius $1.065$, $11891$ points: \texttt{drat-trim} verified a DRAT proof written by Kissat for their formula, with the vertices renumbered ($5.13$\,GB, written in $6925$\,s, checked in $3970$\,s), and the proof uses only $7829$ of them; by Lemma~\ref{lem:core} these $7829$ vertices form the row. The row with radius $1.055$ comes from the points, strictly inside this disk, of the $11978$-vertex graph that the radius walk reached at radius $1.065$, $11812$ points: \texttt{drat-trim} verified a DRAT proof written by Kissat for their formula, with the vertices renumbered ($6.49$\,GB, written in $9980$\,s, checked in $12556$\,s), and the proof uses only $8102$ of them; by Lemma~\ref{lem:core} these $8102$ vertices form the row. The row with radius $1.05$ comes from the points, strictly inside this disk, of the $11978$-vertex graph that the radius walk reached at radius $1.065$, $11722$ points: \texttt{drat-trim} verified a DRAT proof written by Kissat for their formula, with the vertices renumbered ($7.99$\,GB, written in $56349$\,s, checked in $12164$\,s), and the proof uses only $8450$ of them; by Lemma~\ref{lem:core} these $8450$ vertices form the row. So every graph of Table~\ref{tab:small} is certified by a checked DRAT proof; the graphs of
+Table~\ref{tab:walk} other than the $1851$-vertex graph rely on the two-solver check only. As controls, \texttt{drat-trim} accepted a correct proof for Shukla's
+$773$-vertex graph, and rejected a truncated proof and a correct proof paired with a formula with one clause
+removed. The DRAT proofs in the verifications of Theorems~\ref{thm:rigid}, \ref{thm:classify}, \ref{thm:threshold},
+\ref{thm:offcentre109} and~\ref{thm:offcentre217} were written by the command-line CaDiCaL~3.1.0; all other DRAT proofs
+in this paper by CaDiCaL~1.9.5 through PySAT.
+
+What remains to be trusted is small: the program that turns a point file into a formula, and the exact
+distance computation; both are short and use only integer arithmetic.
+
+\section{What did not work}\label{sec:fail}
+
+\begin{itemize}
+\item \emph{A smaller disk from Shukla's graph alone.} Keeping the vertices of the $8168$-vertex graph within
+radius $1.1446$ or $1.1471$ of the centre of its smallest enclosing circle did not give a graph that a SAT
+solver could decide within about $170$ minutes.
+\item \emph{The $5713$-vertex graph.} Four core-extraction runs ran for about $12$ hours without returning a
+first core; removing its vertices in an outer ring of width $0.01$ already makes it 4-colourable.
+\item \emph{Large steps in radius.} Growing directly from the $2172$-vertex graph in radii $1.10$ and
+$1.05$ produced more than $3000$ points without closing in several hours, while small steps closed in
+$12$--$27$ minutes each.
+\item \emph{Vertex counts only.} Shrinking the $2172$- and $1872$-vertex graphs by deletions with checked
+proofs did not finish a single proof in several hours on graphs of this size.
+\end{itemize}
+
+\section{Towards radius $1$ with Parts' gadget}\label{sec:r5}
+
+Sections~\ref{ex:sec:prelim}--\ref{ex:sec:main} show, assuming Theorem~R, that every disk of radius above $\Rs$
+contains a 5-chromatic unit-distance graph, but the proof does not produce one. This section studies an explicit route
+below radius $1$; a graph found this way would give $r_5<1$ with an explicit graph and without Theorem~R.
+
+We use Parts' notation: $H$ is the $7$-vertex wheel (the origin and the six unit vectors at multiples of
+$60$ degrees), $H_m$ is the union of the copies of $H$ rotated about the origin by $j\arcsin(1/\sqrt{12})$ for
+$|j|\le m$, and $nH_m$ is the $n$-fold Minkowski sum $H_m+\dots+H_m$. The $31639$ points of $4H_4$ in the closed
+unit disk force $(0,0)$ and $(8/9,0)$ to receive the same colour in every 4-colouring, and two copies rotated about
+the origin by $\theta=2\arcsin(9/16)$, about $68.5$ degrees, give a 5-chromatic unit-distance graph in the closed unit
+disk, hence $r_5\le1$~\cite{polymathdisk}.
+
+A neighbour of the centre $(0,0)$ lies on the unit circle. So in the \emph{open gadget}, the points of $4H_4$
+strictly inside the circle, the centre is isolated and the pair is not forced: whatever forces it in $4H_4$ lives
+on the $54$ points of $4H_4$ on the circle (the unit vectors of $H_4$). The question is which of them can be kept.
+
+\begin{lemma}\label{lem:halfplane}
+Let $S$ be a set of points of $4H_4$ on the unit circle such that the open gadget together with $S$ forces
+$(0,0)$ and $(8/9,0)$ to share a colour. If $S$ lies in an arc shorter than $\pi-\theta$ (about $111.5$ degrees),
+then $r_5<1$ with an explicit graph.
+\end{lemma}
+
+\begin{proof}
+Let $G_1$ be the unit-distance graph on the open gadget together with $S$, and $G_2$ its rotation about the origin
+by $\theta$. Both contain the origin; in every 4-colouring of $G_1\cup G_2$ the points $(8/9,0)$ and
+$\tfrac89 e^{i\theta}$ get the colour of the origin, but their distance is $2\cdot\tfrac89\sin(\theta/2)=1$, so
+$G_1\cup G_2$ is not 4-colourable. Its points on the unit circle lie in $S\cup e^{i\theta}S$, an arc shorter than
+$\pi$, hence in an open half-plane $\{p:\langle p,u\rangle>0\}$ for some unit vector $u$. For such a point
+$|p-\varepsilon u|^2=1-2\varepsilon\langle p,u\rangle+\varepsilon^2<1$ when $\varepsilon>0$ is small, and the finitely
+many other points have norm below $1$ and stay strictly inside the unit circle about $\varepsilon u$ for small
+$\varepsilon$. So $G_1\cup G_2$ lies in a closed disk of radius below $1$.
+\end{proof}
+
+Replacing the rotation by a reflection followed by a rotation allows much wider sets of circle points.
+
+\begin{lemma}\label{lem:mirror}
+Let $S$ be a set of points of $4H_4$ on the unit circle such that the open gadget together with $S$ forces $(0,0)$ and
+$(8/9,0)$ to share a colour, and let $\sigma(z)=e^{i\theta}\bar z$. If $S\cup\sigma(S)$ lies in an open half-plane
+$\{p:\langle p,u\rangle>0\}$, then $r_5<1$ with an explicit graph.
+\end{lemma}
+
+\begin{proof}
+The map $\sigma$ is an isometry that fixes the origin, so the image $\sigma(G_1)$ of the graph $G_1$ of
+Lemma~\ref{lem:halfplane} is a unit-distance graph in which $(0,0)$ and $\sigma(8/9,0)=\tfrac89e^{i\theta}$ are forced to share
+a colour. As in Lemma~\ref{lem:halfplane}, $G_1\cup\sigma(G_1)$ is not 4-colourable, its points on the unit circle lie in
+$S\cup\sigma(S)$, and moving the centre by a small multiple of $u$ puts all its points strictly inside a circle of radius $1$.
+\end{proof}
+
+For example, let $W_A$ be the $27$ circle points from $-52.9$ to $120.0$ degrees, an arc of $172.9$ degrees. Then
+$W_A\cup\sigma(W_A)$ lies within $87.2$ degrees of the direction $\theta/2$, so if $W_A$ forces the pair, then $r_5<1$ with an explicit graph.
+
+A set $S$ of at most two circle points can never work: the centre then has at most two neighbours and can always
+avoid the colour of $(8/9,0)$.
+
+\begin{theorem}\label{thm:r5neg}
+In each of the following cases the given points do \emph{not} force $(0,0)$ and $(8/9,0)$ to share a colour.
+\begin{enumerate}
+\item The $30440$ points of $4H_4$ in the lens $D(c_1,0.9999)\cap D(c_2,0.9999)$, where $c_1=\tfrac1{16}e^{i\theta/2}$
+and $c_2=\overline{c_1}$
+($17$ of them on the unit circle); two copies of it spun about the origin would fit in a disk of radius $0.9999$.
+\item The open gadget of $4H_4$ with $36$ of its $54$ circle points; likewise $5H_4$ with $36$ of $54$, $4H_5$ with
+$44$ of $66$, and $4H_6$ with $52$ of $78$ circle points.
+\item The open gadget of $4H_4$ with any set of at most three of its circle points.
+\item The open gadget of $4H_4$ with any arc of consecutive circle points counted in Table~\ref{tab:arcs}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Consecutive circle points & $\le5$ & $6$ & $7$ & $8$ & $9$ & $\ge10$ \\
+\midrule
+Arcs certified not to force the pair (of $54$) & $54$ & $52$ & $48$ & $40$ & $20$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{Arcs of consecutive circle points of $4H_4$ that, added to the open gadget, do not force the pair,
+certified by the $43$ published colourings (Theorem~\ref{thm:r5neg}(4)). Flip colourings (defined below) also
+separate the pair for every arc of at most $7$ points, for $48$ arcs of $8$ and for $24$ arcs of $9$; no arc of
+$10$ or more points is known not to force.}
+\label{tab:arcs}
+\end{table}
+
+Each case comes with an explicit 4-colouring of the complete unit-distance graph on the points, with $(0,0)$ and
+$(8/9,0)$ coloured differently, found by a SAT solver and checked by a stand-alone program
+(\texttt{check\_mono\_colouring.py}). It reads only the points, finds every unit-distance pair from scratch in exact
+arithmetic in $\mathbb{Q}(\sqrt3,\sqrt{11})$, proves the edge set complete (every pair at floating-point distance
+within one millionth of $1$ is decided exactly) and checks the colouring on every edge. For cases~(3) and~(4) it
+suffices that every such set lies inside the circle points added by one of $43$ published colourings ($41$ of them
+add $36$ circle points). We found many of these colourings by a counterexample-guided search: fix the colours of the
+points far from the circle points that a colouring fails to accommodate, and learn which such patterns cannot be
+extended.
+
+\subsection*{Arithmetic colourings and flip colourings}
+All points of $nH_m$ lie in the field $K=\mathbb{Q}(\sqrt{-3},\sqrt{33})$ (identifying the plane with $\mathbb{C}$), and the
+$\mathbb{Z}$-span $M$ of the $54$ unit vectors of $H_4$ is a lattice of rank $4$. The prime $2$ splits in $K$ into two
+primes $P_1$ and $P_2$, each with residue field $\mathbb{F}_4$. For $w\in\{P_1,P_2\}$,
+reduction $z\mapsto z\bmod w\in\mathbb{F}_4$ is additive on $M$ and non-zero on every unit vector of $H_4$, so it is a proper
+4-colouring of the unit-distance graph of $M$ (edges along the $54$ unit vectors). On Parts' closed gadget both of these
+colourings are proper on all $184194$ edges, and both give $(0,0)$ and $(8/9,0)$ the same colour.
+
+For $c\in\mathbb{F}_4\setminus\{0\}$, let $L_c$ be the span of the unit vectors whose residue is $c$; it has index $8$ in $M$.
+A \emph{flip colouring} is a map $z\mapsto s\bigl(z\bmod w+c\,f(z+L_c)\bigr)$ for a permutation $s$ of the colours and a function
+$f$ from the $8$ cosets of $L_c$ to $\{0,1\}$. Flip colourings are proper: an edge inside a coset keeps its colour difference,
+the non-zero residue of its unit vector, and an edge between cosets has a residue different from $c$, so its colour difference
+(that residue plus $c$) is non-zero. A direct computation over this finite family shows that flip colourings separate the
+pair for every arc of at most $7$ consecutive circle points, for $48$ of the $54$ arcs of $8$ points and $24$ of the $54$ arcs
+of $9$ points, and for no arc of $10$ or more points.
+
+\begin{theorem}[local rigidity of Parts' lattice]\label{thm:rigid}
+In every proper 4-colouring of the unit-distance graph of $3H_4$ ($23083$ points, $167808$ edges along the $54$ unit
+vectors), the colouring of $2H_4$ ($1459$ points) is the restriction of a flip colouring. Consequently, for every proper
+4-colouring of the unit-distance graph of $M$ and every $p\in M$, the colouring of $p+2H_4$ is the restriction of a flip
+colouring. If $3H_4$ is replaced by $2H_4$, the first statement fails even for the colouring of $H_4$.
+\end{theorem}
+
+\begin{proof}[Verification]
+The formula ``$3H_4$ is properly 4-coloured, the origin has colour $0$, and the colouring of $2H_4$ is none of the $2280$
+restrictions to $2H_4$ of flip colourings that give the origin colour $0$'' ($92332$ variables, $705350$ clauses) is
+unsatisfiable according to CaDiCaL ($82$\,s) and to Kissat ($57$\,s), and \texttt{drat-trim} verified CaDiCaL's DRAT proof
+($95$\,s); the restrictions are computed as in Theorem~\ref{thm:classify}(ii) below. The weaker statement for $H_4$, with its
+$264$ flip colourings, was checked the same way first; that program writes its formula from the $55$ points of $H_4$ alone,
+after checking exactly that every unit vector has norm $1$ and a non-zero residue modulo both primes, and that each $L_c$
+has index $8$.
+By Theorem~\ref{thm:classify}(iv) below, $M$ has no unit distances other than the $54$ directions. The second statement follows by translation,
+since $p+3H_4\subseteq M$ and a translate of a flip colouring is a flip colouring.
+\end{proof}
+
+The local statement extends to all of $M$, and from $M$ to larger rings. In the Polymath16 discussion, Hubai found by a
+computer search that the ring $R_2=\mathbb{Z}[\omega,\omega_3]$, with $\omega=e^{i\pi/3}$ and $\omega_3=(5+i\sqrt{11})/6$, has
+exactly $9120$ 4-colourings, all invariant under translation by $8$, and $22$ up to symmetries and colour
+permutations~\cite{hubai}. The next theorem shows that the lattice $M$, which is finitely generated and has a rotated copy
+inside $R_2$, already has exactly $9120$ 4-colourings, identifies them as the flip colourings, and is certified by checked
+DRAT proofs; Corollary~\ref{cor:ring} deduces Hubai's count, with a checked proof. For related statements see D\'ucz~\cite{ducz}, who
+determined the integral geometric 4-colourings of the Moser lattice, and Haugland~\cite{haugland}, who outlined an argument
+that the lattice spanned by his $84$ unit vectors has at most six 4-colourings up to isometry and colour permutation.
+
+\begin{theorem}[the 4-colourings of Parts' lattice]\label{thm:classify}
+The $54$ unit vectors of $H_4$ are all the unit vectors in $M$, and the unit-distance graph of $M$ has exactly $9120$
+proper 4-colourings: the flip colourings. Each of them is invariant under translation by $8M$, so they are the lifts of the
+proper 4-colourings of the Cayley graph of $M/8M\cong(\mathbb{Z}/8)^4$ generated by the classes of the unit vectors. Up to
+permuting the colours there are $380$ of them, and up to permuting the colours and the symmetries of $M$ (translations,
+rotations by multiples of $60$ degrees, and reflection in the real axis) there are $24$.
+\end{theorem}
+
+\begin{proof}
+Five finite facts are checked by computer.
+(i) In every proper 4-colouring of $4H_4$ ($222379$ points, $2539944$ edges along the $54$ unit vectors) the colouring of
+$2H_4$ ($1459$ points) is the restriction of a flip colouring. (This also follows from Theorem~\ref{thm:rigid}, whose
+formula is about fifteen times smaller; we checked both.) The formula ``$4H_4$ is properly 4-coloured, the origin has
+colour $0$, and for every $w$, $c$ and $s$ some coset $C$ of $L_c$ meets $2H_4$ in a set coloured neither by
+$z\mapsto s(z\bmod w)$ nor by $z\mapsto s(z\bmod w+c)$'' ($890668$ variables, $10393358$ clauses) is unsatisfiable
+according to CaDiCaL and to Kissat (about a quarter of an hour each), and \texttt{drat-trim} verified CaDiCaL's DRAT proof.
+(ii) A flip colouring depends on $z$ only through the class $T(z)$ formed by $z\bmod P_1$, $z\bmod P_2$ and the cosets of
+$z$ modulo the six lattices $L_c$ (two primes, three values of $c$). The map $T$ is additive, it vanishes on $8b$ for each
+vector $b$ of a basis of $M$, and its image has $4096=[M:8M]$ elements, so its kernel is $8M$. Evaluating all $w$, $c$,
+$s$ and $f$ on one point of each class gives exactly $9120$ distinct colourings.
+(iii) These $9120$ colourings have $9120$ distinct restrictions to $2H_4$, and also to $2H_4\cap(u+2H_4)$ for each of the
+$54$ unit vectors $u$.
+(iv) Every point of $M$ has the form $\bigl(a+b\sqrt{33}+i(c\sqrt3+d\sqrt{11})\bigr)/2592$ with integers $a,b,c,d$;
+exactly $102$ such points have norm $1$, and $54$ of them lie in $M$.
+(v) As a check independent of (i)--(iii), a SAT solver finds exactly $9120$ proper 4-colourings of the Cayley graph of
+$M/8M$ (it has $4096$ vertices; the $54$ unit vectors fall into $36$ classes).
+
+Let $\chi$ be a proper 4-colouring of $M$ and $p\in M$. Translating by $p$ and permuting the colours, both of which preserve
+the set of flip colourings, (i) gives a flip colouring $\varphi_p$ that agrees with $\chi$ on $p+2H_4$; it is unique by
+(iii). For a unit vector $u$, $\varphi_p$ and $\varphi_{p+u}$ both agree with $\chi$ on $p+\bigl(2H_4\cap(u+2H_4)\bigr)$, so
+$\varphi_p=\varphi_{p+u}$ by (iii). The unit vectors generate $M$, so $\varphi_p=\varphi_0$ for all $p$, and
+$\chi(p)=\varphi_p(p)=\varphi_0(p)$. So $\chi$ is a flip colouring, it is invariant under $8M$ by (ii), and by (iv) the
+$54$ directions are all the unit distances in $M$. The counts up to symmetry are computed from the $9120$ colourings.
+\end{proof}
+
+\begin{corollary}\label{cor:forced}
+Two points of $M$ have the same colour in every 4-colouring of $M$ if and only if their difference lies in $8M$. For
+example, $(8/9,0)=8\cdot(1/9,0)$ with $(1/9,0)\in M$.
+\end{corollary}
+
+\begin{proof}
+One direction is the periodicity. Conversely, for each of the $4095$ non-zero classes of $M/8M$ some of the $9120$
+colourings gives that class a colour different from the colour of the origin (checked).
+\end{proof}
+
+So a finite subgraph of $M$ can force two of its points to share a colour only if their difference lies in $8M$. The
+$31639$ points of $4H_4$ in the closed unit disk force the pair $(0,0)$, $(8/9,0)$; the question behind
+Theorem~\ref{thm:cond} below is whether a part of $M$ inside the open unit disk, with a few points of the circle, already
+does. Since $8M$ is dense in the plane, Corollary~\ref{cor:forced} also gives another proof that $\chi(\mathbb{R}^2)\ge5$:
+in a 4-colouring of the plane, every congruent copy of $M$ is coloured periodically, so any two points at distance $|v|$, for
+a fixed non-zero $v\in 8M$, share a colour, and a chain of such steps joins two points at distance $1$.
+
+Let $\eta=e^{i\phi}=(\sqrt{33}+i\sqrt3)/6$, so that $\omega_3=\eta^2$ and the unit vectors of $H_m$ are the numbers
+$\omega^a\eta^j$ with $|j|\le m$. Let $M_m$ be the span of $H_m$, so $M=M_4\subseteq M_5\subseteq\cdots$. The ring
+$R_2=\mathbb{Z}[\omega,\omega_3]$ contains $\eta=(2\omega-1)(1-\omega_3)$ but not $1/3$; it lies in
+$R=\mathbb{Z}[\omega,\omega_3,1/3]$, which also contains every $M_m$.
+
+\begin{corollary}\label{cor:ring}
+Let $L$ be $M_m$ for some $m\ge4$, or $R_2$, or $R$. The unit-distance graph of $L$ has exactly $9120$ proper 4-colourings.
+Each is invariant under translation by $8L$, and under the isomorphisms
+$M/8M\cong\mathcal{O}_K/8\mathcal{O}_K\cong L/8L$ induced by the inclusions of the ring of integers $\mathcal{O}_K$ of $K$
+they are the colourings of Theorem~\ref{thm:classify}. Up to colour permutations and the maps induced by translations,
+multiplication by $\omega$ and by $\eta$, and complex conjugation, there are $22$ of them.
+\end{corollary}
+
+\begin{proof}
+The unit vectors of $R$ are the numbers $\omega^a\eta^b$ with $a,b\in\mathbb{Z}$. Indeed,
+$\mathcal{O}_K=\mathbb{Z}[\omega,\beta]$ with $\beta=(1+\sqrt{-11})/2=3\omega_3-2$, so $\mathcal{O}_K\subseteq R_2$ and
+$R=\mathcal{O}_K[1/3]$. In $\mathcal{O}_K$, $3=(Q\bar Q)^2$, where complex conjugation exchanges the
+two primes above $3$. If $u\in R$ and $u\bar u=1$, then $u$ has valuations $n$ and $-n$ at $Q$ and
+$\bar Q$ for some $n$, and $0$ at every other prime. The integer $3\eta=(\sqrt{33}+\sqrt{-3})/2$ lies in
+$Q$ and in $\bar Q$ (its double does), so the valuation of $\eta$ at $Q$ is $-1$, $0$ or
+$1$; it is not $0$, since then $\eta$ would be a unit of $\mathcal{O}_K$ all of whose conjugates have absolute value $1$,
+hence a root of unity. So $u\eta^{\mp n}$ is a root of unity in $K$, that is, a power of $\omega$. All unit vectors of $L$
+are therefore of the form $\omega^a\eta^b$.
+
+Let $\chi$ be a 4-colouring of the unit-distance graph of $L$. Let $J$ be the set of integers $j$ with $|j|\le m-4$ if
+$L=M_m$, with $j\ge4$ if $L=R_2$, and all integers if $L=R$. For $j\in J$ and $t\in L$, the copy $t+\eta^jM$ lies in $L$
+and $\eta^j$ times a unit vector of $H_4$ is a unit vector of $L$, so $z\mapsto\chi(t+\eta^jz)$ is a 4-colouring of $M$. By
+Theorem~\ref{thm:classify} it is invariant under $8M$, so $\chi$ is invariant under $8\eta^jM$. The sets $\eta^jM$ with
+$j\in J$ span the numbers $\omega^a\eta^b$ with $|b|\le m$, with $b\ge0$, or with all $b$, and these span $M_m$,
+$\mathbb{Z}[\omega,\eta]=R_2$, and the ring $\mathbb{Z}[\omega,\eta,\eta^{-1}]$, which is $R$ since it contains
+$(\eta-\eta^{-1})^2=-1/3$ and $\mathcal{O}_K$. So $\chi$ is invariant under $8L$. For any group $L$ with
+$\mathcal{O}_K\subseteq L\subseteq R$, the map $\mathcal{O}_K\to L/8L$ is onto (if $x\in L$ and $3^kx\in\mathcal{O}_K$, then
+$x-3^{2k}x\in8L$) and its kernel is $8\mathcal{O}_K$. So $\chi$ is a proper colouring of the Cayley graph of
+$\mathcal{O}_K/8\mathcal{O}_K$ generated by the classes of the unit vectors of $L$. These are among the $36$ classes of the
+numbers $\omega^a\eta^b$, which form a group ($\eta$ has order $6$ modulo $8$; checked), and each of the $36$ is the class of
+a unit vector of $L$, since $L$ contains a copy $\eta^jM$ and the $54$ unit vectors of $H_4$ fall into all $36$ classes. So the
+Cayley graph is that of Theorem~\ref{thm:classify}, and its $9120$ colourings are the colourings of $L$. The count up to
+symmetry is computed from them.
+\end{proof}
+
+\subsection*{How few unit vectors force these colourings}
+The rigidity in Theorem~\ref{thm:classify} needs far fewer unit vectors than the $54$ of $H_4$, but more than those of the
+Moser spindle. Let $L_{\mathrm{Mos}}=\mathbb{Z}+\mathbb{Z}\omega+\mathbb{Z}\omega_3+\mathbb{Z}\omega\omega_3$ be the Moser
+lattice, the span of the unit vectors of the Moser spindle. It contains $\eta=-1+2\omega+\omega_3-2\omega\omega_3$; its unit
+vectors are the $18$ numbers $\omega^a\eta^j$ with $j\in\{0,1,2\}$, so $L_{\mathrm{Mos}}=\eta M_1$ is congruent to $M_1$.
+Let $\bar L_{\mathrm{Mos}}$ be its mirror image in the real axis.
+
+\begin{theorem}\label{thm:threshold}
+\textup{(a)} The unit-distance graph of the Moser lattice has uncountably many proper 4-colourings, and exactly $9120$ of them
+are invariant under translation by $8L_{\mathrm{Mos}}$.
+\textup{(b)} The lattice $M_2=L_{\mathrm{Mos}}+\bar L_{\mathrm{Mos}}$, spanned by the $30$ unit vectors $\omega^a\eta^j$ with
+$|j|\le2$, has exactly $9120$ proper 4-colourings: the restrictions of the colourings of Theorem~\ref{thm:classify}.
+\end{theorem}
+
+\begin{proof}
+(a) For each $w$ and $c$, the span $L_c$ of the unit vectors of $L_{\mathrm{Mos}}$ with residue $c$ has rank $3$, so
+$L_{\mathrm{Mos}}/L_c$ is infinite. The flip colourings $z\mapsto s\bigl(z\bmod w+c\,f(z+L_c)\bigr)$ are proper for every
+$f:L_{\mathrm{Mos}}/L_c\to\{0,1\}$, by the argument given for $M$, and different $f$ give different colourings. The
+unit vectors of $L_{\mathrm{Mos}}$ are those of the $54$ that it contains, by Theorem~\ref{thm:classify}(iv). Its index in
+$M$ is $729$, which is odd, so $L_{\mathrm{Mos}}/8L_{\mathrm{Mos}}\cong M/8M$, and the colourings invariant under
+$8L_{\mathrm{Mos}}$ are the proper colourings of the Cayley graph of $M/8M$ generated by the $18$ classes of its unit
+vectors; a SAT solver finds exactly $9120$.
+(b) $M_2$ has index $81$ in $M$, and its unit vectors are the $30$ of the $54$ that it contains. Let $B$ consist of the
+origin and these $30$ vectors. The formula ``$3B$ ($3451$ points, $25086$ edges) is properly 4-coloured, the origin has
+colour $0$, and the colouring of $2B$ ($451$ points) is none of the $2280$ restrictions of the colourings of
+Theorem~\ref{thm:classify} that give the origin colour $0$'' ($13804$ variables, $108782$ clauses) is unsatisfiable according to
+CaDiCaL and to Kissat (a few seconds each), and \texttt{drat-trim} verified CaDiCaL's DRAT proof. The $9120$ colourings
+have distinct restrictions to $2B$ and to $2B\cap(u+2B)$ for each of the $30$ unit vectors $u$, so the gluing argument in
+the proof of Theorem~\ref{thm:classify} shows that every 4-colouring of $M_2$ is one of them.
+\end{proof}
+
+Theorem~\ref{thm:threshold}(b) gives a second proof of Theorem~\ref{thm:classify}, from a formula about $95$ times smaller
+than the one in fact~(i). If $\chi$ is a 4-colouring of $M$, then for $|j|\le2$ and $t\in M$ the map $z\mapsto\chi(t+\eta^jz)$ is a
+4-colouring of $M_2$, hence invariant under $8M_2$; the sets $\eta^jM_2$ span $M$, so $\chi$ is invariant under $8M$, and by
+fact~(v) it is one of the $9120$ colourings. For the same reason Corollary~\ref{cor:ring} holds for every $M_m$ with
+$m\ge2$. The span of the $24$ unit vectors $\omega^a\eta^j$ with $-1\le j\le2$ lies in between: its lattices $L_c$ have
+index $8$, so the construction in~(a) does not apply, and exactly $9120$ of its 4-colourings are invariant under translation by
+eight times the lattice (none is invariant under sixteen times it without being invariant under eight times it), but the
+formula of (b), with $kB$ in place of $3B$ for $k\le10$, is satisfiable for it, and the colouring of $2B$ in the solution
+found is not the restriction of a flip colouring.
+
+\subsection*{A finite statement that would give $r_5<1$ with an explicit graph}
+Let $O$ be the open gadget, the $31585$ points of $4H_4$ strictly inside the unit circle. The \emph{ring} of a circle point is
+its set of $16$ neighbours in $O$. For $w\in\{P_1,P_2\}$ and $c\in\mathbb{F}_4\setminus\{0\}$, the
+\emph{residue-$c$ subgraph} of $O$ consists of the edges of $O$ whose unit vector has residue $c$ modulo $w$. A colouring
+of $O$ is \emph{flip on} a set $Q\subseteq O$ if, for some $w$, $c$ and permutation $s$, on $Q\cap C$ it agrees either with
+$v\mapsto s(v\bmod w)$ or with $v\mapsto s(v\bmod w+c)$, for every component $C$ of the residue-$c$ subgraph. (In the whole
+lattice these components are the cosets of $L_c$.) Let $W_{10}$ be the ten consecutive circle points from $-33.6$ to $26.4$
+degrees, and let $Q_{10}$ be the union of their rings together with $(8/9,0)$, $161$ points.
+
+\begin{theorem}\label{thm:flipwin}
+No proper 4-colouring of the unit-distance graph on $O\cup W_{10}$ that is flip on $Q_{10}$ gives $(0,0)$ and $(8/9,0)$
+different colours. The same holds for the ten circle points from $7.1$ to $67.1$ degrees with their rings and $(8/9,0)$,
+and for $W_A$ with the rings of all $54$ circle points and $(8/9,0)$.
+\end{theorem}
+
+\begin{proof}[Verification]
+It suffices to refute the formula restricted to $Q$, the circle points of the window and the centre: a colouring of the
+whole graph restricts to a solution of it. Each of these formulas is unsatisfiable according to CaDiCaL and to Kissat, and
+\texttt{drat-trim} verified CaDiCaL's DRAT proof for each.
+\end{proof}
+
+Most of $Q_{10}$ is not needed. Being flip on a set implies being flip on each of its subsets, so a smaller set gives a
+weaker hypothesis below.
+
+\begin{theorem}\label{thm:sixteen}
+There is a set $Q^*\subset Q_{10}$ of $16$ points, namely $(8/9,0)$ and $15$ points of the rings of $W_{10}$, such that no
+proper 4-colouring of the unit-distance graph on $O\cup W_{10}$ that is flip on $Q^*$ gives $(0,0)$ and $(8/9,0)$ different
+colours. No proper subset of $Q^*$ can replace it in this argument: for every $v\in Q^*$, the restricted formula of the
+proof below, with $Q^*\setminus\{v\}$ in place of $Q^*$, has a solution that gives the pair different colours.
+\end{theorem}
+
+\begin{proof}[Verification]
+In the restricted formula for $Q_{10}$ (proof of Theorem~\ref{thm:flipwin}), give every point of $Q_{10}$ a switch that
+turns its flip clauses on, and switch points off one at a time while the formula stays unsatisfiable. Fifty orders of
+deletion gave sets of $16$ to $27$ points; five of them have $16$ points, and $Q^*$ is one of these (its points are listed
+in the data). The formula with flip clauses on $Q^*$ only ($3332$ clauses, no switches) is unsatisfiable according to
+CaDiCaL and to Kissat, and \texttt{drat-trim} verified CaDiCaL's DRAT proof. For each $v\in Q^*$, Kissat found a solution
+of the formula with $Q^*\setminus\{v\}$, which we checked on every clause; each gives the pair different colours.
+\end{proof}
+
+\begin{theorem}\label{thm:cond}
+If every proper 4-colouring of the unit-distance graph on $O$ is flip on $Q^*$, then $O\cup W_{10}$ forces $(0,0)$ and
+$(8/9,0)$ to share a colour, and $r_5<1$ with an explicit graph.
+\end{theorem}
+
+\begin{proof}
+A 4-colouring of $O\cup W_{10}$ restricts to a 4-colouring of $O$, which is flip on $Q^*$ by assumption, so by
+Theorem~\ref{thm:sixteen} it gives the pair the same colour. The points of $W_{10}$ lie in an arc of $60$ degrees, so
+Lemma~\ref{lem:halfplane} gives $r_5<1$ with an explicit graph.
+\end{proof}
+
+Other windows need fewer points. Scanning every window of $10$ to $16$ consecutive circle points that lies in an arc
+shorter than $111.5$ degrees, with $12$ random deletion orders each, gives $14$ points for the ten circle points from
+$187.1$ to $247.1$ degrees and $13$ for the sixteen circle points from $129.7$ to $232.9$ degrees, and nothing smaller.
+
+\begin{theorem}\label{thm:thirteen}
+Let $W''$ be the sixteen consecutive circle points from $129.7$ to $232.9$ degrees. There is a set $Q''$ of $13$ points,
+namely $(8/9,0)$ and $12$ points of the rings of $W''$, such that no proper 4-colouring of the unit-distance graph on
+$O\cup W''$ that is flip on $Q''$ gives $(0,0)$ and $(8/9,0)$ different colours, and no proper subset of $Q''$ can replace
+it in this argument. So if every proper 4-colouring of the unit-distance graph on $O$ is flip on $Q''$, then $r_5<1$ with an explicit graph.
+\end{theorem}
+
+\begin{proof}[Verification]
+As for Theorem~\ref{thm:sixteen}: the restricted formula with flip clauses on $Q''$ only ($4570$ clauses) is
+unsatisfiable according to CaDiCaL and to Kissat, and \texttt{drat-trim} verified CaDiCaL's DRAT proof. A separate
+program, which recomputes the residues modulo both primes by $2$-adic arithmetic and the cosets of each $L_c$ by lattice
+reduction, confirms that the flip clauses accept all $960$ restrictions to $Q''$ of flip colourings and that every other
+clause holds in every proper 4-colouring of $O\cup W''$ that gives $(0,0)$ colour $0$ and $(8/9,0)$ colour $1$. For each
+$v\in Q''$, Kissat found a solution of the formula with $Q''\setminus\{v\}$, which we checked on every clause. The points
+of $W''$ lie in an arc of $103.2$ degrees, shorter than $111.5$ degrees, so the last statement follows from
+Lemma~\ref{lem:halfplane} as in Theorem~\ref{thm:cond}. The same checks hold for the $14$-point set of the ten circle points
+from $187.1$ to $247.1$ degrees ($2984$ clauses).
+\end{proof}
+
+By Theorem~\ref{thm:sixteen}, $W_{10}$ forces the pair exactly when no proper 4-colouring of $O\cup W_{10}$ that gives the
+pair different colours fails to be flip on $Q^*$. This is a single satisfiability question, with $127052$ variables and
+$766753$ clauses, about $16$ points instead of $161$; we have not settled it.
+
+Theorem~\ref{thm:thirteen} also serves every larger window: if $S\supseteq W''$, a proper 4-colouring of $O\cup S$ that is
+flip on $Q''$ restricts to one of $O\cup W''$, so it gives the pair one colour. Let $W_B=-W_A$ be the $27$ circle points
+from $127.1$ to $300.0$ degrees. Since $\sigma$ maps the direction $\alpha$ to $\theta-\alpha$, the set $W_B\cup\sigma(W_B)$ lies in
+an arc of $174.2$ degrees, so by Lemma~\ref{lem:mirror} $r_5<1$ with an explicit graph follows if no proper 4-colouring of $O\cup W_B$ that gives
+the pair different colours fails to be flip on $Q''$. This is a single satisfiability question, with $127144$ variables and
+$768024$ clauses; a separate program, which recomputes the residues and the cosets of each $L_c$ in the same way, confirms
+that this formula says exactly that. We have not settled it.
+
+The hypothesis of Theorem~\ref{thm:cond} is a finite statement about Parts' gadget alone, and we conjecture that it holds.
+Theorem~\ref{thm:rigid} is its analogue for the infinite lattice. All $218$ colourings of the open gadget that separate the
+pair which we found, for sets of circle points that do not force it, are flip on all $432$ ring points, hence on $Q^*$. For
+the stronger statement with $Q_{10}$ in place of $Q^*$, a counterexample-guided search proposed $97$ colourings of $Q_{10}$
+that are not flip, each found on a subgraph of $O$, and none of them extends to all of $O$; that statement is not local: it
+fails for the points of $O$ within one step of $Q_{10}$, and a direct SAT attack on the whole gadget had not finished after
+several hours.
+
+Corollary~\ref{cor:forced} also limits which pairs such a window could force. A 4-colouring of $M$ that separates the
+centre from a point $y$ restricts to a colouring of $O$ and any set of circle points, so only points of $8M$ can be forced to
+share the centre's colour.
+
+\begin{corollary}\label{cor:candidates}
+If $O$ together with some points of the unit circle forces the centre and a point $y\in O$ with $|y|\ge1/2$ to share a
+colour, then $y$ is one of the $12$ points of $8M$ in $O$ with $|y|\ge1/2$: the rotations by multiples of $60$ degrees of
+$(8/9,0)$ and of $\bigl(0,\tfrac49(\sqrt{11}-\sqrt3)\bigr)$, at distance $\tfrac49(\sqrt{11}-\sqrt3)\approx0.7043$ from the
+centre.
+\end{corollary}
+
+The same $12$ points are the only points of $8M$ with $|y|\ge1/2$ among the $111697$ points of $5H_4$ strictly inside the
+unit circle, so the denser gadget built from $5H_4$ brings no new candidates. Let $y_A$ be the one of the latter at angle $30$ degrees, the nearest to $(8/9,0)$. The points $(8/9,0)$ and $y_A$ lie in the
+same component of each of the six residue-$c$ subgraphs of $O$, so no flip
+colouring separates them, and all $259$ proper colourings of $O$ that we found give them the same colour. We do not know
+whether $O$ alone forces them to share a colour; that would be a forced pair at distance
+$\tfrac89\sqrt{6-\sqrt{33}}\approx0.4493$ strictly inside the unit disk, and it would make the pairs $\bigl((0,0),y_A\bigr)$
+and $\bigl((0,0),(8/9,0)\bigr)$ equivalent for every window.
+
+\emph{Open question.} Does some arc of circle points of $4H_4$ shorter than $111.5$ degrees, or some set $S$ as in
+Lemma~\ref{lem:mirror}, force the pair? This would give $r_5<1$ with an explicit graph, and for $W_{10}$ it is implied by the hypothesis of
+Theorem~\ref{thm:cond}. For $18$ of the $22$ maximal sets of circle points inside an arc of $111.5$ degrees (up to
+reflection), neither CaDiCaL nor Kissat found a separating colouring in $20$ minutes each; a time-out is not a proof, and we
+claim nothing about these arcs.
+
+\subsection*{Off-centre disks}
+Lemmas~\ref{lem:halfplane} and~\ref{lem:mirror} keep the disk centred at the origin, so the forcing has to come from points
+on the unit circle about it. Moving the centre along the mirror line removes that constraint.
+
+\begin{lemma}\label{lem:offcentre}
+Let $v$ be a point with $|v|>1/2$, let $\sigma$ be the reflection in a line $\ell$ through the origin with
+$|v-\sigma(v)|=1$, and let $c\in\ell$ and $R>0$. If a finite unit-distance graph $X$ in the open disk $D(c,R)$ contains
+$(0,0)$ and $v$ and forces them to share a colour, then $X\cup\sigma(X)$ is a unit-distance graph in $D(c,R)$ that is not
+4-colourable, and $r_5<R$.
+\end{lemma}
+
+\begin{proof}
+The reflection $\sigma$ is an isometry that fixes the origin and $c$, so $\sigma(X)$ lies in $D(c,R)$ and forces $(0,0)$
+and $\sigma(v)$ to share a colour. In a 4-colouring of $X\cup\sigma(X)$ the points $v$ and $\sigma(v)$ would both get the
+colour of the origin, but they are at distance $1$. The graph is finite, so its points lie in a closed disk about $c$ of
+radius below $R$.
+\end{proof}
+
+The disk must contain the triangle with vertices $(0,0)$, $v$ and $\sigma(v)$, whose circumradius is
+$|v|^2/\sqrt{4|v|^2-1}$; this is smallest, $1/2$, at $|v|=1/\sqrt2$. For the two candidates of
+Corollary~\ref{cor:candidates} it is $0.5375$ for $(8/9,0)$ and $0.5000$ for $y_A$ (to four decimals); for $y_A$ the
+line $\ell$ makes the angle $\phi_A=\pi/6-\arcsin(1/(2|y_A|))\approx-15.23$ degrees with the $x$-axis. A larger patch of
+$M$ brings nothing better: among its $406842$ points (those within distance $1.2$ of the point at distance $1/2$ from the
+origin on this line whose image under the automorphism of $K$ that changes the sign of $\sqrt{33}$ has norm below $6$), the
+points of $8M$ with norm between $0.55$ and $0.9$ have only five distinct norms, those of $y_A$, of $(8/9,0)$, and three
+others with circumradii $0.5078$, $0.5214$ and $0.6286$. For $v=(8/9,0)$ the reflection is the map $\sigma$ of
+Lemma~\ref{lem:mirror}, and $\ell$ is the line through the origin at angle $\theta/2$.
+
+\begin{theorem}\label{thm:offcentre}
+Let $c=\tfrac35e^{i\theta/2}$. There is a set $X$ of $4673$ points of $4H_4$ in the open disk $D(c,9/8)$ that forces
+$(0,0)$ and $(8/9,0)$ to share a colour. So $X\cup\sigma(X)$, with at most $9345$ points, is a unit-distance graph in a
+disk of radius below $9/8$ that is not 4-colourable.
+\end{theorem}
+
+\begin{proof}[Verification]
+A program written for this check (\texttt{verify\_gadget\_m.py}) reads the point file, generates the $54$ unit vectors of
+$H_4$ in exact arithmetic, builds the graph of the pairs of points that differ by one of them ($26844$ edges), and
+certifies with interval arithmetic at $60$ digits that every point lies strictly inside $D(c,9/8)$ (the largest value of
+$|p-c|^2-(9/8)^2$ is $-4.07\cdot10^{-4}$). The formula for a 4-colouring that gives $(0,0)$ and $(8/9,0)$ different
+colours ($18692$ variables, $112051$ clauses) is unsatisfiable according to Kissat and to CaDiCaL. Leaving out edges of
+the complete unit-distance graph only weakens the formula, so the conclusion holds for the complete graph.
+\end{proof}
+
+The set $X$ was grown by a counterexample-guided walk: start from a forcing set in a larger disk, keep its points inside
+the smaller disk, and while a solver finds a 4-colouring that separates the pair, add the points of $4H_4\cap D(c,R)$ at
+which that colouring cannot be extended. Down to radius $9/8$ the walk closes within minutes; below it, the sets it builds
+grow to tens of thousands of points. Radius $1$ is out of reach of the whole point set for the better pair:
+
+\begin{theorem}\label{thm:offcentre1}
+Let $c_A=\tfrac9{20}(\cos\phi_A,\sin\phi_A)$. The $31069$ points of $4H_4$ in the open disk $D(c_A,1)$ do not force $(0,0)$ and
+$y_A$ to share a colour.
+\end{theorem}
+
+\begin{proof}[Verification]
+Kissat found a 4-colouring of the formula after the removal of $221$ points that end with fewer than four neighbours; it
+extends to those points greedily, in the reverse order of their removal. \texttt{check\_mono\_colouring.py} confirms
+that the extended colouring is proper on the complete unit-distance graph of the $31069$ points ($177979$ edges, the edge
+set proved complete in exact arithmetic); it gives $(0,0)$ and $y_A$ different colours.
+\end{proof}
+
+So for this pair and centre, forcing at radius $1$ needs points outside $4H_4$. In $5H_4\cap D(c_A,1)$ ($110037$ points)
+the colouring of Theorem~\ref{thm:offcentre1} does not extend: $1468$ of the $78968$ new points have neighbours of
+all four colours among the points of $4H_4$. Whether $5H_4\cap D(c_A,1)$ forces the pair is a single satisfiability question that we have
+not settled.
+
+Denser point sets do help near the threshold. In the disk of radius $11/10$ about the same centre, the whole of $5H_4$
+forces the pair, while for $4H_4$ there ($36948$ points) Kissat did not answer within an hour.
+
+\begin{theorem}\label{thm:offcentre11}
+The $132455$ points of $5H_4$ in the open disk $D(c_A,11/10)$ force $(0,0)$ and $y_A$ to share a colour. So, with
+$\sigma_A$ the reflection in the line through the origin at angle $\phi_A$, these points and their images under $\sigma_A$
+form a unit-distance graph in a disk of radius below $11/10$ that is not 4-colourable.
+\end{theorem}
+
+\begin{proof}[Verification]
+As for Theorem~\ref{thm:offcentre}: interval arithmetic at $60$ digits certifies every point strictly inside
+$D(c_A,11/10)$ (the largest value of $|p-c_A|^2-(11/10)^2$ is $-3.5\cdot10^{-5}$); the graph along the $54$ unit vectors of
+$H_4$ has $1193412$ edges, and the formula for a 4-colouring that gives $(0,0)$ and $y_A$ different colours ($529820$
+variables, $4906105$ clauses) is unsatisfiable according to CaDiCaL ($1625$\,s) and to Kissat (3302\,s).
+\end{proof}
+
+The same lattice also forces the pair in a smaller disk.
+
+\begin{theorem}\label{thm:offcentre109}
+The $130130$ points of $5H_4$ in the open disk $D(c_A,109/100)$ force $(0,0)$ and $y_A$ to share a colour. So these points
+and their images under $\sigma_A$ form a unit-distance graph in a disk of radius below $109/100$ that is not 4-colourable.
+\end{theorem}
+
+\begin{proof}[Verification]
+As for Theorem~\ref{thm:offcentre}: interval arithmetic at $60$ digits certifies every point strictly inside
+$D(c_A,109/100)$ (the largest value of $|p-c_A|^2-(109/100)^2$ is $-5.95\cdot10^{-7}$); the graph along the $54$ unit vectors of
+$H_4$ has $1159845$ edges, and the formula for a 4-colouring that gives $(0,0)$ and $y_A$ different colours ($520520$
+variables, $4769512$ clauses) is unsatisfiable according to Kissat ($2960$\,s) and to CaDiCaL ($3927$\,s), and
+drat-trim verifies CaDiCaL's DRAT proof.
+\end{proof}
+
+The same lattice also forces the pair in a smaller disk.
+
+\begin{theorem}\label{thm:offcentre217}
+The $128972$ points of $5H_4$ in the open disk $D(c_A,217/200)$ force $(0,0)$ and $y_A$ to share a colour. So these points
+and their images under $\sigma_A$ form a unit-distance graph in a disk of radius below $217/200$ that is not 4-colourable.
+\end{theorem}
+
+\begin{proof}[Verification]
+As for Theorem~\ref{thm:offcentre}: interval arithmetic at $60$ digits certifies every point strictly inside
+$D(c_A,217/200)$ (the largest value of $|p-c_A|^2-(217/200)^2$ is $-6.39\cdot10^{-6}$); the graph along the $54$ unit vectors of
+$H_4$ has $1143345$ edges, and the formula for a 4-colouring that gives $(0,0)$ and $y_A$ different colours ($515888$
+variables, $4702354$ clauses) is unsatisfiable according to Kissat ($5901$\,s) and to CaDiCaL ($3602$\,s), and
+drat-trim verifies CaDiCaL's DRAT proof.
+\end{proof}
+
+\section{An exact check of the 440- and 442-vertex graphs}\label{sec:deneve}
+
+The $440$- and $442$-vertex graphs announced on the Polymath16 blog~\cite{polymath18} come with point files in
+$\mathbb{Q}(\zeta_{21})$, edge lists, 5-colourings and 4-colouring formulas~\cite{deneve}. Our program
+\texttt{verify\_k21.py}, written independently with exact arithmetic in $\mathbb{Q}(\zeta_{21})$, confirms for both
+graphs that the points are distinct, that the two published coordinate files agree exactly, that the unit-distance
+edges are exactly the published $2099$ and $2100$, that the published 5-colourings are proper, and that each
+published formula is exactly the 4-colouring formula of the recomputed graph plus three unit clauses fixing a
+triangle. So the published unsatisfiability proofs concern these graphs. Three $442$-vertex graphs derived from the
+$449$-vertex graph~\cite{heuleprz} pass the same checks ($2114$, $2135$ and $2156$ edges). We did not re-prove
+non-4-colourability ourselves.
+
+\section{Weak colourings, the transfer and open colour classes}\label{ex:sec:prelim}
+
+Changing the sets $E_i$ of a weak colouring on a null set does not change~\eqref{ex:eq:weak}: by Fubini and
+translation invariance, the pairs $(x,u)$ with $x$ or $x+u$ in a fixed null set form a null set.
+
+\subsection{Theorem R}\label{ex:sec:transfer}
+Let $\Alg=\overline\Q\subset\C$ be the field of algebraic numbers, identified with the algebraic points of the
+plane, and regard $(\Alg,+)$ as a discrete abelian group with compact character group $\Ahat$. The continuous
+characters
+\[
+ \Ccont=\{z\mapsto\exp(i\,\xi\cdot z):\ \xi\in\R^2\}\subseteq\Ahat
+\]
+form a Borel set, a countable union of compact sets. Let $K=\{u\in\Alg:|u|=1\}$ be the group of algebraic
+rotations, acting on $\Ahat$ by $(ud)(z)=d(uz)$. The following is the rigidity theorem for wild character laws
+of~\cite[Theorem ``Rigidity of wild character laws'']{oai}.
+
+\begin{theoremR}
+Every $K$-invariant Borel probability measure $\nu$ on $\Ahat$ with $\nu(\Ccont)=0$ is Haar measure. In particular
+$\int_{\Ahat}d(z)\,d\nu(d)=0$ for every $z\in\Alg\setminus\{0\}$.
+\end{theoremR}
+
+We use only the second sentence, and we do not reprove Theorem~R.
+
+\subsection{The continuous factor}
+We follow the continuous-factor argument of~\cite{oai}. Let the countable group $G=\Alg\rtimes K$ act on a
+probability space $(X,\mu)$ by measure-preserving maps. For $z\in\Alg$ and $u\in K$ let $\tau_z,r_u\in G$ be the
+translation $\zeta\mapsto\zeta+z$ and the rotation $\zeta\mapsto u\zeta$, and let $T_zf=f\circ\tau_z^{-1}$ and
+$V_uf=f\circ r_u^{-1}$ be the corresponding Koopman operators. Since $r_u\tau_zr_u^{-1}=\tau_{uz}$, we have
+$V_uT_zV_u^{-1}=T_{uz}$. All of these operators are unitary, multiplicative, positive and commute with complex
+conjugation. Put
+\[
+ \mathcal H_c=\{f\in L^2(\mu):\ \|T_zf-f\|_2\to0\ \text{as } \Alg\ni z\to0\}.
+\]
+Parts (a) to (d) of the next lemma do not use Theorem~R. Part~(e) is the only place where it enters.
+
+\begin{lemma}\label{ex:lem:factor}
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal H_c$ is the spectral subspace of the set $\Ccont$ for the representation $z\mapsto T_z$ of $\Alg$.
+\item $\mathcal H_c$ and its orthogonal complement are invariant under every $T_z$, every $V_u$ and conjugation.
+\item $\mathcal H_c=L^2(X,\mathcal B,\mu)$ for a sub-$\sigma$-algebra $\mathcal B$, so the orthogonal projection $\Pi$
+onto $\mathcal H_c$ is the conditional expectation $\mathbb E[\,\cdot\mid\mathcal B]$; it is positive and fixes
+constants.
+\item On $\mathcal H_c$ the map $z\mapsto T_z$ extends to a strongly continuous unitary representation $x\mapsto T_x$
+of $\R^2$, which preserves the positive cone and the order interval $\{0\le f\le1\}$.
+\item If $f\in L^2(\mu)$ is fixed by every $V_u$, then $\langle T_z\Pi f,\Pi f\rangle=\langle T_zf,f\rangle$ for
+every $z\in\Alg\setminus\{0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If the spectral measure $\nu_f$ of $f$ is carried by $\Ccont$, then
+$\|T_zf-f\|^2=\int|d(z)-1|^2\,d\nu_f(d)\to0$ by dominated convergence, because each $d\in\Ccont$ is continuous.
+Conversely, for $f\in\mathcal H_c$ the function $\varphi(z)=\langle T_zf,f\rangle$ satisfies
+$|\varphi(z)-\varphi(z')|\le\|T_{z-z'}f-f\|\,\|f\|$. So it extends to a continuous function on $\R^2$, positive
+definite because $\Alg$ is dense. Bochner's theorem gives $\varphi(z)=\int e^{i\xi\cdot z}\,d\lambda(\xi)$ for a
+finite measure $\lambda$ on $\R^2$, and uniqueness of Fourier--Stieltjes coefficients on $\Ahat$ identifies $\nu_f$
+with the image of $\lambda$, which is carried by $\Ccont$.
+
+(b) We have $\|T_z(T_wf)-T_wf\|=\|T_zf-f\|$ and $\|T_zV_uf-V_uf\|=\|T_{u^{-1}z}f-f\|$ with $|u^{-1}z|=|z|$, and $T_z$
+commutes with conjugation. The complement is invariant because the operators are unitary.
+
+(c) For bounded $f,g\in\mathcal H_c$, $\|T_z(fg)-fg\|\le\|f\|_\infty\|T_zg-g\|+\|g\|_\infty\|T_zf-f\|$, so the
+bounded vectors of $\mathcal H_c$ form an algebra that contains the constants and is closed under conjugation.
+Truncation $f\mapsto\max(-n,\min(f,n))$ is $1$-Lipschitz and commutes with $T_z$. So, applied to real and imaginary
+parts, it shows that bounded vectors are dense in $\mathcal H_c$, which is closed by (a). By the monotone class
+theorem the closure of this algebra in $L^2$ is $L^2(X,\mathcal B,\mu)$ for the $\sigma$-algebra $\mathcal B$ it
+generates.
+
+(d) For $f\in\mathcal H_c$ and $\Alg\ni z_n\to x$ the sequence $(T_{z_n}f)$ is Cauchy, since
+$\|T_{z_n}f-T_{z_m}f\|=\|T_{z_n-z_m}f-f\|$. The limits are unitary operators with the group law, and the positive
+cone and the order interval are closed in $L^2$ and preserved by each $T_z$.
+
+(e) Put $\beta=f-\Pi f$. By (b) every $V_u$ fixes $\beta$, so
+$\langle T_{uz}\beta,\beta\rangle=\langle V_uT_zV_u^{-1}\beta,\beta\rangle=\langle T_z\beta,\beta\rangle$. By
+uniqueness of Fourier coefficients the spectral measure $\nu_\beta$ is $K$-invariant, and since
+$\beta\perp\mathcal H_c$, part (a) gives $\nu_\beta(\Ccont)=0$. If $\beta\ne0$, Theorem~R applied to
+$\nu_\beta/\|\beta\|^2$ gives $\langle T_z\beta,\beta\rangle=0$ for $z\ne0$. The cross terms
+$\langle T_z\Pi f,\beta\rangle$ and $\langle T_z\beta,\Pi f\rangle$ vanish by (b).
+\end{proof}
+
+\subsection{Averaging a periodic array of disks}
+
+\begin{proposition}[assuming Theorem~R]\label{ex:prop:transfer}
+Let $R>0$. If the set $\Alg\cap D_R$ of algebraic points of $D_R$ has a proper $k$-colouring, then $D_R$ has a weak
+measurable $k$-colouring.
+\end{proposition}
+
+\begin{proof}
+\emph{A periodic array of disks.} Fix an integer $n>2R+1$ and a proper colouring $c$ of $\Alg\cap D_R$, and repeat
+it on the algebraic points of every disk $D_R+m$, $m\in n\Z^2$. Translation by $m\in n\Z^2\subseteq\Alg$ preserves
+$\Alg$, and points of different disks are more than $1$ apart. Let $w(x)=\max\{0,\min\{1,R-\dist(x,n\Z^2)\}\}$;
+it is $1$-Lipschitz, $n\Z^2$-periodic, takes values in $[0,1]$, and is positive exactly on the disks. Define $a=(a_i(z))_{z\in\Alg,\,1\le i\le k}$ by $a_i(z)=w(z)$ if
+$z$ lies in one of the disks and has colour $i$ there, and $a_i(z)=0$ otherwise. Then $\sum_ia_i(z)=w(z)$, and
+$a_i(z)a_i(z+u)=0$ for all $z\in\Alg$ and $u\in K$: if $z$ and $z+u$ lie in one disk, they are adjacent algebraic
+points and have different colours, and otherwise $w$ vanishes at one of them.
+
+\emph{An invariant law.} The countable group $G=\Alg\rtimes K$ acts on the compact metrisable space
+$([0,1]^k)^{\Alg}$ by $(g\omega)(z)=\omega(g^{-1}z)$, through coordinate permutations. Let $\Xorb$ be the closure of
+the orbit of $a$. The group $G$ is metabelian, hence amenable. So for a left F{\o}lner sequence $(F_n)$ every
+weak-$*$ limit of $|F_n|^{-1}\sum_{g\in F_n}\delta_{ga}$ is a $G$-invariant probability measure $\mu$ on $\Xorb$.
+Each relation $\omega_i(z)\omega_i(z+u)=0$ ($z\in\Alg$, $u\in K$) is a closed condition that holds on the orbit,
+because the motions in $G$ preserve $\Alg$ and map algebraic unit displacements to algebraic unit displacements;
+so it holds on $\Xorb$. On the orbit the sums are $\sum_i(ga)_i(z)=w(\eta z+s)$ with $|\eta|=1$ and
+$s\in\R^2/n\Z^2$. The map $(\eta,s)\mapsto(w(\eta z+s))_{z\in\Alg}$ is continuous on a compact space and
+$\omega\mapsto\sum_i\omega_i$ is continuous. So for every $\omega\in\Xorb$ there are $(\eta,s)$ with
+$\sum_i\omega_i(z)=w_\omega(z):=w(\eta z+s)$ for all $z\in\Alg$. Each $w_\omega$ extends uniquely to a
+$1$-Lipschitz function on $\R^2$, and $(x,\omega)\mapsto w_\omega(x)$ is jointly continuous, because the $w_\omega$
+are $1$-Lipschitz, $\omega\mapsto w_\omega(z)$ is continuous for each $z\in\Alg$, and $\Alg$ is dense.
+
+\emph{The projection.} Let $\varphi_i(\omega)=\omega_i(0)$. With the conventions for the Koopman operators of this
+action fixed before Lemma~\ref{ex:lem:factor}, we have $T_z\varphi_i(\omega)=\omega_i(z)$, and $V_u\varphi_i=\varphi_i$
+because rotations fix the origin. The sum $\Phi=\sum_i\varphi_i$ satisfies $\|T_z\Phi-\Phi\|_\infty\le|z|$, so
+$\Phi\in\mathcal H_c$. Put $p_i=\Pi\varphi_i$. Then $p_i\ge0$ and $\sum_jp_j=\Pi\Phi=\Phi\le1$, so $0\le p_i\le1$,
+and for every $x\in\R^2$
+\begin{equation}\label{ex:eq:sum}
+ \sum_iT_xp_i=T_x\Phi=w_\bullet(x)\qquad\text{in }L^2(\mu).
+\end{equation}
+This is where Theorem~R is used. For $u\in K$, Lemma~\ref{ex:lem:factor}(e) gives
+$\langle T_up_i,p_i\rangle=\langle T_u\varphi_i,\varphi_i\rangle=\int\omega_i(u)\,\omega_i(0)\,d\mu=0$. The group
+$K$ contains all roots of unity and is dense in $S^1$, and $u\mapsto T_up_i$ is continuous, so this holds for all
+$u\in S^1$, and by unitarity
+\[
+ \langle T_{x+u}p_i,\,T_xp_i\rangle=0\qquad(x\in\R^2,\ u\in S^1).
+\]
+As $T_xp_i\ge0$, the product $T_xp_i\cdot T_{x+u}p_i$ vanishes $\mu$-almost everywhere.
+
+\emph{Measurable versions.} On each square $Q$ of a fixed partition of $\R^2$ into unit squares, $x\mapsto T_xp_i$
+is uniformly continuous into $L^2(\mu)$. Take Borel partitions of $Q$ into finitely many pieces so small that
+$T_xp_i$ moves by less than $2^{-n}$ on each piece. Fix a representative of $T_{x_{Q'}}p_i$ for one point $x_{Q'}$ of
+each piece $Q'$, and let $g_n(x,\omega)$ be the representative attached to the piece that contains $x$. For every
+$x$ we have $\sum_n\|g_{n+1}(x,\cdot)-g_n(x,\cdot)\|_2<\infty$, so $g_n(x,\omega)$ converges for $\mu$-almost every
+$\omega$. Let $\Psi_i(x,\omega)$ be the limit where it exists and $0$ elsewhere, clamped to $[0,1]$. Then $\Psi_i$
+is Borel on $\R^2\times\Xorb$ and $\Psi_i(x,\cdot)=T_xp_i$ almost everywhere, for every $x$.
+
+\emph{One sample.} By Fubini and Tonelli, applied to Borel nonnegative functions, there is an $\omega\in\Xorb$ such
+that $\sum_i\Psi_i(x,\omega)=w_\omega(x)$ for almost every $x\in\R^2$, and $\Psi_i(x,\omega)\Psi_i(x+u,\omega)=0$ for
+almost every $(x,u)\in\R^2\times S^1$ and every $i$. The set $\{w_\omega>0\}$ is a disjoint union of open disks of
+radius $R$; let $\Delta$ be one of them. For almost every $x\in\Delta$ we have
+$\sum_i\Psi_i(x,\omega)=w_\omega(x)>0$. Let $E'_i$ be the set of $x\in\Delta$ for which $i$ is the least index with
+$\Psi_i(x,\omega)>0$. These Borel sets partition $\Delta$ up to a null set, and if $x,x+u\in E'_i$ then
+$\Psi_i(x,\omega)\Psi_i(x+u,\omega)>0$, which happens only for a null set of pairs $(x,u)$. Translating $\Delta$ onto
+$D_R$ gives a weak measurable $k$-colouring of $D_R$.
+\end{proof}
+
+Nothing in this proof uses $k=4$ or the shape of $D_R$: for a bounded open set $\Omega$ one takes a periodic array of
+copies of $\Omega$ more than $1$ apart and a Lipschitz weight that is positive exactly on the copies, and the sample
+in the last step is a rotated copy of $\Omega$, as~\eqref{ex:eq:weak} is invariant under isometries.
+
+\subsection{Open colour classes}
+
+\begin{lemma}\label{ex:lem:average}
+Let $Y_0$ be an open ball and $S_0$ a finite index set. For $i\in S_0$ let $Y_i$ be an open ball, $E_i$ a bounded
+Borel set that meets every open ball inside $Y_i$ in positive area, and $I_i$ a compact interval of length less than
+$2\pi$ with $Y_0+v(I_i)\subseteq Y_i$. Suppose that for distinct $i,j\in S_0$ the map $(s,t)\mapsto v(t)-v(s)$ is
+injective on $I_j\times I_i$ and $|\sin(t-s)|\ge c_{ij}>0$ there. Put $f_i(x)=\int_{I_i}\ind_{E_i}(x+v(t))\,dt$.
+Then for every continuous $h\ge0$, not identically zero, with compact support in $Y_0$,
+\[
+ \int_{\R^2}h(x)\prod_{i\in S_0}f_i(x)\,dx>0.
+\]
+\end{lemma}
+
+\begin{proof}
+Keep $h$ fixed and induct on subsets $S\subseteq S_0$; for $S=\emptyset$ the integral is $\int h>0$. Suppose the
+claim holds for $S$, take $j\in S_0\setminus S$, and let
+\[
+ \psi(y)=\int_{I_j}h(y-v(s))\prod_{i\in S}f_i(y-v(s))\,ds\ \ge0.
+\]
+Replace each $\ind_{E_i}$ ($i\in S$) by a continuous function $g_i$ with compact support and values in $[0,1]$.
+Changing one factor at a time and using the change of variables $(s,t)\mapsto v(t)-v(s)$, whose Jacobian has
+absolute value $|\sin(t-s)|$, the change in $\psi$ is at most
+$\|h\|_\infty\sum_{i\in S}c_{ij}^{-1}\|\ind_{E_i}-g_i\|_1\prod_{\ell\in S\setminus\{i\}}|I_\ell|$, uniformly in $y$.
+So $\psi$ is a uniform limit of continuous functions and is continuous. It vanishes outside
+$Y_0+v(I_j)\subseteq Y_j$, and $\int\psi=|I_j|\int h\prod_{i\in S}f_i>0$. So $\{\psi>0\}$ is a nonempty open subset of
+$Y_j$, which $E_j$ meets in positive area, and $\int\ind_{E_j}\psi>0$; by Fubini this integral is
+$\int h\prod_{i\in S\cup\{j\}}f_i$.
+\end{proof}
+
+\begin{proposition}\label{ex:prop:open}
+If a bounded open set $\Omega$ has a weak measurable $k$-colouring, then $\Omega$ contains $k$ pairwise disjoint open
+unit-distance-free sets whose union is dense in $\Omega$.
+\end{proposition}
+
+\begin{proof}
+Let $E_1,\dots,E_k\subseteq\Omega$ be Borel sets forming a weak colouring, and let $M_i$ be the set of $x\in\Omega$
+such that $E_i\cap B(x,r)$ has positive area for every $r>0$. Each $M_i$ is closed in $\Omega$, and
+$|E_i\setminus M_i|=0$, because $\Omega\setminus M_i$ is a countable union of rational balls that meet $E_i$ in null
+sets. The $M_i$ cover $\Omega$: for $x\in\Omega$ and $r>0$ some $E_i$ meets $B(x,r)$ in positive area, and as there
+are finitely many indices, one $i$ works for arbitrarily small $r$, hence for all $r$.
+
+Let $O$ be $\Omega$ minus the relative boundaries of the $M_i$. It is open and dense, and on $O$ the set
+$P(x)=\{i:x\in M_i\}$ is locally constant, with $i\in P(x)$ exactly when $x\in\inter M_i$. Let $H_i$ be the set of
+$x\in\Omega$ whose unit circle misses $\inter M_i$; it is closed in $\Omega$. We claim that the sets $H_i\cap M_i$
+cover $O$.
+
+Suppose $x_0\in O$ lies in none of them. For $i\in P(x_0)$ the unit circle about $x_0$ meets the open set
+$\inter M_i$ in a nonempty open arc. Choose directions $\theta_i$ in these arcs with $v(\theta_i)\ne\pm v(\theta_j)$
+for $i\ne j$, and let $\beta=\min_{i\ne j}\dist(\theta_i-\theta_j,\pi\Z)>0$. Choose $r_0>0$ with
+$Y_i:=B(x_0+v(\theta_i),r_0)\subseteq\inter M_i$. Then choose $\delta<\min(\beta/4,r_0/2)$ and
+$I_i=[\theta_i-\delta,\theta_i+\delta]$, so that $|\sin(t-s)|\ge\sin(\beta/2)$ and the maps of
+Lemma~\ref{ex:lem:average} are injective. For the injectivity: if $v(t)-v(s)=v(t')-v(s')$ with $(s,t)\ne(s',t')$
+modulo $2\pi$, then either $t\equiv s$ and $t'\equiv s'$, or $(s',t')\equiv(t+\pi,s+\pi)$. Neither is possible for
+$s,s'\in I_j$ and $t,t'\in I_i$, because $I_i$ is disjoint from $I_j$ and from $I_j+\pi$ modulo $2\pi$, as
+$\dist(\theta_i-\theta_j,\pi\Z)\ge\beta>2\delta$. Finally choose $\eps\le r_0/2$ with $Y_0:=B(x_0,\eps)\subseteq O$
+and $P$ constant on $Y_0$. Then $Y_0+v(I_i)\subseteq Y_i$, and $E_i$ meets every open ball in $Y_i$ in positive
+area. By Lemma~\ref{ex:lem:average} the functions $f_i$ ($i\in P(x_0)$) are all positive on a set $Z\subseteq Y_0$ of
+positive area. Since $Y_0$ misses $M_j$ for $j\notin P(x_0)$, almost every point of $Z$ lies in some $E_i$ with
+$i\in P(x_0)$, so $|Z\cap E_i|>0$ for one such $i$. For $x\in Z\cap E_i$ we have
+$\int_{S^1}\ind_{E_i}(x+u)\,d\sigma(u)\ge f_i(x)/(2\pi)>0$, so the $i$-th term of~\eqref{ex:eq:weak} is positive, a
+contradiction.
+
+Let $W_i$ be the interior of $H_i\cap M_i\cap O$. It is unit-distance-free: if $x,y\in W_i$ and $|x-y|=1$, then $y$
+is a point of $\inter M_i$ on the unit circle about $x\in H_i$. The interiors of the sets of a finite closed cover of
+the Baire space $O$ have dense union, so $\bigcup_iW_i$ is dense in $\Omega$. Put
+$U_i=W_i\setminus\bigcup_{j<i}\overline{W_j}$. These sets are open, disjoint and unit-distance-free. If an open set
+$N$ meets $\bigcup_iW_i$, let $j$ be least with $N\cap W_j\ne\emptyset$; then $N$ meets $\overline{W_i}$ ($i<j$) only
+in $\partial W_i$, which is nowhere dense, so $N\cap U_j\ne\emptyset$. So $\bigcup_iU_i$ is dense in $\Omega$.
+\end{proof}
+
+\section{Four open colour classes in a disk}\label{ex:sec:geometry}
+
+Throughout this section $\sqrt3/2<R<1$, and $U_1,\dots,U_4\subseteq D_R$ are pairwise disjoint open
+unit-distance-free sets with dense union $U$. We call $i$ the \emph{colour} of the points of $U_i$, and write $F_i$
+for the closure of $U_i$ in $D_R$. For $r>0$ let $\Sigma_r=\{x:|x|=r\}$.
+
+\subsection{Zones and angles}
+Put
+\[
+ r_\pm=\tfrac12\bigl(1\pm\sqrt{4R^2-3}\bigr),
+\]
+the roots of $s^2-s+1-R^2$. Then $r_++r_-=1$, $r_+r_-=1-R^2$ and $0<r_-<\frac12<r_+<R$. We call
+\[
+ A_R=\{x:\ r_-<|x|<r_+\}\qquad\text{and}\qquad Z_R=\{x:\ r_+\le|x|<R\}
+\]
+the \emph{annulus} and the \emph{rim zone}, and write $\bar Z_R=\{x:r_+\le|x|\le R\}$.
+
+For $1-R<|p|\le R$ the set $C_p\cap D_R$ is an open arc of $C_p$ centred on the direction of $-p$, of angular length
+$\lambda(|p|)<180^\circ$, where
+\[
+ \cos\tfrac{\lambda(s)}2=\frac{s^2+1-R^2}{2s}>0;
+\]
+indeed $|p+v(t)|^2=|p|^2+1+2p\cdot v(t)$. We call it the \emph{visible arc} about $p$. It is empty if $|p|\le1-R$,
+and it is longer than $120^\circ$ exactly when $s=|p|$ satisfies $s^2-s+1-R^2<0$, that is, when $p\in A_R$.
+
+For $r\ge\frac12$ let $c(r)=2\arcsin(1/(2r))$, the angle at the origin subtended by a chord of length $1$ of
+$\Sigma_r$; it decreases in $r$. For $0<r<1$ and $s>0$ with $|s-r|<1<s+r$ put
+\[
+ \gamma(s,r)=\arccos\frac{r^2+s^2-1}{2rs}\in(0^\circ,180^\circ).
+\]
+If $|p|=s$, then $C_p$ meets $\Sigma_r$ in the two points $r\,v(\arg p\pm\gamma(s,r))$, the \emph{cuts} of $p$ on
+$\Sigma_r$, and $B(p,1)\cap\Sigma_r$ is the open arc of half-width $\gamma(s,r)$ centred at $r\,v(\arg p)$. The
+derivative of $(r^2+s^2-1)/(2rs)$ in $s$ is $(s^2-r^2+1)/(2rs^2)>0$, so $\gamma(s,r)$ decreases in $s$; and
+$\gamma(r,r)=c(r)$. Hence
+\begin{equation}\label{ex:eq:gamma-c}
+ \gamma(s,r)\le c(r)\qquad\text{whenever } s\ge r.
+\end{equation}
+
+Finally, $\sqrt{4\Rs^2-3}=\frac2{\sqrt3}-1$, as both sides are positive and have square $\frac73-\frac4{\sqrt3}$.
+So $r_+=1/\sqrt3$ when $R=\Rs$, and as $r_+$ increases with $R$,
+\begin{equation}\label{ex:eq:Rstar}
+ R>\Rs\iff r_+>1/\sqrt3\iff c(r_+)<120^\circ.
+\end{equation}
+Likewise $4\Rh^2-3=(\sqrt2-1)^2$, so $R>\Rh$ if and only if $r_+>1/\sqrt2$, that is, $c(r_+)<90^\circ$.
+
+\subsection{Solid regions and two-colour regions}
+An open region is \emph{solid in colour $i$} if every point of $U$ in it lies in $U_i$, and a point is
+\emph{locally solid} if it has a solid neighbourhood. Two solid regions that overlap have the same colour, as $U$ is
+dense. So if every point of a connected set $M$ is locally solid, then $M$ has a neighbourhood that is solid in one
+colour, and we say that $M$ is solid in that colour. Any finite configuration of points of $D_R$ can be moved into
+$U$ by an arbitrarily small common translation, because for small $t$ the conditions $x+t\in U$ define finitely many
+open dense sets of translations. So two regions that are solid in the same colour cannot contain the two endpoints
+of a unit segment, and a locally solid point lies in exactly one of the sets $F_i$. We call this the
+\emph{translation argument}.
+
+\begin{lemma}\label{ex:lem:local}
+Let $V\subseteq D_R$ be open, and suppose every point of $U\cap V$ lies in one of two fixed sets $U_a,U_b$. If
+$x,y\in V$ and $|x-y|=1$, then $x$ and $y$ have solid neighbourhoods of different colours. In particular $V$
+contains no circular arc of radius $r>1/2$ and angular length greater than $2c(r)$.
+\end{lemma}
+
+\begin{proof}
+Let $e(t)$ be the rotation of $y-x$ by $t$, and fix a small $\vartheta\ne0$ with $x+e(\vartheta)\in V$. For $x'$
+near $x$ and $(s,t)$ near $(0,\vartheta)$, consider the walk with unit steps $e(0),-e(s),e(\vartheta),-e(t)$ from
+$x'$. At $(s,t)=(0,\vartheta)$ it visits $x',x'+e(0),x',x'+e(\vartheta),x'$, all in $V$. Its endpoint is
+$x'+\Lambda(s,t)$, where $\Lambda(s,t)=e(0)-e(s)+e(\vartheta)-e(t)$ does not depend on $x'$,
+$\Lambda(0,\vartheta)=0$, and the derivative $D\Lambda(0,\vartheta)=(-e'(0),-e'(\vartheta))$ is invertible because
+$\vartheta\ne0$. By the inverse function theorem, $\Lambda$ maps every neighbourhood of $(0,\vartheta)$ onto a
+neighbourhood of $0$. So we can choose a neighbourhood $N$ of $(0,\vartheta)$, and then $\delta>0$ with
+$B(x,\delta)\subseteq V$, such that every walk that starts in $B(x,\delta)$ with $(s,t)\in N$ has all its vertices
+in $V$, and any two points of $B(x,\delta)$ are joined by such a walk. If $q,q'\in U\cap B(x,\delta)$, move the
+walk slightly so that all its vertices lie in $U$, keeping the endpoints in the open sets that contain $q$ and $q'$.
+Only two colours occur, so they alternate along the walk, and after four steps $q$ and $q'$ have the same colour. So
+$x$ has a solid neighbourhood, and so does $y$; their colours differ because of the unit segment. For the last
+statement, every point of such an arc is joined by a unit chord to another point of the arc, so the arc is solid in
+one colour, and it contains a unit chord.
+\end{proof}
+
+\subsection{Interfaces}
+
+\begin{lemma}\label{ex:lem:continuum}
+Every open ball in $D_R$ that meets two of the sets $U_i$ contains a nontrivial compact connected subset of
+$F_a\cap F_b$ for some $a\ne b$.
+\end{lemma}
+
+\begin{proof}
+Take points of $U_a$ and $U_b$ in the ball, and a thin closed rectangle in the ball whose two short sides lie in
+$U_a$ and $U_b$. Cut it into a fine square mesh, choosing the side lengths of the rectangle to be integer multiples
+of the mesh size, and give each cell the colour of some point of $U$ in its interior. For a fine enough mesh every
+cell touching the first short side has colour $a$ and every cell touching the second has colour $b$. Mark each edge
+shared by a cell of colour $a$ and a cell of another colour. At an interior vertex of the mesh the number of marked
+edges is even, and vertices on the short sides and the corners have none. A vertex on a long side, other than a
+corner, has exactly one interior edge, and that edge is marked exactly when one of the two cells at the vertex has
+colour $a$ and the other does not. Along each long side the cells start with colour $a$ and end with colour $b$, so
+an odd number of vertices on it have exactly one marked edge. Each component of the marked graph has an even number
+of vertices of odd degree, so some component joins the two long sides. As the mesh shrinks, a subsequence of these
+components converges in the Hausdorff metric to a continuum $M$ that meets both long sides and lies in
+$\bigcup_{j\ne a}(F_a\cap F_j)$. By Baire, one of these three closed sets, say $F_a\cap F_j$, contains
+$M\cap B(z_0,\delta)$ for some $z_0\in M$ and $\delta>0$. If $M\subseteq B(z_0,\delta)$ we are done. Otherwise the
+component of $z_0$ in $M\cap\overline{B}(z_0,\delta/2)$ meets the circle $\partial B(z_0,\delta/2)$ by the boundary
+bumping theorem~\cite[Theorem~5.4]{nadler}, so it is a nontrivial continuum in $F_a\cap F_j$.
+\end{proof}
+
+For a nonempty compact set $J$ put
+\[
+ V_J=\{y\in D_R:\ \min_{q\in J}|y-q|<1<\max_{q\in J}|y-q|\},
+\]
+an open set. If $J$ is connected and $y\in V_J$, then $|y-q|=1$ for some $q\in J$.
+
+\begin{lemma}\label{ex:lem:circle}
+Every nontrivial compact connected set $J\subseteq F_A\cap F_B$, $A\ne B$, that meets $A_R$ lies on a unit circle.
+\end{lemma}
+
+\begin{proof}
+First, $V_J$ meets neither $U_A$ nor $U_B$. If $y\in V_J\cap U_A$, pick $q\in J$ with $|y-q|=1$ and points
+$q'\in U_A$ close to $q$. Then $q'+(y-q)\in U_A$ for $q'$ close enough, and it is at distance $1$ from $q'$. So
+$V_J$ satisfies the hypothesis of Lemma~\ref{ex:lem:local}, with the two colours other than $A$ and $B$.
+
+Call $z\in J$ a \emph{corner} if some closed sector of angular width less than $180^\circ$ contains all sufficiently
+short nonzero vectors $q-z$, $q\in J$. There are only countably many corners: for a fixed sector with rational
+endpoints and a fixed cutoff $1/n$, two such corners less than $1/n$ apart would put a vector and its negative into
+the same sector. The set $J\cap A_R$ is uncountable: if $z_0\in J\cap A_R$ and $B(z_0,\eps)\subseteq A_R$, then for
+every small $s>0$ the connected set $J$, which contains $z_0$ and points at distance more than $s$ from $z_0$, meets
+the circle $|x-z_0|=s$. So we can choose a point $z\in J\cap A_R$ that is not a corner. Its visible arc is longer
+than $120^\circ$.
+
+Assume that $J$ lies on no unit circle. Let $\Gamma$ be a closed subarc of length $L\in(120^\circ,180^\circ)$ of the
+visible arc about $z$. Every point $y=z+e$ of $\Gamma$ satisfies $\min_J|y-\cdot|\le1\le\max_J|y-\cdot|$, because
+$z\in J$. If $y\notin V_J$, call $y$ a \emph{min-contact} or a \emph{max-contact} according as the minimum or the
+maximum equals $1$. No point is both, as then $J$ would lie on the unit circle about it. Suppose $\Gamma$ contains a
+min-contact $z+v$ and a max-contact $z+w$. Then for all $d\in J-z$,
+\[
+ v\cdot d\le|d|^2/2\le w\cdot d.
+\]
+Both $v$ and $w$ lie on $\Gamma-z$, an arc shorter than $180^\circ$, so the angle between them is less than
+$180^\circ$. If $d_n\in J-z$ tend to $0$, every limit direction of $d_n/|d_n|$ lies in the closed sector
+$\{e:v\cdot e\le0\le w\cdot e\}$, of width $\angle(v,w)<180^\circ$. By compactness, all sufficiently short nonzero
+$d\in J-z$ then lie in a slightly wider closed sector of width still less than $180^\circ$. So $z$ would be a corner.
+Hence $\Gamma$ carries contacts of at most one type.
+
+If $\Gamma$ carries only min-contacts, then $\max_J|y-\cdot|>1$ on $\Gamma$, and by compactness
+$\max_J|y-\cdot|\ge1+\eta$ on $\Gamma$ for some $\eta>0$. Replace $\Gamma$ by the concentric arc of radius $r$ about
+$z$, with $1-\eta<r<1$ and $L>2c(r)$, which holds for $r$ close to $1$ as $2c(1)=120^\circ$. Its points are at
+distance less than $1$ from $z\in J$ and, as distance functions are $1$-Lipschitz, at distance more than $1$ from
+some point of $J$. It also lies in $D_R$, since $r\mapsto|z+re|^2$ is convex and less than $R^2$ at $r=0$ and at
+$r=1$. So it lies in $V_J$, against Lemma~\ref{ex:lem:local}. If $\Gamma$ carries only max-contacts, then
+$\min_J|y-\cdot|\le1-\eta$ on $\Gamma$ for some $\eta>0$, and the concentric arc of radius
+$r\in(1,1+\min(\eta,\dist(\Gamma,\partial D_R)))$ with $L>2c(r)$ lies in $D_R\cap V_J$, again against
+Lemma~\ref{ex:lem:local}. If $\Gamma$ carries no contacts, then $\Gamma\subseteq V_J$ contradicts Lemma~\ref{ex:lem:local}
+directly.
+\end{proof}
+
+\subsection{Strong points}
+Call $p\in D_R$ \emph{strong} if for each of the four colours there is an open circular sector with vertex $p$ (the
+vertex removed) and positive radius that is solid in that colour, and two of these sectors, of different colours,
+contain opposite directions.
+
+\begin{lemma}[bow-tie]\label{ex:lem:bowtie}
+Let $p\in D_R$, let $\Gamma'$ be a nondegenerate compact arc of $C_p$ contained in $F_C\cap F_D$ with $C\ne D$, and
+let $y$ be an interior point of $\Gamma'$. Let $z\in D_R\cap F_A\cap F_B$ with $|z-p|=|z-y|=1$, where $\{A,B\}$ is the
+complement of $\{C,D\}$, and let $t'$ be a unit vector perpendicular to $y-p$. Then $p$ has a sector about $t'$ and a
+sector about $-t'$ that are solid, one in colour $A$ and the other in colour $B$.
+\end{lemma}
+
+\begin{proof}
+Let $V=V_{\Gamma'}$. By the first paragraph of the proof of Lemma~\ref{ex:lem:circle}, $U\cap V\subseteq U_A\cup U_B$.
+The points $p,y,z$ form a unit equilateral triangle. So $z-y$ makes an angle of $30^\circ$ or $150^\circ$ with the
+tangent to $C_p$ at $y$, and $|z-q|$ crosses the value $1$ transversally as $q$ runs along $\Gamma'$ through $y$;
+hence $z\in V$. Also $z-p$ makes an angle of $30^\circ$ or $150^\circ$ with $t'$.
+
+Choose $\varphi\in(0^\circ,90^\circ]$ such that $q_\pm=p+\rot_{\pm\varphi}(y-p)$ lie on $\Gamma'$, and
+$\psi\in(0^\circ,\min(\varphi,60^\circ))$. If $d$ makes an angle at most $\psi$ with $t'$ or with $-t'$, then
+$d\cdot(q_+-p)$ and $d\cdot(q_--p)$ have opposite signs and absolute values at least $|d|\sin(\varphi-\psi)$. So for
+$0<|d|<\min(2\sin(\varphi-\psi),R-|p|)$ the numbers $|p+d-q_\pm|^2-1=|d|^2-2d\cdot(q_\pm-p)$ have opposite signs,
+and
+\begin{equation}\label{ex:eq:pd}
+ p+d\in V\cap D_R.
+\end{equation}
+
+Let $x$ be close to $z$ and off $C_p$, and put $f(\lambda)=|p+\lambda t'-x|^2-1=\lambda^2+2\lambda\,t'\cdot(p-x)+\eps_x$,
+where $\eps_x=|x-p|^2-1\ne0$. As $|t'\cdot(p-z)|=\frac{\sqrt3}2$, for $x$ close to $z$ we have
+$|t'\cdot(p-x)|>\frac12$ and $|\eps_x|$ small, so $f$ has a root $\lambda_x$ with $0<|\lambda_x|\le2|\eps_x|$. By
+\eqref{ex:eq:pd} with $d=\lambda_xt'$, the points $x$ and $p+\lambda_xt'$ are adjacent points of $V$, and
+Lemma~\ref{ex:lem:local} shows that $x$ is locally solid. Choose $\delta\in(0,1)$ such that $B(z,\delta)\subseteq V\cap
+D_R$ and every point of $B(z,\delta)\setminus C_p$ is locally solid. The two components of $B(z,\delta)\setminus C_p$
+are then solid, in colours from $\{A,B\}$, and these colours differ, as $z\in F_A\cap F_B$.
+
+Finally let $d$ make an angle at most $\psi$ with $t'$ or with $-t'$, with
+$0<|d|<\min(2\sin(\varphi-\psi),R-|p|,2\cos(30^\circ+\psi),\delta)$. Then $p+d\in V$ by~\eqref{ex:eq:pd}, and
+$z+d\in B(z,\delta)$. The angle between $d$ and $z-p$ is within $\psi$ of $30^\circ$ or of $150^\circ$, so
+$|d\cdot(z-p)|\ge|d|\cos(30^\circ+\psi)>|d|^2/2$, and $|z+d-p|^2-1=2d\cdot(z-p)+|d|^2$ has the sign of $d\cdot(z-p)$.
+This sign is constant on the cone about $t'$ and the opposite one on the cone about $-t'$. So $z+d$ lies in one
+component of $B(z,\delta)\setminus C_p$ for $d$ in the first cone and in the other for $d$ in the second. As $p+d$
+and $z+d$ are adjacent points of $V$, Lemma~\ref{ex:lem:local} shows that $p+d$ is locally solid, of the colour in
+$\{A,B\}$ other than that of $z+d$. So the two cones at $p$ are solid, in the colours $A$ and $B$.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:strong}
+If $F_A\cap F_B$, $A\ne B$, contains a nondegenerate arc of $C_p$ with an interior point in $A_R$, then $p\in D_R$ and
+$p$ is strong.
+\end{lemma}
+
+\begin{proof}
+Let $A',B'$ be the two colours other than $A,B$. Choose an interior point $z\in A_R$ of the arc, write $z=p+u$, and
+let $J\subseteq A_R$ be a compact subarc with $z$ in its interior. For $y$ on the visible arc about $z$, the function
+$q\mapsto|y-q|$ on $J$ crosses the value $1$ transversally at $q=z$ unless $y-z=\pm u$. So every point of the visible
+arc except perhaps $p$ and $2z-p$ lies in $V_J$, and $U\cap V_J\subseteq U_{A'}\cup U_{B'}$ by the first paragraph of the proof of Lemma~\ref{ex:lem:circle}. These two points are two
+apart, so at most one of them lies in $D_R$. If neither does, the whole visible arc, which is longer than
+$120^\circ=2c(1)$, lies in $V_J$, against Lemma~\ref{ex:lem:local}. If $2z-p\in D_R$, then $|2z-p-(p+u')|^2=5-4u\cdot
+u'>1$ for every unit vector $u'\ne u$. So on a closed subarc of the visible arc of length more than $120^\circ$ with
+$2z-p$ in its interior the maximum distance to $J$ stays above $1$, and the radius decrease from the proof of
+Lemma~\ref{ex:lem:circle} gives a contradiction. So $p\in D_R$.
+
+Next we look at the colours near $z$. Measure angles about $z$ from the direction of $p$, and orient them so that
+the visible arc is $(-\ell_1,\ell_2)$ with $\ell_1>0$ and $\ell_2>60^\circ$; this is possible because
+$\ell_1+\ell_2>120^\circ$ and $p\in D_R$. Away from angle $0$ the visible arc lies in $V_J$. Every angle in
+$(0^\circ,60^\circ)$ has a partner at $\pm60^\circ$ in $(-\ell_1,\ell_2)\setminus\{0\}$, as otherwise
+$\ell_1+\ell_2\le120^\circ$, and partners are at distance $1$. By Lemma~\ref{ex:lem:local} and connectedness, the
+points at angles in $(0^\circ,60^\circ)$ have solid neighbourhoods of one colour, say $A'$. For small $\kappa>0$ the
+points at angles $-\kappa$ and $60^\circ+\kappa$, which are adjacent to the points at $60^\circ-\kappa$ and $\kappa$,
+have solid colour $B'$. So the point $y$ at angle $60^\circ$ lies in $F_{A'}\cap F_{B'}$.
+
+Now we find solid sectors at $p$. Let $t$ be a unit vector perpendicular to $u$. As in the proof of
+Lemma~\ref{ex:lem:bowtie}, with $J$ in place of $\Gamma'$ and $z$ in place of $y$, there are $\psi>0$ and $\delta_0>0$
+such that $p+d\in V_J\cap D_R$ whenever $0<|d|<\delta_0$ and $d$ makes an angle at most $\psi$ with $t$ or with $-t$.
+The points $p,z,y$ form a unit equilateral triangle, so $y+d\in V_J$ for small $d$, and $p+d$ and $y+d$ are
+adjacent. So Lemma~\ref{ex:lem:local} shows that the cones $\{p+d\}$ about $t$ and about $-t$, of half-angle $\psi$ and
+small radius, are solid. The point at angle $\pm\kappa$ about $z$ is $p+2\sin(\kappa/2)\,\omega_\pm$ with
+$\omega_\pm$ at angle $\kappa/2$ from $\mp t$, for the right choice of sign of $t$, so for small $\kappa$ it lies in
+the cone about $\mp t$. So the two cones are solid in the colours $A'$ and $B'$, and they contain opposite
+directions.
+
+Finally let $z'$ run over a small subarc $J'\subseteq J$ around $z$. The ends of the visible arc about $z'$ move
+continuously, so the orientation and the inequality $\ell_2(z')>60^\circ$ persist, and the second paragraph, applied
+at $z'$, gives $y(z')=p+\rot_{\pm60^\circ}(z'-p)\in F_{A'}\cap F_{B'}$, with a fixed sign. So
+$\Gamma'=\{y(z'):z'\in J'\}$ is a nondegenerate compact arc of $C_p$ in $F_{A'}\cap F_{B'}$ with $y$ in its interior,
+and $z\in F_A\cap F_B$ satisfies $|z-p|=|z-y|=1$. By Lemma~\ref{ex:lem:bowtie}, $p$ has solid sectors of the colours
+$A$ and $B$ about two opposite directions. So $p$ is strong.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:crossing}
+Let $p$ be strong and let $y$ be a point with $|y|\le R$ and $|y-p|=1$. Then near $y$ each colour occurs in $U$ on
+at most one side of $C_p$, and each side misses some colour; in particular every strong point close enough to $y$
+lies on $C_p$. If $q\ne p$ is strong and $C_p$ meets $C_q$ at $w\in D_R$, then the two circles cross at $w$, and in a
+neighbourhood of $w$ the four regions cut out by $C_p$ and $C_q$ are solid in four different colours; in particular
+$w$ is strong.
+\end{lemma}
+
+\begin{proof}
+Let $i\ne j$ be colours whose solid sectors at $p$ contain $u_0$ and $-u_0$, and choose $u_1$ so close to $u_0$ that
+$u_1$ and $-u_1$ still lie in the open sectors and $(y-p)\cdot u_1\ne0$. Use the direction $u=u_1$ for colour $i$,
+$u=-u_1$ for colour $j$, and for every other colour any $u$ in its open sector with $(y-p)\cdot u\ne0$. For each
+colour, with its direction $u$, let $g(x,s)=|x-(p+su)|^2-1$. At $x=y$ we have $g(y,s)=s(s-2(y-p)\cdot u)$. So for a
+fixed small $s>0$ and $x$ near $y$ the sign of $g(x,s)$ is opposite to that of $(y-p)\cdot u$, while $g(x,0)$ has
+the sign of the side of $C_p$ on which $x$ lies. On the side where these signs differ, the intermediate value
+theorem gives $s'\in(0,s)$ with $|x-(p+s'u)|=1$, and $p+s'u$ lies in the sector; by the translation argument this
+colour does not occur in $U$ near $y$ on that side. Since $(y-p)\cdot u_1$ and $(y-p)\cdot(-u_1)$ have opposite
+signs, the colours $i$ and $j$ are excluded on opposite sides. So no point near $y$ off $C_p$ is strong. When
+$|y|=R$ this applies to the points of $D_R$ near $y$.
+
+The centres of two unit circles about points of $D_R$ are less than $2$ apart, so if the circles meet, they cross.
+Near a crossing point $w\in D_R$ of $C_p$ and $C_q$ each of the four local regions meets $U$, and by the first part
+each colour occurs in at most one of them. With four colours and four regions, each region is solid in its own
+colour. Each region contains an open sector at $w$, and opposite regions contain opposite directions, so $w$ is
+strong.
+\end{proof}
+
+\subsection{Solidity away from the interfaces}
+
+\begin{lemma}\label{ex:lem:offJ}
+Let $\Sg$ be the set of strong points $p$ with $|p|>r_-$, and let $\Jc$ be the closure of
+$\bigcup_{p\in\Sg}(C_p\cap A_R)$. Every point of $A_R\setminus\Jc$ is locally solid, and $\Sg\ne\emptyset$. If
+$\frac12<r<r_+$, then every open arc of $\Sigma_r$ that misses $\Jc$ has angular length at most $c(r)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $z\in A_R\setminus\Jc$ is not locally solid, and let $B\subseteq A_R\setminus\Jc$ be a small ball about $z$.
+It meets two of the sets $U_i$, so by Lemma~\ref{ex:lem:continuum} it contains a nontrivial continuum $J\subseteq
+F_a\cap F_b$. By Lemma~\ref{ex:lem:circle}, $J$ lies on a unit circle $C_p$, so it contains a nondegenerate arc of $C_p$,
+all of whose points lie in $A_R$. By Lemma~\ref{ex:lem:strong}, $p$ is strong, and $|p|\ge1-|z'|>1-r_+=r_-$ for
+$z'\in J$. So $p\in\Sg$ and $J\subseteq\Jc$, a contradiction. The circle $\Sigma_r$ lies in $A_R$, since
+$r_-<\frac12<r<r_+$. An open arc of $\Sigma_r$ that misses $\Jc$ is therefore solid in one colour, and if it is longer
+than $c(r)$ it contains two points at distance $1$, against the translation argument. If $\Sg$ were empty, every open
+arc of $\Sigma_r$ would miss $\Jc$.
+\end{proof}
+
+\subsection{The band lemma}
+
+\begin{lemma}[band lemma]\label{ex:lem:band}
+Let $w\in D_R$ be a point where the unit circles about two strong points $p\ne q$ meet, and let $u$ be a unit vector
+parallel to neither $w-p$ nor $w-q$ such that $x_0=w+u\in D_R$. Of the four regions of Lemma~\ref{ex:lem:crossing} at
+$w$, exactly one has its tangent cone at $w$ in the half-plane $H_-=\{x:(x-w)\cdot u<0\}$, and exactly one in
+$H_+=\{x:(x-w)\cdot u>0\}$. There is $\eta>0$ such that the points $x\in B(x_0,\eta)$ with $|x-w|>1$ form a region that
+is solid in the colour of the first of these two regions, and the points with $|x-w|<1$ form a region that is solid
+in the colour of the second.
+\end{lemma}
+
+\begin{proof}
+The map $\Phi(x)=(|x-p|^2-1,|x-q|^2-1)$ has invertible derivative at $w$, as $w-p$ and $w-q$ are not parallel. So it
+maps a small neighbourhood $N$ of $w$ diffeomorphically onto an open square centred at $0$, and by
+Lemma~\ref{ex:lem:crossing} we may take $N$ so small that the preimages $Q_1,\dots,Q_4$ of the four open quarter squares
+are solid in four different colours. Each $Q_m$ is connected, and its tangent cone at $w$ is one of the four open
+sectors bounded by the tangent lines to $C_p$ and $C_q$ at $w$: for a direction $e$ in that sector, $w+\eps e\in Q_m$
+for small $\eps>0$. The line $\partial H_\pm$ is neither tangent line, so exactly one of these sectors lies in
+$H_-$, exactly one lies in $H_+$, and the other two meet both half-planes.
+
+In each of the three regions $Q_m$ whose tangent cones meet $H_+$ choose $z_m=w+\eps e_m$ with $e_m\cdot u>0$ and
+$0<\eps<e_m\cdot u$; then $|z_m-x_0|^2=1+\eps^2-2\eps\,e_m\cdot u<1$. In each of the three regions whose cones meet
+$H_-$ choose $z'_m=w+\eps e'_m$ with $e'_m\cdot u<0$; then $|z'_m-x_0|>1$. Choose $\eta>0$ with
+$B(x_0,\eta)\subseteq D_R$ and $\eta<\bigl||z-x_0|-1\bigr|$ for these six points $z$. Let $x\in B(x_0,\eta)$ with
+$|x-w|>1$. Then $|z_m-x|<1$, while the points of $Q_m$ close to $w$ are at distance more than $1$ from $x$; as $Q_m$ is
+connected, it contains a point at distance exactly $1$ from $x$. So every point of $U$ in the region
+$\{x\in B(x_0,\eta):|x-w|>1\}$ is adjacent to points of three regions solid in three different colours, and by the
+translation argument it has the fourth colour, that of the region whose tangent cone lies in $H_-$. If
+$|x-w|<1$, then $|z'_m-x|>1$, the points near $w$ are at distance less than $1$ from $x$, and the same argument gives
+the colour of the region whose cone lies in $H_+$.
+\end{proof}
+
+So a single crossing point of two strong circles fixes the colours in thin bands on both sides of its own unit
+circle, along the whole visible arc and away from four directions.
+
+\subsection{Strong unit triangles}\label{ex:sec:triangles}
+Let $T=\{p_1,p_2,p_3\}$ be a unit equilateral triangle, labelled counterclockwise, with centroid $g$. Then
+$p_i=g+\rho e_i$, where $\rho=1/\sqrt3$ and $e_1,e_2,e_3$ are unit vectors at $120^\circ$ to each other. We write
+$C_i=C_{p_i}$ and always let $\{i,j,k\}=\{1,2,3\}$. The vertex $p_i$ lies on $C_j$ and $C_k$, and near $p_i$ these
+circles cut out four regions: $I_i$, inside both; $O_i$, outside both; and, for $j\ne i$, $Q_i^j$, inside $C_j$ only.
+In the three-circle colouring of $T$ (defined as in the introduction, with $T$ in place of the centred triangle) these
+regions get the colours $0$, $i$ and $k$.
+
+\begin{lemma}\label{ex:lem:forced}
+Let $T\subseteq D_R$ be a unit equilateral triangle of strong points. There is a bijection $\pi$ from $\{0,1,2,3\}$
+onto the set of colours with the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item For all $i$ and $j\ne i$, the regions $I_i$, $O_i$ and $Q_i^j$ at $p_i$ are solid in the colours $\pi(0)$,
+$\pi(i)$ and $\pi(k)$.
+\item Let $u$ be a unit vector at an angle less than $30^\circ$ to $e_i$, and let $x_0$ be $p_j+u$ or $p_k+u$, with
+$x_0\in D_R$. Then for all small $\tau>0$ the point $x_0+\tau u$ is locally solid of colour $\pi(i)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Rotate so that $e_1=v(90^\circ)$, $e_2=v(210^\circ)$ and $e_3=v(330^\circ)$. Then
+\[
+ p_1-p_3=v(120^\circ),\qquad p_2-p_3=v(180^\circ),\qquad p_1-p_2=v(60^\circ).
+\]
+A point $p_3+\eps v(\theta)$ with small $\eps>0$ lies inside $C_1$ when $\cos(\theta-120^\circ)>0$ and inside $C_2$
+when $\cos(\theta-180^\circ)>0$. So, as sets of directions $\theta$, the tangent cones at $p_3$ are $(90^\circ,210^\circ)$
+for $I_3$, $(30^\circ,90^\circ)$ for $Q_3^1$, $(210^\circ,270^\circ)$ for $Q_3^2$ and $(270^\circ,390^\circ)$ for
+$O_3$. Likewise the tangent cones at $p_2$ are $(-30^\circ,90^\circ)$ for $I_2$, $(90^\circ,150^\circ)$ for $Q_2^1$,
+$(150^\circ,270^\circ)$ for $O_2$ and $(270^\circ,330^\circ)$ for $Q_2^3$.
+
+(a) Apply Lemma~\ref{ex:lem:band} at $w=p_3$, where $C_1$ and $C_2$ cross, with $u=v(120^\circ-s)$ for a small $s\ne0$.
+Then $x_0=p_3+u$ lies on $C_3$ close to $p_1$, and $u$ is parallel to neither $p_3-p_1$ nor $p_3-p_2$. The half-plane
+$H_-$ consists of the directions in $(210^\circ-s,390^\circ-s)$. For $s>0$ it contains the cone of $Q_3^2$, and $H_+$
+contains that of $Q_3^1$; for $s<0$, $H_-$ contains the cone of $O_3$ and $H_+$ that of $I_3$. Also
+$|x_0-p_2|^2=2+2\cos(120^\circ-s)$, so $x_0$ lies outside $C_2$ for $s>0$ and inside $C_2$ for $s<0$. For small $|s|$
+the point $x_0$ lies well inside the neighbourhood of $p_1$ in which the four regions at $p_1$ are solid
+(Lemma~\ref{ex:lem:crossing}). So a point $x$ within $\eta$ of $x_0$, close enough to $x_0$ to lie on the same side of
+$C_2$, lies in one of the regions at $p_1$, outside or inside $C_3$ as we choose. Comparing colours we find that
+\[
+ O_1\sim Q_3^2,\qquad Q_1^3\sim Q_3^1,\qquad I_1\sim I_3,\qquad Q_1^2\sim O_3,
+\]
+where $\sim$ means equal colour. The rotation by $120^\circ$ about $g$ permutes the vertices cyclically, so the same
+argument at $p_1$ and at $p_2$ gives these relations with all indices increased by $1$ and by $2$ modulo $3$.
+Together they show that the regions $I_1,I_2,I_3$ have one colour, which we call $\pi(0)$, and that for each $i$ the
+regions $O_i$, $Q_j^k$ and $Q_k^j$ have one colour, which we call $\pi(i)$. The four regions at a vertex have four
+different colours, so $\pi$ is a bijection, and (a) follows.
+
+(b) By the rotation we may take $i=1$, so $u=v(\theta)$ with $60^\circ<\theta<120^\circ$. If $x_0=p_3+u$, apply
+Lemma~\ref{ex:lem:band} at $p_3$: $u$ is parallel to neither $p_3-p_1=v(300^\circ)$ nor $p_3-p_2=v(0^\circ)$, and
+$H_-$, the directions in $(\theta+90^\circ,\theta+270^\circ)$, contains the cone $(210^\circ,270^\circ)$ of $Q_3^2$,
+which has colour $\pi(1)$. If $x_0=p_2+u$, apply it at $p_2$: $u$ is parallel to neither $p_2-p_3=v(180^\circ)$ nor
+$p_2-p_1=v(240^\circ)$, and $H_-$ contains the cone $(270^\circ,330^\circ)$ of $Q_2^3$, of colour $\pi(1)$. In both
+cases $x_0+\tau u$ is at distance $1+\tau$ from the vertex, and the claim follows.
+\end{proof}
+
+For each $i$ put $a_i=g\cdot e_i$ and $b_i=g\cdot e_i^\perp$, where $e^\perp$ is $e$ rotated by $90^\circ$, and, if
+$|b_i|<\frac12$,
+\[
+ t_i=a_i-\frac\rho2+\sqrt{1-b_i^2},\qquad W_i(T)=\sqrt{\tfrac14+t_i^2}.
+\]
+
+\begin{lemma}[triangle lemma]\label{ex:lem:triangle}
+If $T\subseteq D_R$ is a unit equilateral triangle of strong points, then $R\le W_i(T)$ for every $i$ with
+$|b_i|<\frac12$.
+\end{lemma}
+
+\begin{proof}
+Let $|b_i|<\frac12$ and $u=\sqrt{1-b_i^2}\,e_i-b_ie_i^\perp$, a unit vector at the angle $\arcsin|b_i|<30^\circ$ to
+$e_i$. Let $x=p_k+u$ and $y=p_j+u$, so that $|x-y|=|p_k-p_j|=1$. As $e_1+e_2+e_3=0$, the midpoint of $x$ and $y$ is
+$g-\frac\rho2e_i+u=t_ie_i$, which is perpendicular to $x-y=\rho(e_k-e_j)$. So $|x|=|y|=W_i(T)$. If $W_i(T)<R$, then
+by Lemma~\ref{ex:lem:forced}(b) the points $x+\tau u$ and $y+\tau u$, for small $\tau>0$, are at distance $1$ and locally
+solid of the same colour $\pi(i)$, against the translation argument.
+\end{proof}
+
+\begin{remark}\label{ex:rem:RII}
+Lemma~\ref{ex:lem:band} gives the colour just inside and just outside each circle $C_i$ at every point of $D_R$ outside
+four directions about each vertex. Let $\Rii(T)$ be the infimum of $\max(|x|,|y|)$ over the pairs of such points at
+distance $1$ that get the same colour and whose sides can be entered by one common small translation; the proof of
+Lemma~\ref{ex:lem:triangle} gives $R\le\Rii(T)\le W_i(T)$ for every $i$ with $|b_i|<\frac12$. Four unit vectors with sum $0$ form two opposite pairs.
+Applied to $x-p_k$, $y-x$, $p_j-y$ and $p_k-p_j$, this shows that a unit pair $x\in C_k$, $y\in C_j$ is a translate,
+$y=x+p_j-p_k$, unless one of the points is a vertex. This reduces $\Rii(T)$ to finitely many one-parameter
+minimisations, and with it we certified in interval arithmetic that $\Rii(T)=\min_iW_i(T)$ up to $10^{-9}$ for the
+centred triangle and for the triangles with $g=(0,0.1)$, $(0.3,-0.1)$, $(-0.42,0.04)$ and $(0.2,0.2)$ in the
+orientation above. For the centred
+triangle, $\Rii=\min_iW_i=\Rs$ also follows from Proposition~\ref{ex:prop:threecircle}: the proofs of
+Lemmas~\ref{ex:lem:band}, \ref{ex:lem:forced} and~\ref{ex:lem:triangle} use only the four solid regions at each vertex, which
+the three-circle colouring has, so a forced monochromatic unit pair in $D_{\Rs}$ would be a monochromatic unit pair of
+that colouring.
+\end{remark}
+
+\subsection{Pairs of points near the rim}\label{ex:sec:pairs}
+
+\begin{lemma}\label{ex:lem:nested}
+Let $x\ne y$ be points of $\bar Z_R$ with $C_x\cap C_y\cap D_R=\emptyset$. Then the angle between $x$ and $y$ at the
+origin is at most $\gamma(r_+,R)-c(R)<30^\circ$, and for $0<r<R$ one of the arcs $B(x,1)\cap\Sigma_r$ and
+$B(y,1)\cap\Sigma_r$ contains the other.
+\end{lemma}
+
+\begin{proof}
+For $s=|x|\in[r_+,R]$ we have $s+R>1$, so $\Gamma_x=C_x\cap D_R$ is an open arc whose two ends lie on $\partial D_R$,
+and $N_x=\partial D_R\cap B(x,1)$ is the open arc of $\partial D_R$ of half-width $\gamma(s,R)$ centred at
+$R\,v(\arg x)$. The half-width is less than $90^\circ$, as $r_+^2+R^2-1=r_+(2r_+-1)>0$, and by the monotonicity
+of $\gamma$ in its first argument it decreases strictly from $\gamma(r_+,R)$ to $\gamma(R,R)=c(R)>60^\circ$ as $s$
+runs over $[r_+,R]$. Let $\Omega_x=D_R\cap B(x,1)$; it is convex and contains $0$. The arc $\Gamma_y$ is connected
+and misses $C_x$, so it lies in $\Omega_x$ or misses $\bar B(x,1)$, and likewise with $x$ and $y$ exchanged.
+
+Suppose $\Gamma_y$ misses $\bar B(x,1)$. The set $\Omega_y$ is open and closed in $D_R\setminus\Gamma_y$, and
+$\Omega_x$ is a connected subset of $D_R\setminus\Gamma_y$ that meets $\Omega_y$ at $0$, so $\Omega_x\subseteq
+\Omega_y$. Hence $B(x,1)\cap\Sigma_r\subseteq B(y,1)\cap\Sigma_r$ for $r<R$, and $N_x\subseteq\bar\Omega_x\cap
+\partial D_R\subseteq\bar N_y$. So the angle between $x$ and $y$ is at most $\gamma(|y|,R)-\gamma(|x|,R)\le
+\gamma(r_+,R)-c(R)$. If $\Gamma_x$ misses $\bar B(y,1)$, exchange $x$ and $y$. Otherwise $\Gamma_y\subseteq\Omega_x$
+and $\Gamma_x\subseteq\Omega_y$, so the ends of $\Gamma_y$, which are the ends of $\bar N_y$, lie in $\bar N_x$, and
+the ends of $\bar N_x$ lie in $\bar N_y$. An arc shorter than a half-circle whose ends lie in another such arc is
+contained in it, so $\bar N_x=\bar N_y$. Then
+$\arg x=\arg y$ and $\gamma(|x|,R)=\gamma(|y|,R)$, so $x=y$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:crosspair}
+Let $x,y\in\bar Z_R$ and $w\in C_x\cap C_y\cap D_R$, and suppose that the two points at distance $1$ from both $x$
+and $w$ lie outside $D_R$. Then $|x-y|\le1$, and the angle between $x$ and $y$ at the origin is at most $c(r_+)$.
+\end{lemma}
+
+\begin{proof}
+As $|w-x|=1$ and $|x|<1$, we have $w\ne0$. The set $C_w\cap\bar D_R$ is a closed arc of length $\lambda(|w|)<180^\circ$
+whose relative interior is $C_w\cap D_R$, and it contains $x$ and $y$. If the angle $xwy$ exceeded $60^\circ$, the
+point of $C_w$ at $60^\circ$ from $x$ towards $y$ would be an interior point of this arc, so it would lie in $D_R$ at
+distance $1$ from $x$ and $w$. So the angle $xwy$ is at most $60^\circ$, and $|x-y|\le1$. If $\theta$ is the angle
+between $x$ and $y$ at the origin, then $1\ge|x-y|^2\ge2|x||y|(1-\cos\theta)\ge4r_+^2\sin^2(\theta/2)$, so
+$\theta\le c(r_+)$.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:arcs}
+Let $M$ be a nonempty set of nonzero points, any two of which make an angle at most $\alpha<120^\circ$ at the origin.
+Then the arguments of the points of $M$ lie in an arc of length at most $\alpha$.
+\end{lemma}
+
+\begin{proof}
+Fix $a\in M$ and choose the arguments of all points of $M$ in $[\arg a-\alpha,\arg a+\alpha]$. If two of them
+satisfied $\theta'-\theta>\alpha$, then, as their circular distance is at most $\alpha$, we would have
+$\theta'-\theta\ge360^\circ-\alpha>2\alpha$, which is impossible. So any two of the chosen arguments differ by at most
+$\alpha$.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:central}
+Let $R>\Rs$, let $x\in\bar Z_R$ and $w\in C_x\cap D_R$, and suppose that the two points at distance $1$ from both $x$
+and $w$ lie outside $D_R$. Then $|w|<r_+$.
+\end{lemma}
+
+\begin{proof}
+Let $s=|x|$ and let $\varphi$ be the angle between $w-x$ and $-x$. The visible arc about $x$ consists of the points
+$x+e$ with $e$ at an angle less than $L=\lambda(s)/2$ to $-x$; it contains $w$, and it misses the two rotations of $w$
+about $x$ by $\pm60^\circ$, which are the points in question. So $|\varphi|<L\le60^\circ$ and $|\varphi|\le
+60^\circ-L$. On $[r_+,R]$ the function $\cos L=(s^2+1-R^2)/(2s)$ increases, as its derivative is
+$(s^2-1+R^2)/(2s^2)$ and $s^2\ge r_+^2>r_+r_-=1-R^2$. So $60^\circ-L$ is at most its value at $s=R$, which is
+$\arcsin(1/(2R))-30^\circ<\arcsin(1/(2\Rs))-30^\circ<5.11^\circ$. Hence
+$|w|^2=s^2+1-2s\cos\varphi\le s^2+1-2s\cos5.11^\circ$, a convex function of $s$, whose values at $s=r_+$ and $s=R$
+are $r_-^2+2r_+(1-\cos5.11^\circ)$ and $(1-R)^2+2R(1-\cos5.11^\circ)$. Both are less than $r_+^2$, because
+$2(1-\cos5.11^\circ)<0.008$, $1-R<r_-$, and $r_+^2-r_-^2=\sqrt{4R^2-3}>\frac2{\sqrt3}-1>0.15$.
+\end{proof}
+
+\section{Proof of the main theorems}\label{ex:sec:main}
+
+\subsection{Two inequalities}\label{ex:sec:ineq}
+For a unit equilateral triangle $T$ define $a_i$, $b_i$, $t_i$ and $W_i(T)$ as in Section~\ref{ex:sec:triangles}, let
+$c_0=1-\frac\rho2$ and $\kappa_*=c_0/(2\Rs)=0.40905524\ldots$, and for $0\le s\le\rho$ put
+\[
+ F(s)=\sqrt{\tfrac14+\Bigl(\sqrt{1-\tfrac34s^2}-\tfrac{\rho+s}2\Bigr)^2}.
+\]
+
+\begin{proposition}[inequality N4]\label{ex:prop:N4}
+Let $T$ be a unit equilateral triangle whose centroid $g$ satisfies $|g|<1/\sqrt3$, and let $i$ be an index with
+$a_i=\min_ja_j$. Then $|b_i|<\frac12$ and $W_i(T)\le F(|g|)\le\Rs$, and $W_i(T)=\Rs$ only if $g=0$. Moreover
+\[
+ F(s)<\Rs-\kappa_*s-\tfrac1{10}s^2\qquad\text{for }0<s<1/\sqrt3,
+\]
+and this fails for small $s$ if $\kappa_*$ is replaced by a larger constant.
+\end{proposition}
+
+The proof is in Section~\ref{ex:sec:N4}. The second inequality is the following. For $\Rs<R<1$ and $1-R\le t\le r_-$
+let $L(t)\in[0^\circ,60^\circ]$ be given by
+\[
+ \cos L(t)=\frac{t^2+1-R^2}{2t},
+\]
+so that $2L(t)$ is the length of the visible arc about a point of norm $t$. As $t$ increases from $1-R$ to $r_-$,
+$\cos L(t)$ decreases from $1$ to $(r_-+r_+)/2=\frac12$. Put $\varphi_{\max}(t)=\min(L(t),60^\circ-L(t))$, and for
+$0\le\varphi\le\varphi_{\max}(t)$ let
+\[
+ P(t,\varphi)=(\cos\varphi-t,\ \sin\varphi),
+\]
+the point at angle $\varphi$ on the unit circle about $(-t,0)$. Then $r_+\le1-t\le|P|\le R$ and
+$0^\circ\le\arg P<90^\circ$, so we may put
+\[
+ G(R)=\max\bigl\{\arg P(t,\varphi)+\gamma\bigl(|P(t,\varphi)|,r_+\bigr):\ 1-R\le t\le r_-,\ 0\le\varphi\le
+ \varphi_{\max}(t)\bigr\}.
+\]
+The inequality is
+\begin{equation}\label{ex:eq:dagger}\tag{$\dagger^*$}
+ c(r_+)+2G(R)<360^\circ.
+\end{equation}
+The two corners of the domain give lower bounds for $G(R)$. At $(t,\varphi)=(r_-,0^\circ)$ we have $P=(r_+,0)$ and
+the value $\gamma(r_+,r_+)=c(r_+)$. Let $t_c$ be the point with $L(t_c)=30^\circ$. Then $P(t_c,\pm30^\circ)$ are two
+points of $\partial D_R$ at distance $1$, so $P(t_c,30^\circ)$ has norm $R$ and argument $c(R)/2$. So \Dag{} at $R$
+implies
+\[
+ F_1(R)=360^\circ-3c(r_+)>0\qquad\text{and}\qquad F_2(R)=360^\circ-c(r_+)-c(R)-2\gamma(R,r_+)>0.
+\]
+Both vanish at $R=\Rs$. For $F_1$ this is $c(1/\sqrt3)=120^\circ$. For $F_2$ it is the identity
+$\gamma(\Rs,1/\sqrt3)=120^\circ-c(\Rs)/2$; taking cosines and using $\sin(c(\Rs)/2)=1/(2\Rs)$, it reduces to
+$\sqrt{4\Rs^2-1}=2-1/\sqrt3$, and both sides are positive with square $\frac{13}3-\frac4{\sqrt3}$. Since $c$ decreases
+and $\gamma$ decreases in both arguments, $F_1$ and $F_2$ increase with $R$; their derivatives at $\Rs$ are
+$11592.8\ldots$ and $5432.5\ldots$ degrees per unit of $R$. So \Dag{} is tight at both corners as $R\downarrow\Rs$.
+
+\begin{proposition}[inequality \Dag]\label{ex:prop:dagger}
+For every $R$ with $\Rs<R\le\Rs+10^{-3}$ we have $360^\circ-c(r_+)-2G(R)=\min(F_1(R),F_2(R))>0$; in particular
+\eqref{ex:eq:dagger} holds.
+\end{proposition}
+
+The proof is a computation in interval arithmetic, described in Section~\ref{ex:sec:daggercert}.
+
+\subsection{Strong points avoid the annulus}
+
+\begin{proposition}\label{ex:prop:annulus}
+Let $\Rs<R<1$, and let $U_1,\dots,U_4$ be as in Section~\ref{ex:sec:geometry}. Then $D_R$ contains no unit equilateral
+triangle of strong points, and no strong point lies in $A_R$. If two strong points $a$ and $b$ are at distance $1$,
+then both points at distance $1$ from $a$ and $b$ lie outside $D_R$.
+\end{proposition}
+
+\begin{proof}
+Let $T\subseteq D_R$ be a unit equilateral triangle with centroid $g$. Some $e_k$ makes an angle at most $60^\circ$
+with $g$, so $|p_k|^2\ge|g|^2+\rho|g|+\frac13$, and as $|p_k|<1$ we get $|g|<\rho$. If the vertices of $T$ were
+strong, Lemma~\ref{ex:lem:triangle} and Proposition~\ref{ex:prop:N4} would give $R\le W_i(T)\le\Rs$ for the index $i$ of
+Proposition~\ref{ex:prop:N4}, a contradiction.
+
+Let $p\in A_R$ be strong. Every ball $B(p,1/n)$ meets several colours, so for large $n$
+Lemmas~\ref{ex:lem:continuum}, \ref{ex:lem:circle} and~\ref{ex:lem:strong} give a nondegenerate arc in $B(p,1/n)\subseteq A_R$
+of the unit circle about a strong point $q_n$, and $\bigl||q_n-p|-1\bigr|<1/n$. A subsequence of $(q_n)$ converges
+to a point $y$ with $|y|\le R$ and $|y-p|=1$, and by Lemma~\ref{ex:lem:crossing} $|q_n-p|=1$ for large $n$. So $p$ has
+a strong unit neighbour $q$. The visible arc about $p$ contains $q$ and is longer than $120^\circ$, so one of the
+rotations of $q$ about $p$ by $\pm60^\circ$ lies in $D_R$. It lies on $C_p$ and $C_q$, so it is strong by
+Lemma~\ref{ex:lem:crossing}, and with $p$ and $q$ it forms a unit equilateral triangle of strong points in $D_R$, which
+we have excluded. Likewise, a point of $D_R$ at distance $1$ from $a$ and $b$ would be strong and would form such a
+triangle with $a$ and $b$.
+\end{proof}
+
+\subsection{Strong points near the rim}
+
+\begin{proposition}\label{ex:prop:rim}
+Let $\Rs<R<1$, let $U_1,\dots,U_4$ be as in Section~\ref{ex:sec:geometry}, and let $\Sg$ be as in
+Lemma~\ref{ex:lem:offJ}. Then $\Sg\subseteq Z_R$, and its closure $\bar\Sg$ is a compact subset of $\bar Z_R$ with the
+following properties.
+\begin{enumerate}[label=(\alph*)]
+\item If $x\ne y$ are points of $\bar\Sg$ and $w\in C_x\cap C_y\cap D_R$, then $|w|\le r_-$, and the two points at
+distance $1$ from both $x$ and $w$ lie outside $D_R$.
+\item The arguments of the points of $\bar\Sg$ lie in an arc of length at most $c(r_+)<120^\circ$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{ex:prop:annulus}, $\Sg\subseteq Z_R$. Let $x\ne y$ be points of $\Sg$ and
+$w\in C_x\cap C_y\cap D_R$. By Lemma~\ref{ex:lem:crossing} $w$ is strong, so $w\notin A_R$, and by
+Proposition~\ref{ex:prop:annulus}, applied to the strong points $x$ and $w$, the two points at distance $1$ from $x$ and
+$w$ lie outside $D_R$. These two properties pass to limits. If $x_n\to x$ and $y_n\to y\ne x$, then $C_x$ and $C_y$
+cross at $w$, as $|x-y|<2$, so for large $n$ the circles $C_{x_n}$ and $C_{y_n}$ meet at points $w_n\in D_R$ with
+$w_n\to w$; the points at distance $1$ from $x_n$ and $w_n$ converge to those at distance $1$ from $x$ and $w$; and
+the complement of $A_R$ is closed. So the two properties hold for $x\ne y$ in $\bar\Sg$, and Lemma~\ref{ex:lem:central}
+gives $|w|<r_+$, so $|w|\le r_-$. This proves (a).
+
+For (b), let $x\ne y$ be points of $\bar\Sg$. If $C_x\cap C_y\cap D_R=\emptyset$, Lemma~\ref{ex:lem:nested} shows that
+$x$ and $y$ make an angle less than $30^\circ$ at the origin, and $30^\circ<c(1)<c(r_+)$. Otherwise (a) and
+Lemma~\ref{ex:lem:crosspair} show that the angle is at most $c(r_+)$. By~\eqref{ex:eq:Rstar} $c(r_+)<120^\circ$, and
+Lemma~\ref{ex:lem:arcs} gives (b).
+\end{proof}
+
+\begin{proposition}\label{ex:prop:far}
+Let $\Rs<R<1$, and suppose that $r_+>1/\sqrt2$ or that \eqref{ex:eq:dagger} holds at $R$. Then $D_R$ contains no four
+pairwise disjoint open unit-distance-free sets with dense union.
+\end{proposition}
+
+\begin{proof}
+Suppose $U_1,\dots,U_4$ are such sets, and let $\Sg$ and $\Jc$ be as in Lemma~\ref{ex:lem:offJ}; $\Sg$ is not empty.
+Let $1/\sqrt3<r<r_+$. A point of $\Jc\cap\Sigma_r$ is a limit of points of $C_{p_n}\cap A_R$ with $p_n\in\Sg$; passing
+to a subsequence with $p_n\to p\in\bar\Sg$, it is a cut of $p$ on $\Sigma_r$. So, by Lemma~\ref{ex:lem:offJ}, every open
+arc of $\Sigma_r$ that contains no cut of a point of $\bar\Sg$ has length at most $c(r)$. By
+Proposition~\ref{ex:prop:rim}(b) we can choose the arguments of the points of $\bar\Sg$ in an interval $I$ of length at
+most $c(r_+)$. For $p\in\bar\Sg$ we have $|p|\ge r_+>r$, so~\eqref{ex:eq:gamma-c} gives $\gamma(|p|,r)\le c(r)<120^\circ$.
+Let $a\in\bar\Sg$ maximise $\arg p+\gamma(|p|,r)$ and $b\in\bar\Sg$ minimise $\arg p-\gamma(|p|,r)$, with arguments in
+$I$. All cuts lie in the interval from $\arg b-\gamma(|b|,r)$ to $\arg a+\gamma(|a|,r)$, which is shorter than
+$360^\circ$, and the complementary open arc of $\Sigma_r$ contains no cut. So its length
+\[
+ \ell=360^\circ-\bigl(\arg a+\gamma(|a|,r)\bigr)+\bigl(\arg b-\gamma(|b|,r)\bigr)
+\]
+satisfies $\ell\le c(r)$.
+
+Suppose first that $r_+>1/\sqrt2$. Then $\ell\ge360^\circ-c(r_+)-2c(r)$, so $c(r_+)+3c(r)\ge360^\circ$ for every
+$r\in(1/\sqrt3,r_+)$. Letting $r\to r_+$ gives $c(r_+)\ge90^\circ$, that is, $r_+\le1/\sqrt2$, a contradiction.
+
+Now suppose that \eqref{ex:eq:dagger} holds at $R$. If $a=b$ or $C_a\cap C_b\cap D_R=\emptyset$, then by
+Lemma~\ref{ex:lem:nested} one of the arcs $B(a,1)\cap\Sigma_r$ and $B(b,1)\cap\Sigma_r$ contains the other, so
+$360^\circ-\ell\le2c(r)$ and $3c(r)\ge360^\circ$, which is false as $r>1/\sqrt3$. Otherwise let
+$w\in C_a\cap C_b\cap D_R$. By Proposition~\ref{ex:prop:rim}(a), $t=|w|\le r_-$, and $t\ge1-R$ as $|w-a|=1$. Rotate so
+that $w=(-t,0)$, and write $a=w+v(\alpha)$ and $b=w+v(\beta)$ with $|\alpha|,|\beta|\le180^\circ$. As $a$ lies in
+$\bar D_R$, $|\alpha|\le L(t)\le60^\circ$; as the points $w+v(\alpha\pm60^\circ)$, which are at distance $1$ from
+$a$ and $w$, lie outside $D_R$, also $|\alpha\pm60^\circ|\ge L(t)$, so $|\alpha|\le60^\circ-L(t)$. Hence
+$|\alpha|\le\varphi_{\max}(t)$, and likewise $|\beta|\le\varphi_{\max}(t)$. The arguments of $a$ and $b$ in this frame
+lie in $(-90^\circ,90^\circ)$, so they differ by less than $180^\circ$, as do their representatives in $I$; so after
+shifting $I$ by a multiple of $360^\circ$ these are the representatives in $I$. The reflection in the horizontal axis maps $w+v(\varphi)$ to $w+v(-\varphi)$
+and changes the sign of its argument, which is nonnegative for $\varphi\ge0$. So, if $G(R;r)$ denotes $G(R)$ with
+$\gamma(\cdot,r)$ in place of $\gamma(\cdot,r_+)$, then
+\[
+ \arg a+\gamma(|a|,r)\le G(R;r)\qquad\text{and}\qquad\arg b-\gamma(|b|,r)\ge-G(R;r),
+\]
+and $\ell\ge360^\circ-2G(R;r)$. Hence $c(r)+2G(R;r)\ge360^\circ$ for every $r\in(1/\sqrt3,r_+)$. As $G(R;r)$ is the
+maximum over a fixed compact set of a function that is continuous in all variables, it is continuous in $r$, and
+letting $r\to r_+$ gives $c(r_+)+2G(R)\ge360^\circ$, against~\eqref{ex:eq:dagger}.
+\end{proof}
+
+\subsection{Proofs of the theorems}
+
+\begin{proof}[Proof of Theorem~\ref{ex:thm:topo}]
+If $D_R$ contained such sets, so would $D_{R'}$ for every $R'<R$, by intersecting them with $D_{R'}$. Choose
+$R'\in(\Rs,\min(R,\Rs+10^{-3}))$. By Proposition~\ref{ex:prop:dagger}, \eqref{ex:eq:dagger} holds at $R'$, and
+Proposition~\ref{ex:prop:far} at $R'$ gives a contradiction.
+\end{proof}
+
+\begin{remark}\label{ex:rem:hand}
+Let $\Rh=\sqrt{3/2-1/\sqrt2}=0.89044\ldots$. For $\Rh<R<1$ we have $r_+>1/\sqrt2$, so Proposition~\ref{ex:prop:far}
+applies without Proposition~\ref{ex:prop:dagger}, and Proposition~\ref{ex:prop:annulus} uses only the bound
+$W_i(T)\le F(|g|)\le\Rs$ of Proposition~\ref{ex:prop:N4}, whose proof needs no numerical value. So
+Theorem~\ref{ex:thm:topo} for $R>\Rh$, by Proposition~\ref{ex:prop:far} at some $R'\in(\Rh,\min(R,1))$, and with
+Theorem~R the bound $r_5\le\Rh$, have proofs that use no computer; Lemma~\ref{ex:lem:central} is not needed either,
+as Proposition~\ref{ex:prop:rim}(b) uses only the second property in~(a). The
+computations are needed only for $\Rs<R\le\Rh$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{ex:cor:closed}]
+If relatively closed unit-distance-free sets $M_1,\dots,M_4\subseteq D_R$ cover $D_R$, then by Baire the union of
+their interiors is dense in $D_R$, and $U_i=\inter M_i\setminus\bigcup_{j<i}\overline{\inter M_j}$ are disjoint open
+unit-distance-free sets with dense union, as at the end of the proof of Proposition~\ref{ex:prop:open}. This contradicts
+Theorem~\ref{ex:thm:topo}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ex:thm:char}]
+If (i) holds, the vertices of the graph lie in a closed disk of radius $\max|x|<R$, so $r_5<R$. Conversely, if
+$R>r_5$, some finite unit-distance graph that is not 4-colourable lies in a disk of radius less than $R$, and after a
+translation in $D_R$. So (i) holds exactly when $R>r_5$.
+
+If $U_1,\dots,U_4$ are as in (ii) and $S\subseteq D_R$ is finite, a small translation $t$ moves $S$ into
+$\bigcup_iU_i$, and giving $s\in S$ the index $i$ with $s+t\in U_i$ is a proper 4-colouring. So (i) implies (ii).
+Proposition~\ref{ex:prop:open} shows that (ii) implies (iii). Now assume Theorem~R and (iii). By
+Proposition~\ref{ex:prop:transfer}, the countable graph on $\Alg\cap D_R$ is not 4-colourable, and by the de~Bruijn--Erd\H{o}s
+theorem~\cite{dbe} (or K\"onig's lemma applied to an enumeration) some finite subset of it is not 4-colourable. So
+(iii) implies (i). Hence $D_R$ has a weak measurable 4-colouring exactly when $R\le r_5$, which is the formula for
+$r_5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ex:thm:main} and Corollary~\ref{ex:cor:closed-disk}]
+Assume Theorem~R and let $R>\Rs$. Theorem~\ref{ex:thm:topo} gives (ii) of Theorem~\ref{ex:thm:char}, hence (iii), and the
+proof of Theorem~\ref{ex:thm:char} gives a finite subset of $\Alg\cap D_R$ whose unit-distance graph is not
+4-colourable. This is the second sentence of Corollary~\ref{ex:cor:closed-disk}, and it gives $r_5\le\Rs$.
+Proposition~\ref{ex:prop:threecircle} gives $r_5\ge\Rs$ and the first sentence of Corollary~\ref{ex:cor:closed-disk}.
+\end{proof}
+
+\subsection{Proof and certification of Proposition~\ref{ex:prop:N4}}\label{ex:sec:N4}
+
+\begin{proof}[Proof of Proposition~\ref{ex:prop:N4}]
+Let $s=|g|<\rho$. The vectors $e_j$ are at $120^\circ$ to each other, so $a_i=\min_ja_j\in[-s,-s/2]$ and
+$b_i^2=s^2-a_i^2\le\frac34s^2<\frac14$. The function $\tau(a)=a-\frac\rho2+\sqrt{1-s^2+a^2}$ has
+$\tau'(a)=1+a/\sqrt{1-s^2+a^2}\ge0$, as $s<1$, and $t_i=\tau(a_i)$. So
+\[
+ 0<c_0-s=\tau(-s)\le t_i\le\tau(-s/2)=\sqrt{1-\tfrac34s^2}-\tfrac{\rho+s}2,
+\]
+where $c_0-s>c_0-\rho=1-\frac{\sqrt3}2>0$. Hence $W_i(T)\le F(s)$. As $\sqrt{1-\frac34s^2}\le1$, we get
+$F(s)^2\le\frac14+(c_0-\frac s2)^2\le\frac14+c_0^2$, and $\frac14+c_0^2=\frac43-\rho=\Rs^2$. So $F(s)\le\Rs$, with
+equality only for $s=0$, and for $g=0$ we have $t_i=c_0$ and $W_i(T)=\Rs$.
+
+For the sharper bound, use $\sqrt{1-\frac34s^2}\le1-\frac38s^2$, so that
+$0<\sqrt{1-\frac34s^2}-\frac{\rho+s}2\le c_0-\frac s2-\frac38s^2$, and put $q(s)=\Rs-\kappa_*s-\frac1{10}s^2$.
+Expanding, the terms of order $0$ and $1$ cancel, as $\frac14+c_0^2=\Rs^2$ and $2\Rs\kappa_*=c_0$, and
+\[
+ \tfrac14+\bigl(c_0-\tfrac s2-\tfrac38s^2\bigr)^2-q(s)^2=s^2\,(A_0+A_1s+A_2s^2)
+\]
+with $A_0=\frac14-\frac34c_0-\kappa_*^2+\frac15\Rs=-0.27692\ldots$, $A_1=\frac38-\frac15\kappa_*=0.29318\ldots$ and
+$A_2=\frac9{64}-\frac1{100}=0.130625$. The quadratic $A_0+A_1s+A_2s^2$ is convex, negative at $s=0$, and equal to
+$-0.06411\ldots$ at $s=\rho$, so it is negative on $[0,\rho]$. Also $q$ decreases and $q(\rho)=0.59997\ldots>0$.
+Hence $F(s)<q(s)$ for $0<s<\rho$. Finally, if $g=s\,e_k$, then $a_i=a_j=-s/2$, so $W_i(T)=W_j(T)=F(s)$, and
+$F(s)=\Rs-\kappa_*s+O(s^2)$, as $F(s)^2=\Rs^2-c_0s+O(s^2)$. So $\kappa_*$ cannot be increased.
+\end{proof}
+
+The proof above is complete as it stands: its only numerical inputs are the signs of $A_0$, $A_2$,
+$A_0+A_1\rho+A_2\rho^2$ and $q(\rho)$, which the decimals shown settle. We also certified these signs and the
+identities $\frac14+c_0^2=\Rs^2$ and $c_0-\rho=1-\frac{\sqrt3}2$ by computer, the identities in exact arithmetic in
+$\Q(\sqrt3)$ and the signs in interval arithmetic. The interval arithmetic is exact integer fixed-point arithmetic
+with outward rounding: every quantity is enclosed in an interval whose endpoints are integer multiples of $2^{-64}$,
+stored as integers; every operation rounds the lower endpoint down and the upper endpoint up; and square roots, $\pi$
+and the inverse trigonometric functions are enclosed with proven error bounds (for the arctangent, by exact
+half-angle reductions and an alternating Taylor series whose remainder is bounded by the first omitted term). The
+library passed $54{,}238$ containment tests against $60$-digit arithmetic. Floating-point numbers never enter a
+certified quantity; they are used only to make choices, such as which witness to try first, and to print results.
+
+As an independent check, which uses neither the one-variable reduction nor any symmetry, we certified that for every
+$g$ with $|g|\le0.52$, in a fixed orientation, one of the three indices $i$ has $|b_i|<\frac12$ and
+$W_i(T)\le\Rs-0.40|g|$. For $|g|\le0.03$ this follows from Taylor's theorem: in the coordinates $(a_i,b_i)$ the
+function $W_i$ has value $\Rs$ and gradient $(2\kappa_*,0)$ at $0$, exactly, and on $|a_i|,|b_i|\le0.03$ the largest
+eigenvalue of its Hessian is at most $0.427179$; with $a_i\le-|g|/2$ this gives $W_i\le\Rs-\kappa_*|g|+0.214|g|^2$.
+For $0.03\le|g|\le0.52$ we used $1738$ dyadic boxes, with sides down to $2^{-11}$, on each of which one index is
+certified valid and $W_i$ is certified below the bound; together with the boxes that lie outside this annulus they
+tile the square $[-\frac{17}{32},\frac{17}{32}]^2$ exactly. The same program certified the sharp bound
+$W_i\le\Rs-\kappa_*|g|-\frac1{10}|g|^2$ on $0.005\le|g|\le0.52$ with $14{,}936$ boxes. As negative controls, both certifiers were run on false variants of their claims and reported failures in each
+case: the first with the slopes $0.5$ and $0.4091>\kappa_*$ and with the coefficient $0.2$ in place of $\frac1{10}$,
+the second with the slopes $0.5$ and $0.41$ and on the domain $|g|\le0.62$, beyond $1/\sqrt3$, where the witnesses
+stop being valid near $|g|=0.596$. Certified lower bounds for $\Rii(T)$, computed with the
+reduction of Remark~\ref{ex:rem:RII}, show that $\Rii(T)\le\Rs-0.41|g|$ fails at $g=(0,0.001)$ and
+$\Rii(T)\le\Rs-0.5|g|$ fails at $g=(0,0.1)$, so for $\Rii$, too, the slope cannot be raised to $0.41$. The programs and their
+output are in the folder \texttt{r5/below\_one/certificates\_exact/n4} of the data repository
+\url{https://github.com/seth0aaryav/plane-colouring-data}.
+
+\subsection{Certification of Proposition~\ref{ex:prop:dagger}}\label{ex:sec:daggercert}
+Write $f(t,\varphi)=\arg P(t,\varphi)+\gamma(|P(t,\varphi)|,r_+)$ and $m=360^\circ-c(r_+)-2f$. We must show that
+$\min m=\min(F_1(R),F_2(R))$ on the domain $1-R\le t\le r_-$, $0\le\varphi\le\varphi_{\max}(t)$, for every $R$ with
+$\Rs<R\le\Rs+10^{-3}$. As $F_1$ and $F_2$ tend to $0$ when $R\downarrow\Rs$, a covering by boxes alone cannot work
+near the two corners, and the certificate has three parts.
+
+\emph{Exact part.} In exact arithmetic in $\Q(\sqrt3)$, $4\Rs^2-3=(2/\sqrt3-1)^2$ and $4\Rs^2-1=(2-1/\sqrt3)^2$,
+with positive roots. As shown in Section~\ref{ex:sec:ineq}, this gives $F_1(\Rs)=F_2(\Rs)=0$, and $F_1$ and $F_2$
+increase with $R$; it also gives $t_c(\Rs)=2/\sqrt3-1$.
+
+\emph{Corner lemmas.} We split $[\Rs,\Rs+10^{-3}]$ into four slabs and use, on each slab, bounds that hold for all
+its $R$ at once. Near the corner $(t_c,30^\circ)$, on the region $|t-t_c|\le0.03$, $\varphi\ge24.998^\circ$, interval
+bounds give $\partial f/\partial\varphi\ge0.98$, so the maximum of $f$ over $\varphi$ is at $\varphi=\varphi_{\max}(t)$.
+For $t\le t_c$ this is $\varphi=L(t)$, where $|P|=R$ and $f=\gamma(R,r_+)+\arg P$, with
+$\arg P=180^\circ-\arccos\frac{R^2+t^2-1}{2Rt}$ increasing in $t$. For $t\ge t_c$ it is $\varphi=60^\circ-L(t)$, and
+interval bounds give $\frac d{dt}f(t,60^\circ-L(t))\le-2.94$. So $f\le f(t_c,30^\circ)$, that is, $m\ge F_2(R)$, on
+this region. Near the corner $(r_-,0^\circ)$, on the region $t\ge r_--0.1$, we have
+$f(t,\varphi)\le\gamma(1-t,r_+)+\arg P(t,60^\circ-L(t))$, as $|P|\ge1-t$ and $\arg P$ increases with $\varphi$. The
+function $K(t)=c(r_+)-\gamma(1-t,r_+)-\arg P(t,60^\circ-L(t))$ vanishes at $t=r_-$, and interval bounds give
+$K'<-0.86$. So $f\le c(r_+)$, that is, $m\ge F_1(R)$, on this region.
+
+\emph{Boxes.} The rest of the domain is covered by boxes in $(t,\varphi)$. On a box, $m$ is bounded below by evaluating
+$\gamma$, $|P|$ and $\arg P$ at suitable corners of the box and of the slab, using that $\gamma$ decreases in both
+arguments, $|P|$ increases in $\varphi$ and decreases in $t$, $\arg P$ increases in $\varphi$ and in $t$, $c$
+decreases, and $r_+$ increases with $R$. On each slab the smallest certified lower bound exceeds $F_2(R)$ for all $R$
+in the slab; the smallest of all is $3.9^\circ$, on the slab next to $\Rs$. Together the three parts give
+$\min m=\min(F_1(R),F_2(R))>0$.
+
+All of this uses the fixed-point interval arithmetic of Section~\ref{ex:sec:N4}, with $\varphi$ parametrised by
+$\tan(\varphi/2)$, so that $\cos\varphi$ and $\sin\varphi$ are exact rationals. The derivatives are explicit
+algebraic expressions, which we checked symbolically and against $50$-digit finite differences. The whole run takes
+a fraction of a second. A second run with other parameters certifies \Dag{} for $\Rs<R\le\Rs+10^{-2}$, and boxes
+alone, without corner lemmas, certify it for $\Rs+10^{-3}\le R\le0.9415$; neither is needed. As negative controls,
+the program fails, as it must, for $R$ just below $\Rs$, without the condition $\varphi\le60^\circ-L(t)$ that comes
+from Proposition~\ref{ex:prop:rim}(a), when asked for a margin of $F_2(R)+1^\circ$, when asked for derivative bounds
+slightly beyond the true ones, and, without the corner lemmas, on the slab next to $\Rs$.
+
+A second certificate, written independently, uses a different decomposition, a different interval library
+(interval arithmetic at $120$ bits with directed rounding, and its own outward-padded inverse trigonometric
+functions) and derivatives generated by computer algebra. It shows $\partial f/\partial\varphi>0$ on a rectangle
+containing the domain, so that the maximum lies on the curve $\varphi=\varphi_{\max}(t)$; it treats the branch $\varphi=L(t)$ by hand,
+as above, and parametrises the branch $\varphi=60^\circ-L(t)$ by the argument of the point of $\partial D_R$ at
+distance $1$ from $P$ and from $(-t,0)$, certifying the sign of the derivative on two intervals of this parameter and
+the margin directly on the third. It certifies \eqref{ex:eq:dagger} for $\Rs<R\le\Rs+10^{-3}$ with no failures, its negative controls
+fail, and it confirmed symbolically every derivative formula of the first certificate. Finally, as a check of the
+reduction rather than of the inequality, a floating-point search over $1.6\cdot10^6$ pairs of points $a,b\in\bar Z_R$
+at each of nine values of $R$ from $\Rs+10^{-6}$ to $0.9415$, testing the conditions of Proposition~\ref{ex:prop:rim}
+directly through the crossings and the apexes, found the smallest margin to be $F_2(R)$ in every case. The programs
+and their output are in the folders \texttt{dagger} and \texttt{dagger\_second} of
+\texttt{r5/below\_one/certificates\_exact} in the data repository.
+
+\section{The three-circle colouring}\label{ex:sec:threecircle}
+
+This section proves Proposition~\ref{ex:prop:threecircle}. Let $\rho=1/\sqrt3$, so that $3\rho^2=1$, and
+$p_i=\rho\,v(\theta_i)$ with $\theta_1=90^\circ$, $\theta_2=210^\circ$ and $\theta_3=330^\circ$. Then $|p_i|=\rho$ and
+\begin{equation}\label{ex:eq:tc-edges}
+ p_3-p_2=v(0^\circ),\qquad p_1-p_2=v(60^\circ),\qquad p_1-p_3=v(120^\circ).
+\end{equation}
+Let $B_i=B(p_i,1)$ and $C_i=\partial B_i$. For $R>0$ and $\{i,j,k\}=\{1,2,3\}$ the colour classes in $D_R$ are
+\[
+ \mathcal K_0=D_R\cap B_1\cap B_2\cap B_3\qquad\text{and}\qquad\mathcal K_i=V_i\cup L_i,
+\]
+where $V_i=(D_R\cap B_i)\setminus(\overline B_j\cup\overline B_k)$ and $L_i=(D_R\cap B_j\cap B_k)\setminus\overline
+B_i$. The rotation by $120^\circ$ about the origin maps $p_i$, $V_i$ and $L_i$ to $p_{i+1}$, $V_{i+1}$ and
+$L_{i+1}$ (indices modulo $3$), and the reflection in the vertical axis fixes $p_1$, exchanges $p_2$ and $p_3$, and
+maps $V_1$ and $L_1$ to themselves. Finally
+\[
+ \Rs^2=\tfrac43-\tfrac1{\sqrt3}=1-\rho+\rho^2\qquad\text{and}\qquad\tfrac{\sqrt3}2<\Rs<2\rho.
+\]
+
+We use two criteria for open sets $U,U'$. If $|x-y|\le1$ for all $x,y\in U$, then $U$ is unit-distance-free: if
+$|x-y|=1$, then $x+\eps(x-y)\in U$ for small $\eps>0$, at distance $1+\eps$ from $y$. If $|x-y|\ge1$ for all $x\in U$
+and $y\in U'$, then no point of $U$ is adjacent to a point of $U'$, by the same argument with $x+\eps(y-x)$.
+
+\begin{lemma}\label{ex:lem:tc-cover}
+For every $x\in\R^2$ we have $\min_i|x-p_i|^2\le1+(|x|-2\rho)(|x|+\rho)$. So every $x$ with $|x|<2\rho$ lies in
+$B_1\cup B_2\cup B_3$.
+\end{lemma}
+
+\begin{proof}
+Write $x=|x|\,v(\phi)$ and choose $i$ with $\theta_i$ within $60^\circ$ of $\phi$. Then $x\cdot p_i\ge\rho|x|/2$ and,
+since $1-2\rho^2=\rho^2$, we get $|x-p_i|^2\le|x|^2-\rho|x|+\rho^2=1+(|x|-2\rho)(|x|+\rho)$.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:tc-reuleaux}
+Let $a_1,a_2,a_3$ be the vertices of a unit equilateral triangle. Any two points of
+$\{x:\ |x-a_i|\le1\text{ for }i=1,2,3\}$ are at distance at most $1$.
+\end{lemma}
+
+\begin{proof}
+After an isometry, $a_i=p_i$. Let $\{i,j,k\}=\{1,2,3\}$ and $|x-p_j|,|x-p_k|\le1$. Expanding
+$|x-p_j|^2=|(x-p_i)+(p_i-p_j)|^2$ gives $2(x-p_i)\cdot(p_i-p_j)\le-|x-p_i|^2\le0$, and likewise for $k$. So
+$e\cdot(x-p_i)\le0$ for every $e$ in the cone $N_i$ spanned by $p_i-p_j$ and $p_i-p_k$. By~\eqref{ex:eq:tc-edges} the
+unit vectors of $N_1$, $N_2$, $N_3$ are the vectors $v(t)$ with $t$ in $[60^\circ,120^\circ]$,
+$[180^\circ,240^\circ]$ and $[300^\circ,360^\circ]$, and these arcs together with their negatives cover the circle.
+Given distinct points $x,y$ of the set, choose $i$ with $e=(x-y)/|x-y|\in N_i$, after exchanging $x$ and $y$ if
+necessary. Then $|x-y|=e\cdot(x-p_i)+e\cdot(p_i-y)\le|p_i-y|\le1$.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:tc-polar}
+For $x=p_1+a$ and $j\in\{2,3\}$ we have $|x-p_j|^2-1=|a|^2+2a\cdot(p_1-p_j)$ and
+$|x|^2=\rho^2+|a|^2+2\rho\,a\cdot v(90^\circ)$. Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item if $x=p_1+r\,v(\alpha)$ with $0<r\le1$ and $\varphi=\arcsin(r/2)$, then $|x-p_2|\ge1$ and $|x-p_3|\ge1$ if
+and only if $\alpha\in[30^\circ-\varphi,\,150^\circ+\varphi]$ modulo $360^\circ$;
+\item if $y=p_1+s\,v(\beta)$ with $s\ge1$, then $|y-p_2|\le1$ and $|y-p_3|\le1$ if and only if $s\le\sqrt3$ and
+$\beta\in[300^\circ-\psi,\,240^\circ+\psi]$ modulo $360^\circ$, where $\psi=\arccos(s/2)\in[30^\circ,60^\circ]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The identities follow by expanding, using $|p_1-p_j|=1$. (i) As $p_1-p_2=v(60^\circ)$, we have $|x-p_2|\ge1$ if and only if
+$\cos(\alpha-60^\circ)\ge-r/2=\cos(90^\circ+\varphi)$, that is, $\alpha\in[-30^\circ-\varphi,\,150^\circ+\varphi]$.
+Likewise $|x-p_3|\ge1$ if and only if $\alpha\in[30^\circ-\varphi,\,210^\circ+\varphi]$. As
+$210^\circ+\varphi<330^\circ-\varphi$, these arcs intersect in $[30^\circ-\varphi,150^\circ+\varphi]$. (ii) Now
+$|y-p_2|\le1$ if and only if $\cos(\beta-60^\circ)\le-s/2$, which is impossible for $s>2$. For $s\le2$ put
+$\psi=\arccos(s/2)$; the condition says $\beta\in[240^\circ-\psi,240^\circ+\psi]$. Likewise $|y-p_3|\le1$ if and only
+if $\beta\in[300^\circ-\psi,300^\circ+\psi]$. These arcs meet if and only if $\psi\ge30^\circ$, that is $s\le\sqrt3$,
+and then their intersection is $[300^\circ-\psi,240^\circ+\psi]$.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:tc-L}
+Let $\hat p_1=-2p_1$ be the reflection of $p_1$ in the line $p_2p_3$. Every $y$ with $|y-p_1|\ge1$, $|y-p_2|\le1$ and
+$|y-p_3|\le1$ satisfies $|y-\hat p_1|\le1$. So, for every $R>0$, any two points of $L_1$ are at distance at most
+$1$.
+\end{lemma}
+
+\begin{proof}
+Write $y=p_1+s\,v(\beta)$ as in Lemma~\ref{ex:lem:tc-polar}(ii). Then $|\beta-270^\circ|\le\psi-30^\circ\le30^\circ$, and
+since $\hat p_1-p_1=\sqrt3\,v(270^\circ)$ and $s=2\cos\psi$,
+\[
+ |y-\hat p_1|^2=s^2+3-2\sqrt3\,s\cos(\beta-270^\circ)\le4\cos^2\psi+3-4\sqrt3\cos\psi\cos(\psi-30^\circ)
+ =4\sin^2(\psi-30^\circ)\le1 .
+\]
+For the identity, $4\cos^2\psi=2+2\cos2\psi$ and $4\sqrt3\cos\psi\cos(\psi-30^\circ)=3+3\cos2\psi+\sqrt3\sin2\psi$, so
+the middle expression is $2-\cos2\psi-\sqrt3\sin2\psi=2-2\cos(2\psi-60^\circ)$. Hence $L_1$ lies in the set of
+Lemma~\ref{ex:lem:tc-reuleaux} for the unit equilateral triangle $p_2p_3\hat p_1$.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:tc-VL}
+Let $x,y\in\R^2$ satisfy $|x-p_1|\le1\le|y-p_1|$, $|y-p_2|\le1\le|x-p_2|$ and $|y-p_3|\le1\le|x-p_3|$. Then
+$|x-y|\ge1$. In particular, for every $R>0$, every point of $V_1$ is at distance at least $1$ from every point of
+$L_1$.
+\end{lemma}
+
+\begin{proof}
+Write $x=p_1+r\,v(\alpha)$ and $y=p_1+s\,v(\beta)$ with $0\le r\le1\le s$. If $r=0$, then $|x-y|=s\ge1$. Otherwise
+let $\varphi=\arcsin(r/2)\in(0^\circ,30^\circ]$ and $\psi=\arccos(s/2)\in[30^\circ,60^\circ]$. By
+Lemma~\ref{ex:lem:tc-polar} we may take $\alpha\in[30^\circ-\varphi,150^\circ+\varphi]$ and
+$\beta\in[300^\circ-\psi,240^\circ+\psi]$. Then $\beta-\alpha\in[\gamma,360^\circ-\gamma]$, where
+$\gamma=150^\circ-\varphi-\psi\in[60^\circ,120^\circ)$, so
+\begin{equation}\label{ex:eq:tc-lower}
+ |x-y|^2=r^2+s^2-2rs\cos(\beta-\alpha)\ge r^2+s^2-2rs\cos\gamma .
+\end{equation}
+Let $a=60^\circ+2\varphi$ and $b=120^\circ-2\psi$, and put $x^*=p_2+v(a)$ and $y^*=p_3-v(b)$. By~\eqref{ex:eq:tc-edges},
+$x^*-p_1=v(a)-v(60^\circ)=2\sin\varphi\,v(150^\circ+\varphi)$ and
+$y^*-p_1=v(300^\circ)+v(300^\circ-2\psi)=2\cos\psi\,v(300^\circ-\psi)$, two vectors of lengths $r$ and $s$ that form the angle $\gamma$. So the right-hand side of~\eqref{ex:eq:tc-lower} is
+$|x^*-y^*|^2$. As $x^*-y^*=v(a)+v(b)-v(0^\circ)$,
+\[
+ |x^*-y^*|^2=3+2\cos(a-b)-2\cos a-2\cos b=1+2(1-\cos a)(1-\cos b)+2\sin a\sin b\ge1,
+\]
+because $a\in(60^\circ,120^\circ]$ and $b\in[0^\circ,60^\circ]$.
+\end{proof}
+
+\begin{lemma}\label{ex:lem:tc-V}
+Let $\rho<R<2\rho$. For $0^\circ\le\varphi\le30^\circ$ let $m(\varphi)=p_3+v(120^\circ-2\varphi)$, a point of $C_3$.
+Then
+\begin{equation}\label{ex:eq:tc-c}
+ m(\varphi)=p_1+2\sin\varphi\;v(30^\circ-\varphi),\qquad |m(\varphi)|^2=\tfrac43+\tfrac2{\sqrt3}\cos(150^\circ-2\varphi),
+\end{equation}
+and $|m(\varphi)|$ increases strictly from $\rho$ to $2\rho$. Let $\varphi_R$ be defined by $|m(\varphi_R)|=R$, let
+$q_3=m(\varphi_R)$, let $q_2$ be the reflection of $q_3$ in the vertical axis, and let $\Gamma$ be the arc of
+$\partial D_R$ from $q_3$ to $q_2$ through $(0,R)$. Then $\overline{V_1}\cap\partial D_R=\Gamma$ and
+\[
+ \diam\overline{V_1}=|q_2-q_3|=1+2\cos(120^\circ-2\varphi_R).
+\]
+More precisely, two points $x,x'$ with $|x|,|x'|\le R$ and $|x-p_j|,|x'-p_j|\ge1$ for $j=2,3$ are at distance at most
+$|q_2-q_3|$, with equality only if $\{x,x'\}=\{q_2,q_3\}$. This chord increases strictly with $R$. It is less than $1$ for $R<\Rs$, equal to $1$ for $R=\Rs$, where
+$\varphi_R=15^\circ$ and $q_3=p_3+v(90^\circ)=(\frac12,1-\frac\rho2)$, and greater than $1$ for $R>\Rs$.
+\end{lemma}
+
+\begin{proof}
+The first identity in~\eqref{ex:eq:tc-c} follows from $p_3=p_1-v(120^\circ)$ and
+$v(120^\circ-2\varphi)-v(120^\circ)=2\sin\varphi\,v(30^\circ-\varphi)$, and the second from
+$|m(\varphi)|^2=\rho^2+1+2\rho\cos(210^\circ+2\varphi)$. As $\varphi$ increases from $0^\circ$ to $30^\circ$,
+$\cos(150^\circ-2\varphi)$ increases strictly from $-\frac{\sqrt3}2$ to $0$, so $|m(\varphi)|^2$ increases strictly
+from $\frac13$ to $\frac43$. Since $120^\circ-2\varphi_R\in(60^\circ,120^\circ)$, both coordinates of
+$q_3=\bigl(\frac12+\cos(120^\circ-2\varphi_R),\,-\frac\rho2+\sin(120^\circ-2\varphi_R)\bigr)$ are positive. So
+$q_3=R\,v(\omega_R)$ with $0^\circ<\omega_R<90^\circ$, $q_2=R\,v(180^\circ-\omega_R)$, and
+$\Gamma=\{R\,v(\omega):\omega_R\le\omega\le180^\circ-\omega_R\}$ is shorter than a half-circle. Comparing first
+coordinates gives $|q_2-q_3|=1+2\cos(120^\circ-2\varphi_R)$.
+
+\emph{Upper bound.} Let $x$ satisfy $|x|\le R$, $|x-p_2|\ge1$ and $|x-p_3|\ge1$; every point of $\overline{V_1}$
+does. By Lemma~\ref{ex:lem:tc-cover}, $|x-p_1|<1$. If $x\ne p_1$, Lemma~\ref{ex:lem:tc-polar}(i) gives $x=p_1+r\,v(\alpha)$
+with $0<r<1$ and $\alpha\in[30^\circ-\varphi,150^\circ+\varphi]$, where $\varphi=\arcsin(r/2)$. Suppose
+$\alpha<30^\circ-\varphi_R$. Then $\varphi>\varphi_R$ and $0^\circ<30^\circ-\varphi\le\alpha<30^\circ$, so by
+Lemma~\ref{ex:lem:tc-polar} and~\eqref{ex:eq:tc-c}
+\[
+ |x|^2=\rho^2+r^2+2\rho r\sin\alpha\ge\rho^2+r^2+2\rho r\sin(30^\circ-\varphi)=|m(\varphi)|^2>R^2,
+\]
+a contradiction. By the reflection in the vertical axis, $\alpha\le150^\circ+\varphi_R$. So $x$ lies in the set
+$Y$ of points $p_1+t\,v(\alpha)$ with $t\ge0$, $30^\circ-\varphi_R\le\alpha\le150^\circ+\varphi_R$ and
+$|p_1+t\,v(\alpha)|\le R$. As $|p_1|<R$, each ray from $p_1$ meets $\partial D_R$ in exactly one point, which depends
+continuously and injectively on the direction, and the points of $Y$ in direction $\alpha$ form the segment from
+$p_1$ to that point. As $\alpha$ runs from $30^\circ-\varphi_R$ to $150^\circ+\varphi_R$, the end point runs from
+$m(\varphi_R)=p_1+2\sin\varphi_R\,v(30^\circ-\varphi_R)=q_3$ through $(0,R)$ to the reflection
+$q_2=p_1+2\sin\varphi_R\,v(150^\circ+\varphi_R)$, so it runs over $\Gamma$. So $Y\cap\partial D_R=\Gamma$, and every point of $Y$ lies on a
+segment $[p_1,w]$ with $w\in\Gamma$. Two points of $\Gamma$ are at distance at most $|q_2-q_3|$, as $\Gamma$ is
+shorter than a half-circle. For $w=R\,v(\omega)\in\Gamma$ we have
+$|w-p_1|^2=R^2+\rho^2-2R\rho\sin\omega\le|q_3-p_1|^2$, and $|q_3-p_1|<|q_2-q_3|$, because the triangle $p_1q_3q_2$ is
+isosceles with angle $120^\circ+2\varphi_R>60^\circ$ at $p_1$. Now let $z=(1-\lambda)p_1+\lambda w$ and
+$z'=(1-\lambda')p_1+\lambda'w'$ with $w,w'\in\Gamma$ and $\lambda,\lambda'\in[0,1]$. Then
+$|p_1-z'|=\lambda'|p_1-w'|<|q_2-q_3|$ and $|w-z'|\le(1-\lambda')|w-p_1|+\lambda'|w-w'|\le|q_2-q_3|$, so
+$|z-z'|\le(1-\lambda)|p_1-z'|+\lambda|w-z'|\le|q_2-q_3|$. Equality forces $\lambda=1$ and $|w-z'|=|q_2-q_3|$, then
+likewise $\lambda'=1$ and $|w-w'|=|q_2-q_3|$, and so $\{w,w'\}=\{q_2,q_3\}$. Hence $\diam\overline{V_1}\le|q_2-q_3|$,
+$\overline{V_1}\cap\partial D_R\subseteq\Gamma$, and the case of equality is as stated.
+
+\emph{The arc $\Gamma$.} Let $\omega_R<\omega<180^\circ-\omega_R$. Then
+$\omega_R+30^\circ<\omega+30^\circ<360^\circ-(\omega_R+30^\circ)$ and $\omega_R+30^\circ<180^\circ$, so
+\[
+ |R\,v(\omega)-p_3|^2=R^2+\rho^2-2R\rho\cos(\omega+30^\circ)>R^2+\rho^2-2R\rho\cos(\omega_R+30^\circ)=|q_3-p_3|^2=1,
+\]
+and by the reflection also $|R\,v(\omega)-p_2|>1$. With Lemma~\ref{ex:lem:tc-cover} this gives $(1-t)R\,v(\omega)\in V_1$
+for small $t>0$. So $\Gamma\subseteq\overline{V_1}$, and $\diam\overline{V_1}\ge|q_2-q_3|$.
+
+Finally, $R\mapsto\varphi_R$ is strictly increasing, and so is $\varphi\mapsto1+2\cos(120^\circ-2\varphi)$ on
+$(0^\circ,30^\circ)$. By~\eqref{ex:eq:tc-c}, $|m(15^\circ)|^2=\frac43-\frac1{\sqrt3}=\Rs^2$, so $\varphi_{\Rs}=15^\circ$,
+$|q_2-q_3|=1$ and $q_3=p_3+v(90^\circ)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{ex:prop:threecircle}]
+\emph{The classes for $R\le\Rs$.} Each class is a finite intersection of open disks and complements of closed disks,
+hence open. Let $x\in D_R\setminus(C_1\cup C_2\cup C_3)$ and $I(x)=\{i:x\in B_i\}$. Then $I(x)\ne\emptyset$ by
+Lemma~\ref{ex:lem:tc-cover}, since $R<2\rho$, and $x$ lies in $\mathcal K_0$, in $V_i$ or in $L_i$ according as $I(x)$
+is $\{1,2,3\}$, $\{i\}$ or $\{1,2,3\}\setminus\{i\}$. None of these seven sets meets the circles. So the classes are
+disjoint and their union is $D_R\setminus(C_1\cup C_2\cup C_3)$. As $|p_i+v(t)|^2=\rho^2+1+2\rho\cos(t-\theta_i)$,
+each set $D_R\cap C_i$ is an open arc or empty.
+
+Each class in $D_R$ is the intersection of the corresponding class in $D_{\Rs}$ with $D_R$, so for the unit
+distances we may take $R=\Rs$, and by the rotation by $120^\circ$ it suffices to treat $\mathcal K_0$ and
+$\mathcal K_1=V_1\cup L_1$. Any two points of $\mathcal K_0$ are at distance at most $1$ by
+Lemma~\ref{ex:lem:tc-reuleaux}, and so are any two points of $L_1$, by Lemma~\ref{ex:lem:tc-L}, and any two points of
+$V_1$, by Lemma~\ref{ex:lem:tc-V} with $R=\Rs$. Points of $V_1$ and of $L_1$ are at distance at least $1$ by
+Lemma~\ref{ex:lem:tc-VL}. As all these sets are open, the two criteria above show that $\mathcal K_0$ and $\mathcal K_1$
+are unit-distance-free.
+
+\emph{The classes for $R>\Rs$.} Since $(1-\frac\rho2)^2+\frac14=\frac43-\rho=\Rs^2<R^2$ and
+$1-\frac\rho2<\rho+\frac{\sqrt3}2$, we can choose $y$ with
+$1-\frac\rho2<y<\min\bigl(\sqrt{R^2-\frac14},\,\rho+\frac{\sqrt3}2\bigr)$. The points $x_\pm=(\pm\frac12,y)$ are at
+distance $1$, and $|x_\pm|<R$. As $0<1-\frac{3\rho}2<y-\rho<\frac{\sqrt3}2$, we have
+$|x_\pm-p_1|^2=\frac14+(y-\rho)^2<1$. As $p_2=(-\frac12,-\frac\rho2)$ and $p_3=(\frac12,-\frac\rho2)$, we have
+$|x_+-p_3|=|x_--p_2|=y+\frac\rho2>1$ and $|x_+-p_2|^2=|x_--p_3|^2=1+(y+\frac\rho2)^2>1$. So $x_\pm\in V_1$, and by
+the rotation $V_2$ and $V_3$ also contain two points at distance $1$.
+
+\emph{Finite graphs.} Let $S$ be the vertex set of a finite unit-distance graph in a closed disk of radius $\Rs$,
+translated so that the centre is $0$. The origin lies on none of the circles $C_i$, and a point $x\ne0$ has at most
+six rotations about $0$ that lie on $C_1\cup C_2\cup C_3$, so some rotation $\eta$ about $0$ moves $S$ off the three
+circles. Let $\hat{\mathcal K}_0$, $\hat V_i$ and $\hat L_i$ be defined like $\mathcal K_0$, $V_i$ and $L_i$, with the
+closed disk $\bar D_{\Rs}$ in place of $D_R$. As above, they cover $\bar D_{\Rs}\setminus(C_1\cup C_2\cup C_3)$.
+The sets $\hat{\mathcal K}_0$ and $\hat L_1$ lie in the open sets $B_1\cap B_2\cap B_3$ and $(B_2\cap B_3)\setminus\bar
+B_1$, which are unit-distance-free by Lemmas~\ref{ex:lem:tc-reuleaux} and~\ref{ex:lem:tc-L} and the first criterion, and
+$\hat V_1$ lies in the open set $B_1\setminus(\bar B_2\cup\bar B_3)$, no point of which is adjacent to a point of
+$(B_2\cap B_3)\setminus\bar B_1$, by Lemma~\ref{ex:lem:tc-VL} and the second criterion. By Lemma~\ref{ex:lem:tc-V} with
+$R=\Rs$, two points of $\hat V_1$ are less than $1$ apart, as $q_2\in C_2$ and $q_3\in C_3$ do not lie in $\hat V_1$.
+With the rotation by $120^\circ$, the classes $\hat{\mathcal K}_0$ and $\hat{\mathcal K}_i=\hat V_i\cup\hat L_i$ are
+unit-distance-free, and giving $x\in S$ the class of $\eta x$ is a proper 4-colouring. So $r_5\ge\Rs$.
+\end{proof}
+
+\begin{remark}[equalities at $\Rs$]\label{ex:rem:tc-equalities}
+Let $\rho<R\le\Rs$. The bounds used above for $\mathcal K_0$, for $L_1$ and between $V_1$ and $L_1$ hold for every
+$R$ and are attained on the closures, by points of the uncoloured circles: $(1-t)p_1\in\mathcal K_0$,
+$p_2+t\,v(300^\circ)\in L_1$ and $p_1+t\,v(90^\circ)\in V_1$ for small $t>0$, while $|p_i-p_j|=1$. The only constraint
+that depends on $R$ is the rim chord $|q_2-q_3|=\diam\overline{V_1}$, which reaches $1$ exactly at $R=\Rs$. At
+$R=\Rs$ the inequalities of Section~\ref{ex:sec:ineq} hold with equality for this colouring. The centred triangle has
+$W_i=\Rs$, and the witness pair of Lemma~\ref{ex:lem:triangle} for $i=1$ is $\{q_3,q_2\}=\{p_3+v(90^\circ),p_2+v(90^\circ)\}$,
+the ends of the rim arc of $V_1$. The vertices have norm $1/\sqrt3=r_+(\Rs)$, which is the corner $(r_-,0^\circ)$ of
+\Dag. The common unit neighbour of $q_2$ and $q_3$ inside the disk is $w=(0,1-2/\sqrt3)$, and the visible arc about
+$w$ has length exactly $60^\circ$, with ends $q_3=w+v(60^\circ)$ and $q_2=w+v(120^\circ)$; this is the corner
+$(t_c,30^\circ)$ of \Dag. At $R=\Rs$ the annulus $A_R$ is $\{1-\rho<|x|<\rho\}$, bounded by the circles through the midpoints of
+the arcs and through the vertices of the Reuleaux triangle $\bar B_1\cap\bar B_2\cap\bar B_3$.
+\end{remark}
+
+\section{Five colours in a disk of radius $1.08$}\label{sec:r6}
+
+Let $r_6$ be the infimum of the radii of disks that contain a finite unit-distance graph that is not 5-colourable.
+Such a graph is not 4-colourable either, so $r_6\ge r_5$. An explicit colouring gives more.
+
+\begin{theorem}\label{thm:r6}
+Every finite unit-distance graph in an open disk of radius $1.08$ is 5-colourable. Hence $r_6\ge1.08$.
+\end{theorem}
+
+\begin{proof}
+Let $D$ be the open disk of radius $1.08$ about the origin, and take the nine points $\rho e^{i\theta}$ with
+$\theta=90^\circ+\phi+120^\circ k$, $k=0,1,2$, for $(\rho,\phi)=(1/\sqrt3,0^\circ)$, $(\sqrt3/2,60^\circ)$ and $(1,60^\circ)$. The unit circles about them
+cut $D$ into $57$ faces. We give each face one of five colours, listed in the folder \texttt{r6} of the data
+repository, and leave the circles uncoloured. Since the faces are open and connected, a colour class contains no two
+points at distance $1$ as soon as any two of its faces $F,G$, possibly equal, satisfy $\min\dist(F,G)\ge1$ or
+$\max\dist(F,G)\le1$. The extreme distances between two such faces are attained at endpoints of boundary arcs, at
+nearest or farthest points of an arc from an endpoint, at points on the line of centres of two arcs, or at
+intersection points. We evaluated all of them in $50$-digit arithmetic from exact expressions for the centres. There
+are no violations; $48$ pairs of faces are at distance exactly $1$ in the limit, for example a corner at a circle centre
+facing an arc of that circle, which the open faces allow. Now let $G$ be a finite unit-distance graph in $D$. A small
+translation moves its vertices off the nine circles and keeps them in $D$, and colouring each vertex by its face
+gives a proper 5-colouring.
+\end{proof}
+
+\section{Open questions}\label{sec:open}\label{ex:sec:questions}
+Is there a proof of Proposition~\ref{ex:prop:dagger} by hand? The minimum of its margin is attained at the two
+corners, so a first-order analysis there, with crude bounds elsewhere, might suffice.
+
+Our upper bounds use Theorem~R only to pass from colourings of the algebraic points of $D_R$ to weak measurable
+colourings (Proposition~\ref{ex:prop:transfer}). Is there a proof of $r_5\le\Rh$, or of $r_5<1$, that avoids it, for
+example a direct proof that (iii) implies (i) in Theorem~\ref{ex:thm:char}?
+
+Can an explicit 5-chromatic unit-distance graph be found in a disk of radius less than $1$, and how does the least
+number of vertices of such a graph in $D_R$ grow as $R\downarrow\Rs$? The smallest explicit examples we know lie in an
+open disk of radius $1.05$, with $8450$ vertices (Table~\ref{tab:small}), and in a closed disk of radius $1$, with $31171$
+vertices~\cite{polymathdisk}. Our searches strictly inside the unit disk, by growth, by forcing gadgets in Parts'
+lattice and by rotated unions of large point sets, have not found one.
+
+An explicit 5-chromatic unit-distance graph in an open disk of radius $1$ would lie in a closed disk of radius
+below $1$ and give $r_5<1$ without Theorem~R. Section~\ref{sec:r5} reduces one
+route, through a forcing window of Parts' gadget, to the finite statement in Theorem~\ref{thm:cond}. We also ran growth in the
+open unit disk from the graphs above (centred and off-centre, with Shukla's unit vectors, with $12$-fold
+rotational symmetry, and in the compositum $\mathbb{Q}(\zeta_{84},\sqrt5,\sqrt{11})$ with $238$ unit
+directions); none closed overnight, at $3000$ to $13000$ points. The radius walk, with off-centre steps,
+is a natural route towards radius $1$. Other open questions: how small can a 5-chromatic unit-distance
+graph in a disk of radius $23/20$ be, and is a strip narrower than the Polymath16 bound of $1.4$ possible
+with these methods (our strip searches at widths $1.30$, $1.35$ and $1.38$ have not closed)? Finally, does the span of the $24$ unit vectors
+$\omega^a\eta^j$, $-1\le j\le2$, between the Moser lattice and $M_2$ in Theorem~\ref{thm:threshold}, have only the $9120$
+colourings?
+
+\section*{Data and code}
+\begin{sloppypar}
+Point files, solver logs and all programs (in the folder \texttt{tools/}: \texttt{udg.py}, \texttt{certify.py}, \texttt{cegar\_disk.py},
+\texttt{radius\_walk.py}, \texttt{radius\_walk\_shift.py}, \texttt{shrink.py}, \texttt{drat\_check.py},
+\texttt{radius\_shrink.py}) are available at \url{https://github.com/seth0aaryav/plane-colouring-data}. Re-checking any result needs only its
+point file and \texttt{certify.py}. The point sets and colourings of Section~\ref{sec:r5} are in the folder
+\texttt{r5/} of the same repository; they are checked by \texttt{check\_mono\_colouring.py}, \texttt{full\_open\_gadget.py},
+\texttt{circle\_blocked.py} and \texttt{hitting\_bound.py} in \texttt{tools/}. The arithmetic colourings and Theorem~\ref{thm:rigid} are in the
+folder \texttt{structure/} (\texttt{check\_f4\_colouring.py}, \texttt{check\_ring\_rigidity.py}, the formula and its
+checked proof), with Theorem~\ref{thm:classify}, its corollaries and Theorem~\ref{thm:threshold} (\texttt{lattice\_classification\_cnf.py},
+\texttt{check\_lattice\_colourings.py}, \texttt{lattice\_extras.py}, \texttt{moser\_ring.py}, \texttt{sublattices.py},
+\texttt{candidates\_8m.py}), together with the formulas and checked proofs of Theorem~\ref{thm:flipwin}, and the set $Q^*$ of
+Theorem~\ref{thm:sixteen} with its formula, its checked proof and the search that found it (\texttt{tools/flip\_hyp\_min.py});
+the check of Section~\ref{sec:deneve} is
+\texttt{verify\_k21.py} with \texttt{cyclo.py}. Every non-4-colourability claim was checked by the two-solver
+certification of Section~\ref{sec:verify} and every colouring by an exact check on the complete unit-distance graph,
+so each claim can be re-checked independently. The certificates for Propositions~\ref{ex:prop:N4} and~\ref{ex:prop:dagger} are
+in the folder \texttt{r5/below\_one/certificates\_exact}, and the colouring of Theorem~\ref{thm:r6} with its checker
+is in the folder \texttt{r6}.
+\end{sloppypar}
+
+\section*{Acknowledgements}
+The author thanks C.~Shukla for publishing his graphs and his verification script, J.~Parts and the Polymath16
+participants for the gadget $4H_4$ and the data behind $r_5\le1$, E.~deNeve for publishing the files of his
+graphs, the authors of~\cite{oai} for making their manuscript and its Lean formalisation public, and the developers of CaDiCaL,
+Kissat, PySAT and \texttt{drat-trim}.
+
+\begin{thebibliography}{99}
+\bibitem{degrey} A.~D.~N.~J. de~Grey, The chromatic number of the plane is at least 5,
+\emph{Geombinatorics} 28 (2018), 18--31. arXiv:1804.02385.
+\bibitem{deneve} E.~deNeve, point files, edge lists, colourings and formulas for the $440$- and $442$-vertex
+graphs, \url{https://github.com/numbersandcode}, 2026.
+\bibitem{ducz} \'A.~D\'ucz, A note on geometric colorings of the Moser lattice, arXiv:2606.12325, 2026.
+\bibitem{haugland} J.~K. Haugland, A Moser-spindle-free 5-chromatic unit distance graph on 2131 vertices in the plane,
+arXiv:2608.04542, 2026.
+\bibitem{heule} M.~J.~H. Heule, Computing small unit-distance graphs with chromatic number 5,
+\emph{Geombinatorics} 28 (2018), 32--50. arXiv:1805.12181.
+\bibitem{heuletrim} M.~J.~H. Heule, Trimming graphs using clausal proof optimization, in \emph{Principles
+and Practice of Constraint Programming (CP 2019)}, LNCS 11802, Springer, 2019, 251--267. arXiv:1907.00929.
+\bibitem{heuleprz} M.~J.~H. Heule and B.~Przybocki, From two heptagrams to a 449-vertex
+5-chromatic unit-distance graph, arXiv:2611.28518 (2026).
+\bibitem{hubai} T.~Hubai, comment of 9 May 2018 in ``Polymath16, fourth thread: applying the probabilistic
+method'', blog post by D.~G. Mixon, \url{https://dustingmixon.wordpress.com/2018/05/05/polymath16-fourth-thread-applying-the-probabilistic-method/}.
+\bibitem{parts} J.~Parts, Graph minimization, focusing on the example of 5-chromatic unit-distance
+graphs in the plane, \emph{Geombinatorics} 29(4) (2020), 137--166. arXiv:2010.12665.
+\bibitem{polymath18} D.~G. Mixon (ed.), Polymath16, eighteenth thread: back with a new conjecture, blog post
+and comments,
+\url{https://dustingmixon.wordpress.com/2026/01/17/polymath16-eighteenth-thread-back-with-a-new-conjecture/},
+2026.
+\bibitem{polymathdisk} D.~H.~J. Polymath, On the chromatic number of circular disks and infinite strips
+in the plane, \emph{Geombinatorics} 30(4) (2021), 190--201.
+\bibitem{parts16} J.~Parts, comments in ``Polymath16, seventeenth thread: Declaring victory'',
+February 2021, \url{https://dustingmixon.wordpress.com/2021/02/01/polymath16-seventeenth-thread-declaring-victory/}.
+\bibitem{shukla} C.~Shukla, Small 5-chromatic unit-distance graphs in disks of radius $3/2$, $5/4$ and
+$23/20$, arXiv:2611.06269 (2026).
+\bibitem{solvers} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks and F.~Pollitt, CaDiCaL,
+Gimsatul, IsaSAT and Kissat entering the SAT Competition 2024, in \emph{Proc.\ SAT Competition 2024}, 8--10.
+\bibitem{pysat} A.~Ignatiev, A.~Morgado and J.~Marques-Silva, PySAT: a Python toolkit for prototyping
+with SAT oracles, in \emph{Theory and Applications of Satisfiability Testing (SAT 2018)}, LNCS 10929,
+Springer, 2018, 428--437.
+\bibitem{drattrim} N.~Wetzler, M.~J.~H. Heule and W.~A. Hunt, DRAT-trim: efficient checking and
+trimming using expressive clausal proofs, in \emph{Theory and Applications of Satisfiability Testing
+(SAT 2014)}, LNCS 8561, Springer, 2014, 422--429.
+\bibitem{dbe} N.~G. de~Bruijn and P.~Erd\H{o}s, A colour problem for infinite graphs and a problem in the theory of
+relations, \emph{Indag. Math.} 13 (1951), 369--373.
+\bibitem{nadler} S.~B. Nadler, Jr., \emph{Continuum theory: an introduction}, Marcel Dekker, New York, 1992.
+\bibitem{oai} OpenAI, The Euclidean plane is not five-colorable, preprint, 23 September 2026,
+\url{https://github.com/openai/math}, folder
+\nolinkurl{preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026}; Lean formalisation in
+\texttt{lean/OAI}.
+\end{thebibliography}
+
+\end{document}
