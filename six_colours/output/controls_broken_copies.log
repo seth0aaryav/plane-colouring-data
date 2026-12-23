@@ -1,0 +1,31 @@
+the tiling itself: clash <= 1.275183097e-06
+c01_tile_shift1                      expected refused    got refused    REJECTED: a side has no partner
+c01b_corner_shift1                   expected refused    got refused    REJECTED: a side has no partner
+c02_colour_1to3                      expected other rate got other rate clash <= 3.544651445e-02
+c02b_colour_1to0                     expected other rate got other rate clash <= 2.832389477e-02
+c02c_colour_swap                     expected other rate got other rate clash <= 2.820787633e-02
+c03_corner_dropped                   expected refused    got refused    REJECTED: a side has no partner
+consistent drop removed 2 corners
+c03b_corner_dropped_consistently     expected same rate  got same rate  clash <= 1.275352067e-06
+c04_tile_duplicated                  expected refused    got refused    REJECTED: a side has no partner
+c04b_all_duplicated                  expected refused    got refused    REJECTED: areas do not add up to the cell
+c04c_all_duplicated_cell_doubled     expected refused    got refused    REJECTED: a side has no partner
+c05_one_reversed                     expected refused    got refused    REJECTED: tile not counter-clockwise
+c05b_all_reversed                    expected refused    got refused    REJECTED: tile not counter-clockwise
+c06_Ux_plus1                         expected refused    got refused    REJECTED: a side has no partner
+c06b_Wy_plus1                        expected refused    got refused    REJECTED: a side has no partner
+c06c_U_doubled                       expected refused    got refused    REJECTED: a side has no partner
+c06d_UW_swapped                      expected refused    got refused    REJECTED: cell
+c06e_W_minus                         expected refused    got refused    REJECTED: cell
+c07_sliver_overlap                   expected refused    got refused    REJECTED: a side has no partner
+c08_tile_moved_1e-4                  expected refused    got refused    REJECTED: a side has no partner
+c09_T_junction                       expected refused    got refused    REJECTED: a side has no partner
+c10_perm_shift                       expected other rate got other rate clash <= 2.306980692e-02
+c10b_perm_swap01                     expected other rate got other rate clash <= 1.244110372e-03
+c11_one_blank                        expected other rate got other rate clash <= 1.124937603e-06 and a blank share
+c12_D_doubled                        expected other rate got other rate clash <= 1.749469894e-01
+c13_spike                            expected refused    got refused    REJECTED: tile crosses itself
+c14_tile_mirrored                    expected refused    got refused    REJECTED: a side has no partner
+c15_tile_removed                     expected refused    got refused    REJECTED: a side has no partner
+c16_tile_split_same_colour           expected same rate  got same rate  clash <= 1.275183115e-06
+28 copies, 0 not as expected

@@ -117,6 +117,9 @@ third-party inputs, independent proof checking and build targets.
   lower bound r5 ≥ sqrt(4/3 - 1/sqrt3) = 0.86947...
 - [Five colours in a disk of radius 1.08](r6/README.md): an exactly checked 5-colouring,
   so every unit-distance graph in that disk is 5-colourable.
+- [Six colours for graphs with few edges or few vertices](six_colours/README.md): every unit-distance graph with
+  at most 784,218 edges is 6-colourable, and so is every one with at most 25,148 vertices. Also 6-colourings of the
+  plane in which five colours avoid distance 1 and the sixth avoids distance d, for every d from 0.29112 to 0.307.
 - [Four-colourings and disk tests](r5/README.md) include explicit separating
   colourings, disk constraints and checks on finite graphs.
 - [Lattice and window computations](structure/README.md) include solver logs,
@@ -180,6 +183,9 @@ The fetched data retain their original terms. They are optional for the headline
 
 For Lean, `lean/g773/points.txt` is Shukla's 773-point graph G773 (from arXiv:2611.06269), used by the Lean proof.
 It is his data and is not covered by this repository's licence.
+
+`six_colours/search/ezra_pc6.csv` is Levy Ezra's six-colour pattern (CC BY 4.0), regrouped by Erik deNeve; the tilings
+in `six_colours/` start from it.
 
 ## Licence
 

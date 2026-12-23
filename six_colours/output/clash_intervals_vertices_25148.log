@@ -1,0 +1,4 @@
+exact part: 18 tiles, 4890 corners, every side matched, all tiles simple, areas add up
+blank = 5171103882103624 / 204819322231520184618 = 2.524714869e-05
+clash between 2.824912478e-07 and 2.824914490e-07   (own tile 80.3%, other tiles 19.7%; 84 tile pairs, 74524714 boxes, 1.7s)
+RESULT: blank 2.524714869e-05, clash <= 2.824914490e-07

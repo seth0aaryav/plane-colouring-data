@@ -1,0 +1,94 @@
+file vertices_25148.six  prec 256 bits  shift range (2, 1)  candidate tile pairs 84
+pair  0 -> ( 0,-1, 0) in  I = [1.3043719548804160633e-9 +/- 3.26e-29]  [cand 2251, nonzero 25, parallel 0]   | out: [1.3043719548804160633e-9 +/- 3.26e-29] overlap=True
+pair  0 -> ( 0, 0, 0) out  I = [6.7803934364340564000e-7 +/- 2.78e-27]  [cand 1642, nonzero 1642, parallel 0]
+pair  0 -> ( 0, 1, 0) in  I = [1.3043719548804160633e-9 +/- 3.26e-29]  [cand 2251, nonzero 25, parallel 0]   | out: [1.3043719548804160633e-9 +/- 3.26e-29] overlap=True
+pair  0 -> (14,-1, 0) in  I = [4.5781068434068681685e-8 +/- 1.93e-28]  [cand 1235, nonzero 247, parallel 0]   | out: [4.5781068434068681685e-8 +/- 1.93e-28] overlap=True
+pair  0 -> (14,-1, 1) in  I = [5.5045522496732801992e-8 +/- 3.50e-29]  [cand 1241, nonzero 273, parallel 0]   | out: [5.5045522496732801992e-8 +/- 3.50e-29] overlap=True
+pair  0 -> (14, 0, 0) in  I = [2.7348762328959013983e-8 +/- 9.52e-29]  [cand 300, nonzero 49, parallel 0]   | out: [2.7348762328959013983e-8 +/- 9.52e-29] overlap=True
+pair  0 -> (14, 0, 1) in  I = [2.6926511100934846113e-8 +/- 6.32e-29]  [cand 326, nonzero 44, parallel 0]   | out: [2.6926511100934846113e-8 +/- 6.32e-29] overlap=True
+pair  2 -> ( 2,-1, 0) in  I = [1.4400355968191369669e-9 +/- 2.54e-29]  [cand 2243, nonzero 34, parallel 0]   | out: [1.4400355968191369669e-9 +/- 2.54e-29] overlap=True
+pair  2 -> ( 2, 0, 0) out  I = [6.5763378030354178072e-7 +/- 4.45e-27]  [cand 1852, nonzero 1852, parallel 0]
+pair  2 -> ( 2, 1, 0) in  I = [1.4400355968191369669e-9 +/- 2.54e-29]  [cand 2243, nonzero 34, parallel 0]   | out: [1.4400355968191369669e-9 +/- 2.54e-29] overlap=True
+pair  2 -> (13,-1,-1) in  I = [2.8723242235454402445e-8 +/- 4.12e-28]  [cand 301, nonzero 49, parallel 0]   | out: [2.8723242235454402445e-8 +/- 4.12e-28] overlap=True
+pair  2 -> (13,-1, 0) in  I = [2.9730750043472147749e-8 +/- 7.20e-29]  [cand 298, nonzero 41, parallel 0]   | out: [2.9730750043472147749e-8 +/- 7.20e-29] overlap=True
+pair  2 -> (13, 0,-1) in  I = [5.0069989395618950895e-8 +/- 2.73e-28]  [cand 1240, nonzero 237, parallel 0]   | out: [5.0069989395618950895e-8 +/- 2.73e-28] overlap=True
+pair  2 -> (13, 0, 0) in  I = [4.9490266329918083861e-8 +/- 4.71e-28]  [cand 1103, nonzero 189, parallel 0]   | out: [4.9490266329918083861e-8 +/- 4.71e-28] overlap=True
+pair  4 -> ( 4,-1, 0) in  I = [1.0310907439783901063e-9 +/- 7.26e-30]  [cand 2239, nonzero 32, parallel 0]   | out: [1.0310907439783901063e-9 +/- 7.26e-30] overlap=True
+pair  4 -> ( 4, 0, 0) out  I = [6.7264013284639011165e-7 +/- 2.35e-27]  [cand 2168, nonzero 2168, parallel 0]
+pair  4 -> ( 4, 1, 0) in  I = [1.0310907439783901063e-9 +/- 7.26e-30]  [cand 2239, nonzero 32, parallel 0]   | out: [1.0310907439783901063e-9 +/- 7.26e-30] overlap=True
+pair  4 -> ( 9, 0, 0) in  I = [4.5471044596645490009e-8 +/- 2.93e-28]  [cand 1274, nonzero 273, parallel 0]   | out: [4.5471044596645490009e-8 +/- 2.93e-28] overlap=True
+pair  4 -> ( 9, 0, 1) in  I = [5.8021855818470155778e-8 +/- 3.36e-28]  [cand 1370, nonzero 378, parallel 0]   | out: [5.8021855818470155778e-8 +/- 3.36e-28] overlap=True
+pair  4 -> ( 9, 1, 0) in  I = [2.6632576626872865813e-8 +/- 3.21e-28]  [cand 304, nonzero 49, parallel 0]   | out: [2.6632576626872865813e-8 +/- 3.21e-28] overlap=True
+pair  4 -> ( 9, 1, 1) in  I = [2.8920347418597562307e-8 +/- 1.31e-28]  [cand 299, nonzero 48, parallel 0]   | out: [2.8920347418597562307e-8 +/- 1.31e-28] overlap=True
+pair  5 -> ( 5,-1, 0) in  I = [1.5076931408614690350e-9 +/- 1.88e-29]  [cand 2244, nonzero 30, parallel 0]   | out: [1.5076931408614690350e-9 +/- 1.88e-29] overlap=True
+pair  5 -> ( 5, 0, 0) out  I = [6.4077876789527780075e-7 +/- 7.07e-28]  [cand 1622, nonzero 1622, parallel 0]
+pair  5 -> ( 5, 1, 0) in  I = [1.5076931408614690350e-9 +/- 1.88e-29]  [cand 2244, nonzero 30, parallel 0]   | out: [1.5076931408614690350e-9 +/- 1.88e-29] overlap=True
+pair  5 -> ( 8, 0, 0) in  I = [5.2116029447094679938e-8 +/- 2.55e-28]  [cand 1104, nonzero 214, parallel 0]   | out: [5.2116029447094679938e-8 +/- 2.55e-28] overlap=True
+pair  5 -> ( 8, 0, 1) in  I = [5.1810729664853991883e-8 +/- 4.97e-28]  [cand 1248, nonzero 269, parallel 0]   | out: [5.1810729664853991883e-8 +/- 4.97e-28] overlap=True
+pair  5 -> ( 8, 1, 0) in  I = [3.3355825892571159727e-8 +/- 2.38e-28]  [cand 342, nonzero 53, parallel 0]   | out: [3.3355825892571159727e-8 +/- 2.38e-28] overlap=True
+pair  5 -> ( 8, 1, 1) in  I = [2.8167005707030019639e-8 +/- 1.99e-28]  [cand 330, nonzero 42, parallel 0]   | out: [2.8167005707030019639e-8 +/- 1.99e-28] overlap=True
+pair  6 -> ( 6,-1, 0) in  I = [7.1435107937685640788e-10 +/- 2.70e-30]  [cand 2230, nonzero 22, parallel 0]   | out: [7.1435107937685640788e-10 +/- 2.70e-30] overlap=True
+pair  6 -> ( 6, 0, 0) out  I = [6.4361583298567454043e-7 +/- 1.48e-27]  [cand 1534, nonzero 1534, parallel 0]
+pair  6 -> ( 6, 1, 0) in  I = [7.1435107937685640788e-10 +/- 2.70e-30]  [cand 2230, nonzero 22, parallel 0]   | out: [7.1435107937685640788e-10 +/- 2.70e-30] overlap=True
+pair  6 -> (11,-1, 0) in  I = [5.3368629372445539275e-8 +/- 3.14e-28]  [cand 1101, nonzero 192, parallel 0]   | out: [5.3368629372445539275e-8 +/- 3.14e-28] overlap=True
+pair  6 -> (11,-1, 1) in  I = [5.1561129986364948575e-8 +/- 4.35e-28]  [cand 1217, nonzero 257, parallel 0]   | out: [5.1561129986364948575e-8 +/- 4.35e-28] overlap=True
+pair  6 -> (11, 0, 0) in  I = [2.4472633932303632536e-8 +/- 4.29e-28]  [cand 312, nonzero 44, parallel 0]   | out: [2.4472633932303632536e-8 +/- 4.29e-28] overlap=True
+pair  6 -> (11, 0, 1) in  I = [2.8636181867632963039e-8 +/- 4.61e-28]  [cand 272, nonzero 39, parallel 0]   | out: [2.8636181867632963039e-8 +/- 4.61e-28] overlap=True
+pair  7 -> ( 7,-1, 0) in  I = [1.4144963433474897160e-9 +/- 3.77e-29]  [cand 2245, nonzero 27, parallel 4]   | out: [1.4144963433474897160e-9 +/- 3.77e-29] overlap=True
+pair  7 -> ( 7, 0, 0) out  I = [6.8225614843453613428e-7 +/- 3.69e-27]  [cand 1864, nonzero 1864, parallel 0]
+pair  7 -> ( 7, 1, 0) in  I = [1.4144963433474897160e-9 +/- 3.77e-29]  [cand 2245, nonzero 27, parallel 4]   | out: [1.4144963433474897160e-9 +/- 3.77e-29] overlap=True
+pair  7 -> (10,-1, 0) in  I = [4.8341643884473181355e-8 +/- 2.29e-30]  [cand 1277, nonzero 259, parallel 0]   | out: [4.8341643884473181355e-8 +/- 2.29e-30] overlap=True
+pair  7 -> (10,-1, 1) in  I = [5.3145231604152462332e-8 +/- 4.44e-28]  [cand 1274, nonzero 252, parallel 0]   | out: [5.3145231604152462332e-8 +/- 4.44e-28] overlap=True
+pair  7 -> (10, 0, 0) in  I = [2.6097064627850179170e-8 +/- 2.28e-28]  [cand 290, nonzero 43, parallel 0]   | out: [2.6097064627850179170e-8 +/- 2.28e-28] overlap=True
+pair  7 -> (10, 0, 1) in  I = [2.7245278326415650809e-8 +/- 1.53e-28]  [cand 289, nonzero 39, parallel 0]   | out: [2.7245278326415650809e-8 +/- 1.53e-28] overlap=True
+pair  8 -> ( 5,-1,-1) in  I = [2.8167005707030019639e-8 +/- 1.99e-28]  [cand 330, nonzero 42, parallel 0]   | out: [2.8167005707030019639e-8 +/- 1.99e-28] overlap=True
+pair  8 -> ( 5,-1, 0) in  I = [3.3355825892571159727e-8 +/- 2.38e-28]  [cand 342, nonzero 53, parallel 0]   | out: [3.3355825892571159727e-8 +/- 2.38e-28] overlap=True
+pair  8 -> ( 5, 0,-1) in  I = [5.1810729664853991883e-8 +/- 4.97e-28]  [cand 1248, nonzero 269, parallel 0]   | out: [5.1810729664853991883e-8 +/- 4.97e-28] overlap=True
+pair  8 -> ( 5, 0, 0) in  I = [5.2116029447094679938e-8 +/- 2.55e-28]  [cand 1104, nonzero 214, parallel 0]   | out: [5.2116029447094679938e-8 +/- 2.55e-28] overlap=True
+pair  8 -> ( 8,-1, 0) in  I = [4.8031896078886825906e-9 +/- 4.40e-29]  [cand 2254, nonzero 37, parallel 0]   | out: [4.8031896078886825906e-9 +/- 4.40e-29] overlap=True
+pair  8 -> ( 8, 0, 0) out  I = [6.7227822953833058383e-7 +/- 1.78e-27]  [cand 2020, nonzero 2020, parallel 0]
+pair  8 -> ( 8, 1, 0) in  I = [4.8031896078886825906e-9 +/- 4.40e-29]  [cand 2254, nonzero 37, parallel 0]   | out: [4.8031896078886825906e-9 +/- 4.40e-29] overlap=True
+pair  9 -> ( 4,-1,-1) in  I = [2.8920347418597562307e-8 +/- 1.31e-28]  [cand 299, nonzero 48, parallel 0]   | out: [2.8920347418597562307e-8 +/- 1.31e-28] overlap=True
+pair  9 -> ( 4,-1, 0) in  I = [2.6632576626872865813e-8 +/- 3.21e-28]  [cand 304, nonzero 49, parallel 0]   | out: [2.6632576626872865813e-8 +/- 3.21e-28] overlap=True
+pair  9 -> ( 4, 0,-1) in  I = [5.8021855818470155778e-8 +/- 3.36e-28]  [cand 1370, nonzero 378, parallel 0]   | out: [5.8021855818470155778e-8 +/- 3.36e-28] overlap=True
+pair  9 -> ( 4, 0, 0) in  I = [4.5471044596645490009e-8 +/- 2.93e-28]  [cand 1274, nonzero 273, parallel 0]   | out: [4.5471044596645490009e-8 +/- 2.93e-28] overlap=True
+pair  9 -> ( 9,-1, 0) in  I = [2.4118075069420182412e-9 +/- 3.03e-29]  [cand 2275, nonzero 36, parallel 0]   | out: [2.4118075069420182412e-9 +/- 3.03e-29] overlap=True
+pair  9 -> ( 9, 0, 0) out  I = [6.5082958833068958284e-7 +/- 3.79e-27]  [cand 1954, nonzero 1954, parallel 0]
+pair  9 -> ( 9, 1, 0) in  I = [2.4118075069420182412e-9 +/- 3.03e-29]  [cand 2275, nonzero 36, parallel 0]   | out: [2.4118075069420182412e-9 +/- 3.03e-29] overlap=True
+pair 10 -> ( 7, 0,-1) in  I = [2.7245278326415650809e-8 +/- 1.53e-28]  [cand 289, nonzero 39, parallel 0]   | out: [2.7245278326415650809e-8 +/- 1.53e-28] overlap=True
+pair 10 -> ( 7, 0, 0) in  I = [2.6097064627850179170e-8 +/- 2.28e-28]  [cand 290, nonzero 43, parallel 0]   | out: [2.6097064627850179170e-8 +/- 2.28e-28] overlap=True
+pair 10 -> ( 7, 1,-1) in  I = [5.3145231604152462332e-8 +/- 4.44e-28]  [cand 1274, nonzero 252, parallel 0]   | out: [5.3145231604152462332e-8 +/- 4.44e-28] overlap=True
+pair 10 -> ( 7, 1, 0) in  I = [4.8341643884473181355e-8 +/- 2.29e-30]  [cand 1277, nonzero 259, parallel 0]   | out: [4.8341643884473181355e-8 +/- 2.29e-30] overlap=True
+pair 10 -> (10,-1, 0) in  I = [1.2621633548406935435e-9 +/- 3.72e-29]  [cand 2154, nonzero 22, parallel 0]   | out: [1.2621633548406935435e-9 +/- 3.72e-29] overlap=True
+pair 10 -> (10, 0, 0) out  I = [6.6249044604325339555e-7 +/- 2.70e-27]  [cand 1832, nonzero 1832, parallel 0]
+pair 10 -> (10, 1, 0) in  I = [1.2621633548406935435e-9 +/- 3.72e-29]  [cand 2154, nonzero 22, parallel 0]   | out: [1.2621633548406935435e-9 +/- 3.72e-29] overlap=True
+pair 11 -> ( 6, 0,-1) in  I = [2.8636181867632963039e-8 +/- 4.61e-28]  [cand 272, nonzero 39, parallel 0]   | out: [2.8636181867632963039e-8 +/- 4.61e-28] overlap=True
+pair 11 -> ( 6, 0, 0) in  I = [2.4472633932303632536e-8 +/- 4.29e-28]  [cand 312, nonzero 44, parallel 0]   | out: [2.4472633932303632536e-8 +/- 4.29e-28] overlap=True
+pair 11 -> ( 6, 1,-1) in  I = [5.1561129986364948575e-8 +/- 4.35e-28]  [cand 1217, nonzero 257, parallel 0]   | out: [5.1561129986364948575e-8 +/- 4.35e-28] overlap=True
+pair 11 -> ( 6, 1, 0) in  I = [5.3368629372445539275e-8 +/- 3.14e-28]  [cand 1101, nonzero 192, parallel 0]   | out: [5.3368629372445539275e-8 +/- 3.14e-28] overlap=True
+pair 11 -> (11,-1, 0) in  I = [2.3955052047958868021e-9 +/- 1.55e-29]  [cand 2205, nonzero 36, parallel 0]   | out: [2.3955052047958868021e-9 +/- 1.55e-29] overlap=True
+pair 11 -> (11, 0, 0) out  I = [6.5515918280570472208e-7 +/- 1.15e-28]  [cand 1842, nonzero 1842, parallel 0]
+pair 11 -> (11, 1, 0) in  I = [2.3955052047958868021e-9 +/- 1.55e-29]  [cand 2205, nonzero 36, parallel 0]   | out: [2.3955052047958868021e-9 +/- 1.55e-29] overlap=True
+pair 13 -> ( 2, 0, 0) in  I = [4.9490266329918083861e-8 +/- 4.71e-28]  [cand 1103, nonzero 189, parallel 0]   | out: [4.9490266329918083861e-8 +/- 4.71e-28] overlap=True
+pair 13 -> ( 2, 0, 1) in  I = [5.0069989395618950895e-8 +/- 2.73e-28]  [cand 1240, nonzero 237, parallel 0]   | out: [5.0069989395618950895e-8 +/- 2.73e-28] overlap=True
+pair 13 -> ( 2, 1, 0) in  I = [2.9730750043472147749e-8 +/- 7.20e-29]  [cand 298, nonzero 41, parallel 0]   | out: [2.9730750043472147749e-8 +/- 7.20e-29] overlap=True
+pair 13 -> ( 2, 1, 1) in  I = [2.8723242235454402445e-8 +/- 4.12e-28]  [cand 301, nonzero 49, parallel 0]   | out: [2.8723242235454402445e-8 +/- 4.12e-28] overlap=True
+pair 13 -> (13,-1, 0) in  I = [1.0628624860936026831e-9 +/- 3.95e-29]  [cand 2245, nonzero 32, parallel 0]   | out: [1.0628624860936026831e-9 +/- 3.95e-29] overlap=True
+pair 13 -> (13, 0, 0) out  I = [6.3827405096592531936e-7 +/- 1.36e-27]  [cand 1544, nonzero 1544, parallel 0]
+pair 13 -> (13, 1, 0) in  I = [1.0628624860936026831e-9 +/- 3.95e-29]  [cand 2245, nonzero 32, parallel 0]   | out: [1.0628624860936026831e-9 +/- 3.95e-29] overlap=True
+pair 14 -> ( 0, 0,-1) in  I = [2.6926511100934846113e-8 +/- 6.32e-29]  [cand 326, nonzero 44, parallel 0]   | out: [2.6926511100934846113e-8 +/- 6.32e-29] overlap=True
+pair 14 -> ( 0, 0, 0) in  I = [2.7348762328959013983e-8 +/- 9.52e-29]  [cand 300, nonzero 49, parallel 0]   | out: [2.7348762328959013983e-8 +/- 9.52e-29] overlap=True
+pair 14 -> ( 0, 1,-1) in  I = [5.5045522496732801992e-8 +/- 3.50e-29]  [cand 1241, nonzero 273, parallel 0]   | out: [5.5045522496732801992e-8 +/- 3.50e-29] overlap=True
+pair 14 -> ( 0, 1, 0) in  I = [4.5781068434068681685e-8 +/- 1.93e-28]  [cand 1235, nonzero 247, parallel 0]   | out: [4.5781068434068681685e-8 +/- 1.93e-28] overlap=True
+pair 14 -> (14,-1, 0) in  I = [1.2793139587678765977e-9 +/- 1.31e-29]  [cand 2247, nonzero 22, parallel 0]   | out: [1.2793139587678765977e-9 +/- 1.31e-29] overlap=True
+pair 14 -> (14, 0, 0) out  I = [6.5764716972219794631e-7 +/- 2.06e-27]  [cand 1920, nonzero 1920, parallel 0]
+pair 14 -> (14, 1, 0) in  I = [1.2793139587678765977e-9 +/- 1.31e-29]  [cand 2247, nonzero 22, parallel 0]   | out: [1.2793139587678765977e-9 +/- 1.31e-29] overlap=True
+time 297.8 s
+sum of I = [9.85385507774997941712454130604e-6 +/- 5.97e-37]
+cell area = [5.55163885326056900346202230279 +/- 3.87e-30]
+p = [2.82491312131011448500417689379e-7 +/- 2.59e-37]
+p midpoint [2.824913121310114485004177e-7 +/- 1.07e-32]  radius [6.3154e-73 +/- 2.89e-78]
+symmetry check I(P,Q+s) vs I(Q,P-s): mismatches = 0 of 84
+enclosure lower end >= [2.824913121310114485004177e-7 +/- 1.07e-32]   upper end <= [2.824913121310114485004177e-7 +/- 1.07e-32]
+1/p = [3539931.874210093928718548 +/- 3.75e-19]   largest M with M*hi < 1 (hi = upper end): 3539931
+   check M*p < 1: True   (M+1)*p < 1 certain? False  (M+1)*p > 1 certain? True

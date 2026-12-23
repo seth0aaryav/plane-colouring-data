@@ -1,0 +1,2 @@
+# cell area A = 5.570678712835036, N = 12, max edge length = 0.010206
+selftest: 20000 points x all targets; cases with arc>0: 20102; max |exact arc - brute force arc (400000 angles)| = 2.529e-05 (resolution 1.571e-05); sums 90.376177891 vs 90.376300733; alternation failures 0

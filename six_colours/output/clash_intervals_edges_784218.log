@@ -1,0 +1,4 @@
+exact part: 12 tiles, 4820 corners, every side matched, all tiles simple, areas add up
+blank = 0 / 205521769065059324156 = 0.000000000e+00
+clash between 1.275154390e-06 and 1.275154836e-06   (own tile 58.4%, other tiles 41.6%; 84 tile pairs, 154119088 boxes, 3.9s)
+RESULT: every unit-distance graph with at most 784218 edges can be coloured with six colours

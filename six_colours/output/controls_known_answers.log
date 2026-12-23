@@ -1,0 +1,45 @@
+s1_stripes {'sweep': 'np.float64(0.11792711885997009)', 'sweep_bigK': 'np.float64(0.11792711885997009)', 'rect_mp': '0.1179271188599700742', 'closed': '0.1179271188599700742', 'blank': 0.0} 0.5s
+s1b_stripes_slanted_perm {'sweep': 'np.float64(0.11792711885997009)', 'sweep_bigK': 'np.float64(0.11792711885997009)', 'rect_mp': '0.1179271188599700742', 'closed': '0.1179271188599700742', 'blank': 0.0} 0.6s
+s1c_stripes_tall_invperm {'sweep': 'np.float64(0.11792711885997009)', 'sweep_bigK': 'np.float64(0.11792711885997009)', 'rect_mp': '0.1179271188599700742', 'closed': '0.1179271188599700742', 'blank': 0.0} 0.3s
+s1d_stripes_narrow {'sweep': 'np.float64(0.284141481913359)', 'sweep_bigK': 'np.float64(0.284141481913359)', 'rect_mp': '0.28414148191335910083', 'closed': '0.28414148191335910083', 'blank': 0.0} 1.6s
+s2_bricks {'sweep': 'np.float64(0.22086049704959518)', 'sweep_bigK': 'np.float64(0.22086049704959518)', 'rect_mp': '0.22086049704959529675', 'blank': 0.0} 1.1s
+s3_tall_bricks_perm3 {'sweep': 'np.float64(0.04776225856336532)', 'sweep_bigK': 'np.float64(0.04776225856336532)', 'rect_mp': '0.047762258563365279248', 'blank': 0.0} 0.1s
+s4_small_bricks {'sweep': 'np.float64(0.17003791427116013)', 'sweep_bigK': 'np.float64(0.17003791427116013)', 'rect_mp': '0.17003791427116019047', 'blank': 0.0} 2.7s
+s5_slanted_triangles_perm6 {'sweep': 'np.float64(0.22695951277275778)', 'sweep_bigK': 'np.float64(0.22695951277275778)', 'blank': 0.0} 0.1s
+s6_bricks_blank {'sweep': 'np.float64(0.16504629592022793)', 'sweep_bigK': 'np.float64(0.16504629592022793)', 'rect_mp': '0.16504629592022802085', 'blank': 0.22225431813468433} 0.9s
+s7_L_tiles_perm {'sweep': 'np.float64(0.13386727946905536)', 'sweep_bigK': 'np.float64(0.13386727946905536)', 'rect_mp': '0.13386727946905528284', 'blank': 0.0} 7.6s
+s8_stripes_fine_unit {'sweep': 'np.float64(0.11319261529472087)', 'sweep_bigK': 'np.float64(0.11319261529472087)', 'rect_mp': '0.11319261529472711894', 'closed': '0.11319261529472711894', 'blank': 0.0} 0.3s
+s1_stripes                   eps 1e-13  [1.179271130e-01, 1.179271254e-01] truth 0.1179271188599701  width/truth 1.1e-07  pos 0.473  CONTAINS  blank ok  pairs 30 boxes 7843296 0.6s
+s1_stripes                   eps 1e-15  [1.179271185e-01, 1.179271192e-01] truth 0.1179271188599701  width/truth 5.9e-09  pos 0.514  CONTAINS  blank ok  pairs 30 boxes 38646048 2.8s
+s1_stripes                   eps 1e-17  [1.179271187e-01, 1.179271190e-01] truth 0.1179271188599701  width/truth 2.5e-09  pos 0.533  CONTAINS  blank ok  pairs 30 boxes 154226016 11.1s
+s1b_stripes_slanted_perm     eps 1e-13  [1.179271130e-01, 1.179271254e-01] truth 0.1179271188599701  width/truth 1.1e-07  pos 0.473  CONTAINS  blank ok  pairs 30 boxes 7843296 0.5s
+s1b_stripes_slanted_perm     eps 1e-15  [1.179271185e-01, 1.179271192e-01] truth 0.1179271188599701  width/truth 5.9e-09  pos 0.514  CONTAINS  blank ok  pairs 30 boxes 38646048 2.6s
+s1b_stripes_slanted_perm     eps 1e-17  [1.179271187e-01, 1.179271190e-01] truth 0.1179271188599701  width/truth 2.5e-09  pos 0.533  CONTAINS  blank ok  pairs 30 boxes 154226016 10.0s
+s1c_stripes_tall_invperm     eps 1e-13  [1.179271132e-01, 1.179271243e-01] truth 0.1179271188599701  width/truth 9.4e-08  pos 0.510  CONTAINS  blank ok  pairs 18 boxes 20843136 1.3s
+s1c_stripes_tall_invperm     eps 1e-15  [1.179271184e-01, 1.179271193e-01] truth 0.1179271188599701  width/truth 7.6e-09  pos 0.511  CONTAINS  blank ok  pairs 18 boxes 84912864 5.6s
+s1c_stripes_tall_invperm     eps 1e-17  [1.179271179e-01, 1.179271199e-01] truth 0.1179271188599701  width/truth 1.7e-08  pos 0.480  CONTAINS  blank ok  pairs 18 boxes 399989232 24.4s
+s1d_stripes_narrow           eps 1e-13  [2.841414633e-01, 2.841415074e-01] truth 0.2841414819133591  width/truth 1.6e-07  pos 0.422  CONTAINS  blank ok  pairs 102 boxes 10739208 0.6s
+s1d_stripes_narrow           eps 1e-15  [2.841414809e-01, 2.841414831e-01] truth 0.2841414819133591  width/truth 7.7e-09  pos 0.461  CONTAINS  blank ok  pairs 102 boxes 51761208 2.8s
+s1d_stripes_narrow           eps 1e-17  [2.841414818e-01, 2.841414821e-01] truth 0.2841414819133591  width/truth 1.1e-09  pos 0.378  CONTAINS  blank ok  pairs 102 boxes 228838824 13.0s
+s2_bricks                    eps 1e-13  [2.208604831e-01, 2.208605104e-01] truth 0.2208604970495953  width/truth 1.2e-07  pos 0.511  CONTAINS  blank ok  pairs 54 boxes 9783024 0.6s
+s2_bricks                    eps 1e-15  [2.208604964e-01, 2.208604977e-01] truth 0.2208604970495953  width/truth 5.9e-09  pos 0.500  CONTAINS  blank ok  pairs 54 boxes 46294272 3.0s
+s2_bricks                    eps 1e-17  [2.208604969e-01, 2.208604972e-01] truth 0.2208604970495953  width/truth 1.4e-09  pos 0.499  CONTAINS  blank ok  pairs 54 boxes 218796624 12.0s
+s3_tall_bricks_perm3         eps 1e-13  [4.776225657e-02, 4.776226180e-02] truth 0.04776225856336528  width/truth 1.1e-07  pos 0.381  CONTAINS  blank ok  pairs 9 boxes 3816336 0.2s
+s3_tall_bricks_perm3         eps 1e-15  [4.776225847e-02, 4.776225872e-02] truth 0.04776225856336528  width/truth 5.2e-09  pos 0.373  CONTAINS  blank ok  pairs 9 boxes 19308552 1.1s
+s3_tall_bricks_perm3         eps 1e-17  [4.776225850e-02, 4.776225863e-02] truth 0.04776225856336528  width/truth 2.7e-09  pos 0.487  CONTAINS  blank ok  pairs 9 boxes 85788192 4.8s
+s4_small_bricks              eps 1e-13  [1.700378815e-01, 1.700379518e-01] truth 0.1700379142711602  width/truth 4.1e-07  pos 0.466  CONTAINS  blank ok  pairs 150 boxes 7206120 0.4s
+s4_small_bricks              eps 1e-15  [1.700379130e-01, 1.700379159e-01] truth 0.1700379142711602  width/truth 1.7e-08  pos 0.438  CONTAINS  blank ok  pairs 150 boxes 35390952 1.9s
+s4_small_bricks              eps 1e-17  [1.700379142e-01, 1.700379144e-01] truth 0.1700379142711602  width/truth 1.2e-09  pos 0.356  CONTAINS  blank ok  pairs 150 boxes 155171976 7.8s
+s5_slanted_triangles_perm6   eps 1e-13  [2.269594680e-01, 2.269595568e-01] truth 0.2269595127727578  width/truth 3.9e-07  pos 0.504  CONTAINS  blank ok  pairs 90 boxes 22229130 1.2s
+s5_slanted_triangles_perm6   eps 1e-15  [2.269595105e-01, 2.269595150e-01] truth 0.2269595127727578  width/truth 2.0e-08  pos 0.505  CONTAINS  blank ok  pairs 90 boxes 103254954 5.4s
+s5_slanted_triangles_perm6   eps 1e-17  [2.269595122e-01, 2.269595134e-01] truth 0.2269595127727578  width/truth 5.3e-09  pos 0.477  CONTAINS  blank ok  pairs 90 boxes 492965694 25.0s
+s6_bricks_blank              eps 1e-13  [1.650462852e-01, 1.650463030e-01] truth 0.165046295920228  width/truth 1.1e-07  pos 0.602  CONTAINS  blank ok  pairs 45 boxes 7466920 0.4s
+s6_bricks_blank              eps 1e-15  [1.650462954e-01, 1.650462962e-01] truth 0.165046295920228  width/truth 4.8e-09  pos 0.650  CONTAINS  blank ok  pairs 45 boxes 34703440 1.8s
+s6_bricks_blank              eps 1e-17  [1.650462958e-01, 1.650462961e-01] truth 0.165046295920228  width/truth 1.8e-09  pos 0.401  CONTAINS  blank ok  pairs 45 boxes 157843560 7.3s
+s7_L_tiles_perm              eps 1e-13  [1.338672695e-01, 1.338672894e-01] truth 0.1338672794690553  width/truth 1.5e-07  pos 0.501  CONTAINS  blank ok  pairs 62 boxes 8394880 0.4s
+s7_L_tiles_perm              eps 1e-15  [1.338672789e-01, 1.338672800e-01] truth 0.1338672794690553  width/truth 8.2e-09  pos 0.517  CONTAINS  blank ok  pairs 62 boxes 39891244 1.9s
+s7_L_tiles_perm              eps 1e-17  [1.338672793e-01, 1.338672796e-01] truth 0.1338672794690553  width/truth 2.2e-09  pos 0.564  CONTAINS  blank ok  pairs 62 boxes 188802404 8.7s
+s8_stripes_fine_unit         eps 1e-13  [1.131926080e-01, 1.131926224e-01] truth 0.1131926152947271  width/truth 1.3e-07  pos 0.507  CONTAINS  blank ok  pairs 18 boxes 15702672 0.8s
+s8_stripes_fine_unit         eps 1e-15  [1.131926149e-01, 1.131926157e-01] truth 0.1131926152947271  width/truth 7.1e-09  pos 0.493  CONTAINS  blank ok  pairs 18 boxes 70480656 3.6s
+s8_stripes_fine_unit         eps 1e-17  [1.131926146e-01, 1.131926160e-01] truth 0.1131926152947271  width/truth 1.2e-08  pos 0.496  CONTAINS  blank ok  pairs 18 boxes 322629840 16.0s
+failures: 0

@@ -41,3 +41,9 @@ Assume the proofs in OpenAI (2026), *The Euclidean plane is not five-colorable*,
 disk of radius larger than 2 + 1/sqrt3 = 2.5773... contains a finite unit-distance graph that is not 5-colourable.
 This upper bound depends on how those proofs read the colouring, not only on their stated theorem, so it is listed
 here as conditional. It has not been peer reviewed.
+
+## Earlier and better
+
+A 5-colouring of a larger disk, of radius 1.158086135, was found by Tom Sirgedas and computed by Aubrey de Grey in the comments
+to the fifteenth Polymath16 thread (7 and 8 January 2020); the one known before had radius 1.090961732. So 1.08 is not the
+best known bound. This folder adds a colouring with an exact description and a checker.

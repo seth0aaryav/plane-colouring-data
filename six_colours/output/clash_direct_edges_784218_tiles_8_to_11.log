@@ -1,0 +1,6 @@
+# cell area A = 5.570678712835036, N = 12, max edge length = 0.010206
+  poly  8 col 0: int L (same polygon) = 2.167187091e-06, (other polygons) = 1.549392780e-06
+  poly  9 col 5: int L (same polygon) = 2.169291183e-06, (other polygons) = 1.549136808e-06
+  poly 10 col 4: int L (same polygon) = 2.172355045e-06, (other polygons) = 1.545305826e-06
+  poly 11 col 1: int L (same polygon) = 2.165691649e-06, (other polygons) = 1.547362200e-06
+DET m=64 h=3.814697e-06 evals=360609126 support_area=4.809128462e-03  intL=1.486572258076e-05  p=4.247154347475e-07  p_self=2.478321940299e-07  p_other=1.768832407175e-07  altfail=0
