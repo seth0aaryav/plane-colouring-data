@@ -6,9 +6,8 @@
 3. For every d from **0.29112** to 0.307 the plane has a 6-colouring in which five colours contain no two points at
    distance 1 and the sixth contains no two points at distance d (before: from 0.3018728).
 
-The earlier values are from Magic, *Six colors on finite point sets*, Electric Math, 21 December 2026. The proofs are in the
-section "Six colours for graphs with few edges or few vertices" of the
-[paper](../paper_exact_r5/). Status: checked by the programs below, not peer reviewed. Result 2 also uses the published bound for the
+The earlier values are from Magic, *Six colors on finite point sets*, Electric Math, 21 December 2026. The argument is
+given below. Status: checked by the programs below, not peer reviewed. Result 2 also uses the published bound for the
 crossing number of Buengener and Kaufmann (arXiv:2409.01733) and Buengener, Franz, Kaufmann and Pfister (arXiv:2505.24364).
 
 ![The two tilings](picture_tilings.png)
@@ -25,6 +24,20 @@ p (the chance that a random unit segment has both ends in one colour), n b + m p
 
 Format: `D` is the unit (coordinates are whole numbers divided by D), `U` and `W` are the periods, `N` the number of tiles; then one line
 per tile with its colour (-1 is blank), its number of corners and the corners, counter-clockwise.
+
+## The argument
+
+1. Random placement (Pritikin 1998, with the cost of the edges from O'Neill, Kirkby, Astra and Fable 2026). Rotate and translate the
+   graph at random. The expected number of blank vertices and one-coloured edges together is n b + m p. If this is below 1, some
+   placement has neither and no vertex on a border, so the colours of the tiles are a proper 6-colouring.
+2. Border formula. Let P and Q be polygons with their borders run counter-clockwise. The measure of the pairs (x, angle) with x in P and
+   x + e^(i angle) in Q is minus the sum, over the sides s of P and t of Q, of (direction of s . direction of t) times the double
+   integral of g(y - x) over s and t, where g(z) = max(0, ln|z|). Reason: the Laplacian of g is the arc length on the unit circle, and
+   the divergence theorem is used in x and in y. For disjoint interiors max(0, -ln|z|) gives the same value. Summed over all pairs
+   of tiles of one colour and divided by 2 pi and the area of the cell this is p.
+3. Number of edges (Magic 2026). If some unit-distance graph with at most 25,148 vertices is not 6-colourable, there is one with exactly
+   25,148 vertices and fewer than 1,292,235 edges. This compares the crossings of the arcs between neighbours on the unit circles with
+   the bound 6E - (266/9)(N - 2) for the crossing number; `edge_cap.py` does the count in exact arithmetic.
 
 ## Check it
 
