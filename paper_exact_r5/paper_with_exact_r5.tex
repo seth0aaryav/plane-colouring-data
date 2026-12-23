@@ -33,7 +33,7 @@
 \title[5-chromatic unit-distance graphs in small disks]{Five-chromatic unit-distance graphs in small disks\\ and the exact value of $r_5$}
 \author{Aaryav Seth}
 \address{Independent researcher}
-\date{16 December 2026}
+\date{24 December 2026}
 
 \begin{document}
 \begin{abstract}
@@ -87,7 +87,7 @@ off-centre disk of radius $1$, all $31069$ points of the gadget fail to force th
 the pair, and we check the recently announced $440$- and $442$-vertex graphs in exact arithmetic. All data and code are
 public.
 We also give an exactly checked 5-colouring of an open disk of radius $1.08$, so every unit-distance graph in it
-is 5-colourable.
+is 5-colourable, and we show that every unit-distance graph with at most $784218$ edges or at most $25148$ vertices is 6-colourable.
 \end{abstract}
 
 \maketitle
@@ -200,7 +200,8 @@ exact value of $r_5$ comes from a different, non-constructive argument, describe
 Section~\ref{sec:r5} studies how Parts' radius-$1$ construction could be pushed below radius $1$, with certified
 negative results, an off-centre mirror construction and an open question, and Section~\ref{sec:open} describes what else we tried at radius $1$.
 Sections~\ref{ex:sec:prelim}--\ref{ex:sec:threecircle} prove the exact value of $r_5$, and Section~\ref{sec:r6} gives a
-5-colouring of a disk of radius $1.08$.
+5-colouring of a disk of radius $1.08$. Section~\ref{sec:six} shows that a unit-distance graph that needs seven colours has more
+than $25148$ vertices and more than $784218$ edges.
 
 \subsection{The exact value of $r_5$}\label{ex:subsec:exact}
 
@@ -2289,6 +2290,85 @@ translation moves its vertices off the nine circles and keeps them in $D$, and c
 gives a proper 5-colouring.
 \end{proof}
 
+\section{Six colours}\label{sec:six}
+
+If the plane has no proper 6-colouring, then some finite unit-distance graph needs seven colours~\cite{dbe}. Pritikin~\cite{pritikin}
+showed that such a graph has more than $6197$ vertices. The best bounds before this note are due to Magic~\cite{magic}: more than $21222$ vertices and
+more than $523769$ edges.
+
+\begin{theorem}\label{thm:six}
+Every finite unit-distance graph with at most $784218$ edges is 6-colourable, and so is every finite unit-distance graph with at most
+$25148$ vertices.
+\end{theorem}
+
+\begin{proof}
+Take a periodic tiling of the plane by polygons, each in one of six colours or blank. Let $b$ be the share of the plane that is blank, and $p$ the
+probability that a random unit segment has both ends in one colour. Place a unit-distance graph with $n$ vertices and $m$ edges at
+random on the tiling. If $nb+mp<1$, then some placement has no blank vertex, no vertex on a border and no edge with both ends in one
+colour, so the graph is 6-colourable. This argument is from~\cite{pritikin} for $p=0$ and from~\cite{oneill} in general.
+
+We start from the tiling of Ezra~\cite{ezra} in the form used in~\cite{magic}, with $12$ large tiles per period, and move all borders to
+make $p$ small. For polygons $P,Q$ with borders run counter-clockwise, the pairs $(x,\theta)$ with $x\in P$ and $x+e^{i\theta}\in Q$ have measure
+\begin{equation}\label{eq:border}
+-\int_{\partial P}\int_{\partial Q}\max(0,\ln|y-x|)\;dy\cdot dx,
+\end{equation}
+since the Laplacian of $\max(0,\ln|z|)$ is the arc length on the unit circle. Summing over the pairs of tiles of one colour and dividing by
+$2\pi$ times the area of a period gives $p$. The first tiling of Table~\ref{tab:six} has $b=0$ and $p<1.2751546\cdot10^{-6}$, so $784218\,p<1$.
+
+For the vertices, the count of crossings in~\cite{magic}, which uses the bounds of~\cite{buengener,fiveplanar} for the crossing number, shows the following: if some
+unit-distance graph with at most $25148$ vertices is not 6-colourable, then there is one with $25148$ vertices and fewer than $1292235$ edges.
+The second tiling has $b<2.524715\cdot10^{-5}$ and $p<2.824914\cdot10^{-7}$, so $nb+mp<0.63492+0.36505<1$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Tiling & Blank share $b$ & Clash rate $p$ & Edges & Vertices \\
+\midrule
+Ezra~\cite{ezra} & $5.8814\cdot10^{-5}$ & $0$ & --- & $17002$ \\
+Magic~\cite{magic} & $0$ & $1.9093\cdot10^{-6}$ & $523769$ & --- \\
+Magic~\cite{magic} & $3.8535\cdot10^{-5}$ & $1.9991\cdot10^{-7}$ & --- & $21222$ \\
+This note, $4820$ sides & $0$ & $1.2752\cdot10^{-6}$ & $\mathbf{784218}$ & --- \\
+This note, $4890$ sides & $2.5248\cdot10^{-5}$ & $2.8250\cdot10^{-7}$ & --- & $\mathbf{25148}$ \\
+\bottomrule
+\end{tabular}
+\caption{Tilings with six colours. Every unit-distance graph with at most the given number of edges or vertices is
+6-colourable. The values of $b$ and $p$ are rounded up.}
+\label{tab:six}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_six.pdf}
+\caption{The two tilings of Theorem~\ref{thm:six}. Left: one period is framed. Right: a blank tile (white), about $100$ times larger.}
+\label{fig:six}
+\end{figure}
+
+The corners are whole numbers in units of $2^{-32}$, and the tiling property was checked exactly by three programs. Two independent programs evaluate~\eqref{eq:border}
+in interval arithmetic. A third computes $p$ on a grid without~\eqref{eq:border} and agrees to two parts in a million.
+
+The sixth colour can also avoid a distance $d$ of its own. Colourings of this kind are known for $0.3064832\le d\le0.6818709$~\cite{zero} and from
+$0.3018728$ on~\cite{magic}.
+
+\begin{theorem}\label{thm:range}
+For every $d$ with $0.29112\le d\le0.307$ the plane has a 6-colouring in which the first five colours contain no two points at
+distance $1$ and the sixth contains no two points at distance $d$.
+\end{theorem}
+
+\begin{proof}
+The colourings are periodic tilings (Figure~\ref{fig:range}), given by $45$ pieces in $d$. On each piece the periods are fixed and the corners move linearly in $d$. A
+program checks in whole numbers, for all $d$ of a piece at once, that the tiles cover the plane with disjoint interiors, that the forbidden
+distances occur only between corners, and that these corners can be coloured without conflict. Two more programs confirm all pieces.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_range.pdf}
+\caption{The colourings of Theorem~\ref{thm:range} at both ends of the interval. The sixth colour is red.}
+\label{fig:range}
+\end{figure}
+
 \section{Open questions}\label{sec:open}\label{ex:sec:questions}
 Is there a proof of Proposition~\ref{ex:prop:dagger} by hand? The minimum of its margin is attained at the two
 corners, so a first-order analysis there, with crude bounds elsewhere, might suffice.
@@ -2333,7 +2413,7 @@ the check of Section~\ref{sec:deneve} is
 certification of Section~\ref{sec:verify} and every colouring by an exact check on the complete unit-distance graph,
 so each claim can be re-checked independently. The certificates for Propositions~\ref{ex:prop:N4} and~\ref{ex:prop:dagger} are
 in the folder \texttt{r5/below\_one/certificates\_exact}, and the colouring of Theorem~\ref{thm:r6} with its checker
-is in the folder \texttt{r6}.
+is in the folder \texttt{r6}. The tilings of Section~\ref{sec:six} with their checkers are in the folder \texttt{six\_colours}.
 \end{sloppypar}
 
 \section*{Acknowledgements}
@@ -2385,6 +2465,20 @@ relations, \emph{Indag. Math.} 13 (1951), 369--373.
 \url{https://github.com/openai/math}, folder
 \nolinkurl{preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026}; Lean formalisation in
 \texttt{lean/OAI}.
+\bibitem{pritikin} D.~Pritikin, All unit-distance graphs of order 6197 are 6-colorable, \emph{J. Combin. Theory Ser. B} 73
+(1998), 159--163.
+\bibitem{oneill} C.~O'Neill, M.~Kirkby, Astra and Fable, Six colours suffice for every unit-distance graph with at most 10,689
+vertices or 245,510 edges, 24 November 2026, \url{https://charlesponeill.com/maths-releases/hadwiger-nelson/hadwiger-nelson.pdf}.
+\bibitem{ezra} L.~Ezra, A periodic partial six-coloring of the plane and a bound for unit-distance graphs, December 2026,
+\url{https://github.com/levvy0g/hadwiger-nelson-17002}.
+\bibitem{magic} Magic, Six colors on finite point sets, Electric Math, 21 December 2026,
+\url{https://electricmath.dev/research/discrete-geometry/six-colour-bounds}.
+\bibitem{buengener} A.~B\"ungener and M.~Kaufmann, Improving the crossing lemma by characterizing dense 2-planar and 3-planar
+graphs, arXiv:2409.01733 (2024).
+\bibitem{fiveplanar} A.~B\"ungener, J.~Franz, M.~Kaufmann and M.~Pfister, A first view on the density of 5-planar graphs,
+arXiv:2505.24364 (2025).
+\bibitem{zero} N.~Pelleriti, K.~Plato, M.~Zimmer and S.~Pokutta, Zero: programming long-horizon mathematical research across agents
+and tools, arXiv:2612.25223 (2026).
 \end{thebibliography}
 
 \end{document}
