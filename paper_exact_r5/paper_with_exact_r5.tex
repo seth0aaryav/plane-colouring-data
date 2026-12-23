@@ -2290,84 +2290,191 @@ translation moves its vertices off the nine circles and keeps them in $D$, and c
 gives a proper 5-colouring.
 \end{proof}
 
-\section{Six colours}\label{sec:six}
+\section{Six colours for graphs with few edges or few vertices}\label{sec:six}
 
-If the plane has no proper 6-colouring, then some finite unit-distance graph needs seven colours~\cite{dbe}. Pritikin~\cite{pritikin}
-showed that such a graph has more than $6197$ vertices. The best bounds before this note are due to Magic~\cite{magic}: more than $21222$ vertices and
-more than $523769$ edges.
+If the plane has no proper 6-colouring, then some finite unit-distance graph needs seven colours~\cite{dbe}. Pritikin~\cite{pritikin} showed
+that such a graph has more than $6197$ vertices, and Parts~\cite{partssix} raised this to $6992$. Since November the bound moved three times: O'Neill, Kirkby, Astra
+and Fable~\cite{oneill} reached $10689$ vertices or $245510$ edges, Ezra~\cite{ezra} $17002$ vertices, and Magic~\cite{magic} $21222$ vertices or $523769$ edges.
 
 \begin{theorem}\label{thm:six}
 Every finite unit-distance graph with at most $784218$ edges is 6-colourable, and so is every finite unit-distance graph with at most
 $25148$ vertices.
 \end{theorem}
 
+\subsection{Placing a graph on a tiling}
+
+A \emph{tiling} here is a finite list of polygons, each blank or in one of six colours, with two period vectors $U$ and $W$, such that the
+translates of the polygons by $\Z U+\Z W$ cover the plane and have disjoint interiors. Let $A=|\det(U,W)|$ be the area of a period, $b$ the share of the plane that
+is blank, and $p$ the probability that a random unit segment, uniform in position modulo the periods and in direction, has both ends in the
+interiors of tiles of one colour. We call $p$ the \emph{clash rate}.
+
+\begin{lemma}\label{lem:place}
+Let $G$ be a unit-distance graph with $n$ vertices and $m$ edges. If a tiling has $nb+mp<1$, then $G$ is 6-colourable.
+\end{lemma}
+
 \begin{proof}
-Take a periodic tiling of the plane by polygons, each in one of six colours or blank. Let $b$ be the share of the plane that is blank, and $p$ the
-probability that a random unit segment has both ends in one colour. Place a unit-distance graph with $n$ vertices and $m$ edges at
-random on the tiling. If $nb+mp<1$, then some placement has no blank vertex, no vertex on a border and no edge with both ends in one
-colour, so the graph is 6-colourable. This argument is from~\cite{pritikin} for $p=0$ and from~\cite{oneill} in general.
-
-We start from the tiling of Ezra~\cite{ezra} in the form used in~\cite{magic}, with $12$ large tiles per period, and move all borders to
-make $p$ small. For polygons $P,Q$ with borders run counter-clockwise, the pairs $(x,\theta)$ with $x\in P$ and $x+e^{i\theta}\in Q$ have measure
-\begin{equation}\label{eq:border}
--\int_{\partial P}\int_{\partial Q}\max(0,\ln|y-x|)\;dy\cdot dx,
-\end{equation}
-since the Laplacian of $\max(0,\ln|z|)$ is the arc length on the unit circle. Summing over the pairs of tiles of one colour and dividing by
-$2\pi$ times the area of a period gives $p$. The first tiling of Table~\ref{tab:six} has $b=0$ and $p<1.2751546\cdot10^{-6}$, so $784218\,p<1$.
-
-For the vertices, the count of crossings in~\cite{magic}, which uses the bounds of~\cite{buengener,fiveplanar} for the crossing number, shows the following: if some
-unit-distance graph with at most $25148$ vertices is not 6-colourable, then there is one with $25148$ vertices and fewer than $1292235$ edges.
-The second tiling has $b<2.524715\cdot10^{-5}$ and $p<2.824914\cdot10^{-7}$, so $nb+mp<0.63492+0.36505<1$.
+Rotate $G$ by a random angle and translate it by a random vector of a period. Each vertex is blank with probability $b$ and on a border with probability
+$0$, and each edge has both ends in one colour with probability $p$. The expected number of blank vertices and one-coloured edges is $nb+mp<1$, so some
+placement has none of either and no vertex on a border. Colouring each vertex by its tile gives a proper 6-colouring.
 \end{proof}
+
+For $p=0$ this is in~\cite{pritikin}, For $p=0$ this is in~\cite{pritikin}, and the term $mp$ was added in~\cite{oneill}. For $b=0$ only the number of edges counts.
+
+For polygons $P,Q$ let $\mu(P,Q)$ be the measure of the pairs $(x,\theta)$ with $x\in P$, $0\le\theta<2\pi$ and $x+e^{i\theta}\in Q$. Then $2\pi A\,p$ is the sum
+of $\mu(P,Q)$ over the coloured tiles $P$ of one period and all tiles $Q$ of the plane with the colour of $P$, including $Q=P$.
+
+\begin{lemma}\label{lem:border}
+Let $P,Q$ be simple polygons with sides $s$ and $t$ run counter-clockwise, in the directions of the unit vectors $\tau_s$ and $\tau_t$, and let $g(z)=\max(0,\ln|z|)$. Then
+\begin{equation}\label{eq:border}
+\mu(P,Q)=-\sum_{s,t}(\tau_s\cdot\tau_t)\int_s\int_t g(y-x)\,|dy|\,|dx|.
+\end{equation}
+If the interiors of $P$ and $Q$ are disjoint, the same holds with $h(z)=\max(0,-\ln|z|)$ in place of $g$.
+\end{lemma}
+
+\begin{proof}
+The function $g$ is harmonic off the unit circle and its radial derivative jumps from $0$ to $1$ there, so $\Delta g$ is the arc length on
+the unit circle and $\mu(P,Q)=\int_P\int_Q\Delta g(y-x)\,dy\,dx$. The divergence theorem in $y$ and in $x$ gives~\eqref{eq:border} with the outer normals in place of $\tau_s$ and
+$\tau_t$; the sign comes from $\nabla_xg(y-x)=-\nabla_yg(y-x)$, and turning both normals by a right angle does not change their product. As
+$g-h=\ln|z|$ has Laplacian $2\pi\delta_0$, replacing $g$ by $h$ changes the right side by $2\pi|P\cap Q|$, which is $0$ for disjoint interiors.
+\end{proof}
+
+In our tilings every tile has diameter below $1.0135$ and two tiles of one colour are more than $0.994$ apart. So with $g$ for a tile and itself and $h$ for two
+different tiles, only sides at distance close to $1$ contribute.
+
+\subsection{Moving the borders}
+
+Ezra's pattern, in the form in which deNeve~\cite{viewer} regrouped it, has $12$ large tiles per period and leaves $5.88143\cdot10^{-5}$ of the plane
+blank. Magic coloured these gaps and left the large tiles as they were. We move all borders, with a quasi-Newton method on~\eqref{eq:border}.
+
+With one shape for all $12$ tiles, the minimum for tiles of width $1/2$ is $p=1.862\cdot10^{-6}$ (after $2$ seconds), and
+$1.548\cdot10^{-6}$ (after $13$ seconds) when the width and the shift between rows are free. The tiling cut from the second one has $2496$ sides and
+a certified rate of $1.56438\cdot10^{-6}$, which gives $639234$ edges. Then every tile got its own shape: the junctions, the points along the borders and both periods move
+together, with a penalty for borders that cross. This gave a tiling with $4732$ sides and rate $1.28987\cdot10^{-6}$ ($775272$ edges), where the search came to rest.
+Moving single junctions helped little: in a run of $228$ seconds one of $38$ moves was taken, and the count went to $778574$ edges.
+
+The step of the numerical integration broke this wall. With step $0.0025$ the search had seen a rate of $1.28083\cdot10^{-6}$ for a tiling whose true rate is
+$1.28987\cdot10^{-6}$. With step $0.0005$ it went on to $1.27769\cdot10^{-6}$, with $0.00025$ to $1.2761\cdot10^{-6}$ in five runs of $11$ to $35$ seconds, and with
+$0.000125$ to $1.27516\cdot10^{-6}$ in five runs of $8$ to $48$ seconds; this is the tiling for $784218$ edges, with $4820$ sides. Half that step gave about $7$ more edges, and
+we stopped there. A period twice as long, with $24$ tiles, reached $1.249\cdot10^{-6}$ in the search, but its borders cross; the tiling
+repaired from it has rate $1.30605\cdot10^{-6}$.
+
+For the vertices the search minimises $b+51.4\,p$, since by Lemma~\ref{lem:cap} there are at most $51.4$ edges per vertex. The result has $4890$ sides and keeps six blank tiles per
+period, each about $0.023$ long and $0.009$ high, between four tiles of different colours (Figure~\ref{fig:six}). All runs were on a laptop (Apple M3 Pro).
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Tiling & Blank share $b$ & Clash rate $p$ & Edges & Vertices \\
+Tiling & Sides & Blank share $b$ & Clash rate $p$ & Edges & Vertices \\
 \midrule
-Ezra~\cite{ezra} & $5.8814\cdot10^{-5}$ & $0$ & --- & $17002$ \\
-Magic~\cite{magic} & $0$ & $1.9093\cdot10^{-6}$ & $523769$ & --- \\
-Magic~\cite{magic} & $3.8535\cdot10^{-5}$ & $1.9991\cdot10^{-7}$ & --- & $21222$ \\
-This note, $4820$ sides & $0$ & $1.2752\cdot10^{-6}$ & $\mathbf{784218}$ & --- \\
-This note, $4890$ sides & $2.5248\cdot10^{-5}$ & $2.8250\cdot10^{-7}$ & --- & $\mathbf{25148}$ \\
+Ezra~\cite{ezra} & --- & $5.88143\cdot10^{-5}$ & $0$ & --- & $17002$ \\
+Magic~\cite{magic} & --- & $0$ & $1.90924\cdot10^{-6}$ & $523769$ & --- \\
+Magic~\cite{magic} & --- & $3.85342\cdot10^{-5}$ & $1.99907\cdot10^{-7}$ & --- & $21222$ \\
+One shape & $2496$ & $0$ & $1.56438\cdot10^{-6}$ & $639234$ & --- \\
+Own shapes & $4732$ & $0$ & $1.28987\cdot10^{-6}$ & $775272$ & --- \\
+Own shapes, finer step & $4820$ & $0$ & $1.27516\cdot10^{-6}$ & $\mathbf{784218}$ & --- \\
+With blank tiles & $4890$ & $2.52472\cdot10^{-5}$ & $2.82492\cdot10^{-7}$ & --- & $\mathbf{25148}$ \\
 \bottomrule
 \end{tabular}
-\caption{Tilings with six colours. Every unit-distance graph with at most the given number of edges or vertices is
-6-colourable. The values of $b$ and $p$ are rounded up.}
+\caption{Tilings with six colours and $12$ large tiles per period; the last four rows are ours. Every unit-distance graph with at most the given number of edges or
+vertices is 6-colourable. The $21222$ vertices of~\cite{magic} use two more arguments about blank vertices and circle centres; Lemma~\ref{lem:cap}
+alone gives $20778$ for that tiling. Rates are rounded up.}
 \label{tab:six}
 \end{table}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_six.pdf}
-\caption{The two tilings of Theorem~\ref{thm:six}. Left: one period is framed. Right: a blank tile (white), about $100$ times larger.}
+\caption{The two tilings of Theorem~\ref{thm:six}. Left: the tiling for $784218$ edges, with one period framed. Right: the tiling for $25148$ vertices at
+a blank tile (white), about $100$ times larger.}
 \label{fig:six}
 \end{figure}
 
-The corners are whole numbers in units of $2^{-32}$, and the tiling property was checked exactly by three programs. Two independent programs evaluate~\eqref{eq:border}
-in interval arithmetic. A third computes $p$ on a grid without~\eqref{eq:border} and agrees to two parts in a million.
+\subsection{Edges of a smallest counterexample}
 
-The sixth colour can also avoid a distance $d$ of its own. Colourings of this kind are known for $0.3064832\le d\le0.6818709$~\cite{zero} and from
-$0.3018728$ on~\cite{magic}.
+The next lemma is the count of~\cite{magic}, after~\cite{oneill}, for our number of vertices.
+
+\begin{lemma}\label{lem:cap}
+If some unit-distance graph with at most $25148$ vertices is not 6-colourable, then there is one with exactly $25148$ vertices and fewer than $1292235$ edges.
+\end{lemma}
+
+\begin{proof}
+\emph{The graph.} Let $n=25148$. Take a unit-distance graph that is not 6-colourable with the fewest vertices; its degrees are at least $6$. Add all
+missing edges between points at distance $1$, and then isolated points up to $n$ vertices. Let $m$ be the number of edges.
+
+\emph{Arcs.} On the unit circle about each vertex that is not isolated, draw the arcs between consecutive neighbours. These are $2m$ arcs, and at most two of them
+join the same two points, because only two unit circles pass through both and each circle carries at least six of the points. Two unit circles meet at most twice, and the $\binom d2$ pairs of circles that meet
+in a vertex of degree $d$ do not cross there. So the number of crossings is at most
+\[
+n(n-1)-\sum_v\binom{d_v}2\le C(m):=n(n-1)+m-\frac{2m^2}n .
+\]
+Where two arcs join the same points keep one of them at random, and keep every other arc with probability $1/2$. This gives a simple graph with $m$ edges on average, and each crossing survives
+with probability at most $1/4$.
+
+\emph{Crossing number.} By~\cite[Theorem~6(b)]{buengener} and~\cite[Theorem~7]{fiveplanar}, combined as in~\cite{oneill}, a simple graph with $N\ge3$ vertices and $E$ edges has
+crossing number at least $6E-\frac{266}9(N-2)$. Averaging over all sets of $k$ vertices, a simple graph with $n$ vertices and $z$ edges has crossing number at least
+\[
+L_k(z)=\Bigl(6z\,\frac{k(k-1)}{n(n-1)}-\frac{266}9(k-2)\Bigr)\frac{n(n-1)(n-2)(n-3)}{k(k-1)(k-2)(k-3)}.
+\]
+This is affine in $z$, so $4L_k(m)\le C(m)$. For $k=3612$ the difference $C(m)-4L_k(m)$ decreases in $m$ and is negative at $m=1292235$, in exact arithmetic. So $m<1292235$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+The first tiling has $b=0$ and $p<1.2751546\cdot10^{-6}$, so $784218\,p<1$ and Lemma~\ref{lem:place} applies. The second has $b<2.524715\cdot10^{-5}$ and
+$p<2.824914\cdot10^{-7}$. If the statement for the vertices fails, take the graph of Lemma~\ref{lem:cap}; for it $nb+mp<0.63492+0.36505<1$, and Lemma~\ref{lem:place} gives a contradiction.
+\end{proof}
+
+Neither number can be raised with these tilings and this argument: $784219\,p>1$ for the first, and $25149$ vertices give $1.0000055$ for the second.
+
+\begin{proof}[Verification]
+Each tiling was checked from its file alone, in which the corners are whole numbers in units of $2^{-32}$:
+\begin{enumerate}
+\item the tiles are simple polygons, every side is covered exactly once from the other side, and the areas add up to $A$ (three programs, in whole numbers);
+\item interval arithmetic on~\eqref{eq:border}, with $1.5\cdot10^8$ and $7.5\cdot10^7$ boxes, gives $1.2751543\cdot10^{-6}<p<1.2751549\cdot10^{-6}$ for the first tiling and
+$2.8249124\cdot10^{-7}<p<2.8249145\cdot10^{-7}$ for the second, in a few seconds; this is enough for Theorem~\ref{thm:six};
+\item a second program evaluates~\eqref{eq:border} in closed form at $256$ bits, with $g$ and with $h$ for each pair of different tiles, and gives $p=1.27515456066\ldots\cdot10^{-6}$ and
+$2.82491312131\ldots\cdot10^{-7}$; the same digits came out with another interval library;
+\item a third program does not use~\eqref{eq:border}: it adds up the arcs of unit circles about the points of a grid with step $2^{-18}$ and gives $1.2751525\cdot10^{-6}$ and
+$2.8249082\cdot10^{-7}$.
+\end{enumerate}
+In addition, of $9.7\cdot10^8$ random unit segments on each tiling, $1208$ and $261$ had both ends in one colour, against $1241$ and $275$ expected.
+
+As controls, the first program returned the known rates of eleven small tilings, at three accuracies each. Of $28$ altered copies of the first tiling it rejected $19$, among them one with a single
+corner moved by $2^{-32}$; seven with changed colours, a blank tile or another unit got other rates, and two harmless changes kept the rate.
+
+What remains to be trusted is the interval arithmetic and the compiler and, for the vertices, the crossing number bound of~\cite{buengener,fiveplanar}, which we did not check.
+\end{proof}
+
+\subsection{A sixth colour with its own distance}
+
+One can also ask for which $d$ the plane has a 6-colouring in which five colours avoid distance $1$ and the sixth avoids distance $d$. The range
+$\sqrt2-1\le d\le1/\sqrt5$ is due to Hoffman and Soifer (see~\cite{hoffmansoifer,mundinger}). Mundinger, Pokutta, Spiegel and Zimmer~\cite{mundinger} gave $0.354\le d\le0.657$, Pelleriti, Plato, Zimmer and
+Pokutta~\cite{zero} $0.3064832\le d\le0.6818709$, and Magic~\cite{magic} lowered the left end to $0.3018728$.
 
 \begin{theorem}\label{thm:range}
 For every $d$ with $0.29112\le d\le0.307$ the plane has a 6-colouring in which the first five colours contain no two points at
 distance $1$ and the sixth contains no two points at distance $d$.
 \end{theorem}
 
-\begin{proof}
-The colourings are periodic tilings (Figure~\ref{fig:range}), given by $45$ pieces in $d$. On each piece the periods are fixed and the corners move linearly in $d$. A
-program checks in whole numbers, for all $d$ of a piece at once, that the tiles cover the plane with disjoint interiors, that the forbidden
-distances occur only between corners, and that these corners can be coloured without conflict. Two more programs confirm all pieces.
-\end{proof}
+The colourings are periodic tilings (Figure~\ref{fig:range}). For $d\ge0.29434$ a period has five large tiles, one in each of the first five colours, and five small ones
+in the sixth. Eight corners per period leave no room: the widest small tiles are exactly $d$ wide, and facing ones are exactly $d$ apart. This pattern stops at $d=0.294337$, where two unit circles touch in the middle of a border between two large tiles. Two thin
+lenses in the sixth colour, placed there, carry it on to about $0.291117$. The search took about five minutes for both patterns.
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_range.pdf}
-\caption{The colourings of Theorem~\ref{thm:range} at both ends of the interval. The sixth colour is red.}
+\caption{The colourings of Theorem~\ref{thm:range} at both ends of the interval. The sixth colour is red; on the right the two lenses are the thin tiles on
+the borders.}
 \label{fig:range}
 \end{figure}
+
+\begin{proof}[Verification]
+There are $45$ pieces in $d$, $24$ of the first pattern and $21$ of the second. On each piece the periods are fixed and every corner moves linearly in $d$,
+with whole numbers at both ends in a unit below $2\cdot10^{-19}$. The conditions on the distances are then signs of polynomials, which are decided for a whole piece at once from Bernstein coefficients in
+whole numbers. The program confirms that the tiles cover the plane with disjoint interiors, that the forbidden distances occur only between the eight corners and their translates, and that these corners can be given colours of
+tiles they lie on without a conflict. Two more programs with other criteria accept all $45$ pieces. As controls, $52$ altered copies were all rejected, and $1.6\cdot10^7$ random pairs at each of the two distances
+gave no conflict.
+\end{proof}
 
 \section{Open questions}\label{sec:open}\label{ex:sec:questions}
 Is there a proof of Proposition~\ref{ex:prop:dagger} by hand? The minimum of its margin is attained at the two
@@ -2467,16 +2574,23 @@ relations, \emph{Indag. Math.} 13 (1951), 369--373.
 \texttt{lean/OAI}.
 \bibitem{pritikin} D.~Pritikin, All unit-distance graphs of order 6197 are 6-colorable, \emph{J. Combin. Theory Ser. B} 73
 (1998), 159--163.
+\bibitem{partssix} J.~Parts, What percent of the plane can be properly 5- and 6-colored?, \emph{Geombinatorics} 30(1) (2020),
+25--39. arXiv:2010.12668.
 \bibitem{oneill} C.~O'Neill, M.~Kirkby, Astra and Fable, Six colours suffice for every unit-distance graph with at most 10,689
 vertices or 245,510 edges, 24 November 2026, \url{https://charlesponeill.com/maths-releases/hadwiger-nelson/hadwiger-nelson.pdf}.
 \bibitem{ezra} L.~Ezra, A periodic partial six-coloring of the plane and a bound for unit-distance graphs, December 2026,
 \url{https://github.com/levvy0g/hadwiger-nelson-17002}.
+\bibitem{viewer} E.~deNeve, Hadwiger--Nelson Tiling Viewer v1.16, December 2026,
+\url{https://github.com/numbersandcode/Hadwiger-Nelson-tiling-viewer}.
 \bibitem{magic} Magic, Six colors on finite point sets, Electric Math, 21 December 2026,
 \url{https://electricmath.dev/research/discrete-geometry/six-colour-bounds}.
 \bibitem{buengener} A.~B\"ungener and M.~Kaufmann, Improving the crossing lemma by characterizing dense 2-planar and 3-planar
 graphs, arXiv:2409.01733 (2024).
 \bibitem{fiveplanar} A.~B\"ungener, J.~Franz, M.~Kaufmann and M.~Pfister, A first view on the density of 5-planar graphs,
 arXiv:2505.24364 (2025).
+\bibitem{hoffmansoifer} I.~Hoffman and A.~Soifer, Another six-coloring of the plane, \emph{Discrete Math.} 150 (1996), 427--429.
+\bibitem{mundinger} K.~Mundinger, S.~Pokutta, C.~Spiegel and M.~Zimmer, Extending the continuum of six-colorings, arXiv:2404.05509
+(2024).
 \bibitem{zero} N.~Pelleriti, K.~Plato, M.~Zimmer and S.~Pokutta, Zero: programming long-horizon mathematical research across agents
 and tools, arXiv:2612.25223 (2026).
 \end{thebibliography}
