@@ -87,7 +87,7 @@ off-centre disk of radius $1$, all $31069$ points of the gadget fail to force th
 the pair, and we check the recently announced $440$- and $442$-vertex graphs in exact arithmetic. All data and code are
 public.
 We also give an exactly checked 5-colouring of an open disk of radius $1.08$, so every unit-distance graph in it
-is 5-colourable, and we show that every unit-distance graph with at most $785104$ edges or at most $25352$ vertices is 6-colourable.
+is 5-colourable, and we show that every unit-distance graph with at most $785124$ edges or at most $25353$ vertices is 6-colourable.
 \end{abstract}
 
 \maketitle
@@ -201,7 +201,7 @@ Section~\ref{sec:r5} studies how Parts' radius-$1$ construction could be pushed 
 negative results, an off-centre mirror construction and an open question, and Section~\ref{sec:open} describes what else we tried at radius $1$.
 Sections~\ref{ex:sec:prelim}--\ref{ex:sec:threecircle} prove the exact value of $r_5$, and Section~\ref{sec:r6} gives a
 5-colouring of a disk of radius $1.08$. Section~\ref{sec:six} shows that a unit-distance graph that needs seven colours has more
-than $25352$ vertices and more than $785104$ edges.
+than $25353$ vertices and more than $785124$ edges.
 
 \subsection{The exact value of $r_5$}\label{ex:subsec:exact}
 
@@ -2293,12 +2293,12 @@ gives a proper 5-colouring.
 \section{Six colours for graphs with few edges or few vertices}\label{sec:six}
 
 If the plane has no proper 6-colouring, then some finite unit-distance graph needs seven colours~\cite{dbe}. Pritikin~\cite{pritikin} showed
-that such a graph has more than $6197$ vertices, and Parts~\cite{partssix} raised this to $6992$. Since November the bound moved three times: O'Neill, Kirkby, Astra
-and Fable~\cite{oneill} reached $10689$ vertices or $245510$ edges, Ezra~\cite{ezra} $17002$ vertices, and Magic~\cite{magic} $21222$ vertices or $523769$ edges.
+that such a graph has more than $6197$ vertices, and Parts~\cite{partssix} raised this to $6992$. Since November the bound moved four times: O'Neill, Kirkby, Astra
+and Fable~\cite{oneill} reached $10689$ vertices or $245510$ edges, Ezra~\cite{ezra} $17002$ vertices, Magic~\cite{magic} $21222$ vertices or $523769$ edges, and Chen~\cite{chen} $24320$ vertices or $666773$ edges.
 
 \begin{theorem}\label{thm:six}
-Every finite unit-distance graph with at most $785104$ edges is 6-colourable, and so is every finite unit-distance graph with at most
-$25352$ vertices.
+Every finite unit-distance graph with at most $785124$ edges is 6-colourable, and so is every finite unit-distance graph with at most
+$25353$ vertices.
 \end{theorem}
 
 \subsection{Placing a graph on a tiling}
@@ -2360,10 +2360,14 @@ $0.000625$ to $784951$. A point every $0.0001$ at the junctions, with gaps growi
 same settings started from the coarser tilings found better minima, up to $785086$. With step $0.0000125$ and a point every $0.00003$ at the junctions
 the search reached the tiling for $785104$ edges, after about eight hours of runs. Most of its corners lie on straight lines; we thinned them out,
 keeping every border within $5\cdot10^{-8}$ of where it was, and $29900$ sides are left. A period twice as long, with $24$ tiles, reached $1.249\cdot10^{-6}$ in the search, but its borders cross; the tiling
-repaired from it has rate $1.30605\cdot10^{-6}$.
+repaired from it has rate $1.30605\cdot10^{-6}$. Moving the corners of the tiling for $785104$ edges gave $20$ more edges. We moved each corner
+along the normal of its border to where $p$ is smallest, undoing the moves that made borders cross, then the junctions, and then all corners near a junction
+together, by an amount that falls off linearly with the distance from it; the tiling for $785124$ edges has the same $29900$ sides.
 
 For the vertices the search minimises $b+51.55\,p$, since by Lemma~\ref{lem:cap} there are at most $51.55$ edges per vertex. The result has $4890$ sides, and $22338$ with the finer borders; it keeps six blank tiles per
-period, each about $0.023$ long and $0.009$ high, between four tiles of different colours (Figure~\ref{fig:six}). All runs were on a laptop (Apple M3 Pro).
+period, each about $0.023$ long and $0.009$ high, between four tiles of different colours (Figure~\ref{fig:six}). Moving the corners of the blank tiles one at a time gave one more vertex. We split their sides into
+pieces of length $10^{-5}$ and moved each corner along the normal to where a blank point and a point of the colour beside it cost the same in $b+51.53\,p$,
+undoing the few moves that made borders cross; after nine such passes and thinning as for the edges, $27956$ sides are left. All runs were on a laptop (Apple M3 Pro).
 
 \begin{table}[h]
 \centering
@@ -2378,12 +2382,14 @@ One shape & $2496$ & $0$ & $1.56438\cdot10^{-6}$ & $639234$ & --- \\
 Own shapes & $4732$ & $0$ & $1.28987\cdot10^{-6}$ & $775272$ & --- \\
 Own shapes, finer step & $4820$ & $0$ & $1.27516\cdot10^{-6}$ & $784218$ & --- \\
 With blank tiles & $4890$ & $2.52472\cdot10^{-5}$ & $2.82492\cdot10^{-7}$ & --- & $25148$ \\
-Own shapes, more points & $29900$ & $0$ & $1.27372\cdot10^{-6}$ & $\mathbf{785104}$ & --- \\
-With blank tiles, more points & $22338$ & $2.61094\cdot10^{-5}$ & $2.58740\cdot10^{-7}$ & --- & $\mathbf{25352}$ \\
+Own shapes, more points & $29900$ & $0$ & $1.27372\cdot10^{-6}$ & $785104$ & --- \\
+Own shapes, moved corners & $29900$ & $0$ & $1.27368\cdot10^{-6}$ & $\mathbf{785124}$ & --- \\
+With blank tiles, more points & $22338$ & $2.61094\cdot10^{-5}$ & $2.58740\cdot10^{-7}$ & --- & $25352$ \\
+With blank tiles, moved corners & $27956$ & $2.61115\cdot10^{-5}$ & $2.58691\cdot10^{-7}$ & --- & $\mathbf{25353}$ \\
 For the forest & $32232$ & $2.69343\cdot10^{-5}$ & $2.43744\cdot10^{-7}$ & --- & $25607$ \\
 \bottomrule
 \end{tabular}
-\caption{Tilings with six colours and $12$ large tiles per period; the last seven rows are ours. Every unit-distance graph with at most the given number of edges or
+\caption{Tilings with six colours and $12$ large tiles per period; the last nine rows are ours. Every unit-distance graph with at most the given number of edges or
 vertices is 6-colourable. The $21222$ vertices of~\cite{magic} and our $25607$ use two more arguments about blank vertices and circle centres; Lemma~\ref{lem:cap}
 alone gives $20778$ and $25322$ for those tilings. Rates are rounded up.}
 \label{tab:six}
@@ -2392,7 +2398,7 @@ alone gives $20778$ and $25322$ for those tilings. Rates are rounded up.}
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_six.pdf}
-\caption{The two tilings of Theorem~\ref{thm:six}. Left: the tiling for $785104$ edges, with one period framed. Right: the tiling for $25352$ vertices at
+\caption{The two tilings of Theorem~\ref{thm:six}. Left: the tiling for $785124$ edges, with one period framed. Right: the tiling for $25353$ vertices at
 a blank tile (white), about $100$ times larger.}
 \label{fig:six}
 \end{figure}
@@ -2402,11 +2408,11 @@ a blank tile (white), about $100$ times larger.}
 The next lemma is the count of~\cite{magic}, after~\cite{oneill}, for our number of vertices.
 
 \begin{lemma}\label{lem:cap}
-If some unit-distance graph with at most $25352$ vertices is not 6-colourable, then there is one with exactly $25352$ vertices and fewer than $1306493$ edges.
+If some unit-distance graph with at most $25353$ vertices is not 6-colourable, then there is one with exactly $25353$ vertices and fewer than $1306563$ edges.
 \end{lemma}
 
 \begin{proof}
-\emph{The graph.} Let $n=25352$. Take a unit-distance graph that is not 6-colourable with the fewest vertices; its degrees are at least $6$. Add all
+\emph{The graph.} Let $n=25353$. Take a unit-distance graph that is not 6-colourable with the fewest vertices; its degrees are at least $6$. Add all
 missing edges between points at distance $1$, and then isolated points up to $n$ vertices. Let $m$ be the number of edges.
 
 \emph{Arcs.} On the unit circle about each vertex that is not isolated, draw the arcs between consecutive neighbours. These are $2m$ arcs, and at most two of them
@@ -2423,15 +2429,15 @@ crossing number at least $6E-\frac{266}9(N-2)$. Averaging over all sets of $k$ v
 \[
 L_k(z)=\Bigl(6z\,\frac{k(k-1)}{n(n-1)}-\frac{266}9(k-2)\Bigr)\frac{n(n-1)(n-2)(n-3)}{k(k-1)(k-2)(k-3)}.
 \]
-This is affine in $z$, so $4L_k(m)\le C(m)$. For $k=3631$ the difference $C(m)-4L_k(m)$ decreases in $m$ and is negative at $m=1306493$, in exact arithmetic. So $m<1306493$.
+This is affine in $z$, so $4L_k(m)\le C(m)$. For $k=3631$ the difference $C(m)-4L_k(m)$ decreases in $m$ and is negative at $m=1306563$, in exact arithmetic. So $m<1306563$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:six}]
-The first tiling has $b=0$ and $p<1.2737161\cdot10^{-6}$, so $785104\,p<1$ and Lemma~\ref{lem:place} applies. The second has $b<2.610931\cdot10^{-5}$ and
-$p<2.587391\cdot10^{-7}$. If the statement for the vertices fails, take the graph of Lemma~\ref{lem:cap}; for it $nb+mp<0.66193+0.33805<1$, and Lemma~\ref{lem:place} gives a contradiction.
+The first tiling has $b=0$ and $p<1.2736835\cdot10^{-6}$, so $785124\,p<1$ and Lemma~\ref{lem:place} applies. The second has $b<2.611147\cdot10^{-5}$ and
+$p<2.586904\cdot10^{-7}$. If the statement for the vertices fails, take the graph of Lemma~\ref{lem:cap}; for it $nb+mp<0.6620041+0.3379954<1$, and Lemma~\ref{lem:place} gives a contradiction.
 \end{proof}
 
-Neither number can be raised with these tilings and this argument: $785105\,p>1$ for the first, and $25353$ vertices give $1.0000081$ for the second.
+Neither number can be raised with these tilings and this argument: $785125\,p>1$ for the first, and $25354$ vertices give $1.0000433$ for the second.
 With the two further arguments of~\cite{magic}, a forest on the blank vertices and pairs of circle centres, the tiling in the last row of
 Table~\ref{tab:six} gives $25591$ and then $25607$ vertices. Our tiles are tilted, so the column heights used in~\cite{magic} are replaced by the
 parts of our tiles over thin strips. We checked the numbers these arguments need by computer, most of them with two programs, but we do not repeat the arguments,
@@ -2441,14 +2447,14 @@ so this count rests on~\cite{magic}.
 Each tiling was checked from its file alone, in which the corners are whole numbers in units of $2^{-32}$:
 \begin{enumerate}
 \item the tiles are simple polygons, every side is covered exactly once from the other side, and the areas add up to $A$ (three programs, in whole numbers);
-\item interval arithmetic on~\eqref{eq:border}, with $1.0\cdot10^9$ and $3.0\cdot10^8$ boxes, gives $1.27371607\cdot10^{-6}<p<1.27371611\cdot10^{-6}$ for the first tiling and
-$2.5873901\cdot10^{-7}<p<2.5873920\cdot10^{-7}$ for the second, in under a minute; this is enough for Theorem~\ref{thm:six};
-\item a second program evaluates~\eqref{eq:border} in closed form at $256$ bits, with $g$ and with $h$ for each pair of different tiles, and gives $p=1.27371608557\ldots\cdot10^{-6}$ and
-$2.58739070031\ldots\cdot10^{-7}$; the same digits came out with another interval library;
-\item a third program does not use~\eqref{eq:border}: it adds up the arcs of unit circles about the points of a grid with step $2^{-18}$ and gives $1.2737128\cdot10^{-6}$ and
-$2.5873577\cdot10^{-7}$.
+\item interval arithmetic on~\eqref{eq:border}, with $1.0\cdot10^9$ and $3.7\cdot10^8$ boxes, gives $1.27368343\cdot10^{-6}<p<1.27368347\cdot10^{-6}$ for the first tiling and
+$2.5869011\cdot10^{-7}<p<2.5869032\cdot10^{-7}$ for the second, in under a minute; this is enough for Theorem~\ref{thm:six};
+\item a second program evaluates~\eqref{eq:border} in closed form at $256$ bits, with $g$ and with $h$ for each pair of different tiles, and gives $p=1.27368344440\ldots\cdot10^{-6}$ and
+$2.58690182291\ldots\cdot10^{-7}$; the same digits came out with another interval library;
+\item a third program does not use~\eqref{eq:border}: it adds up the arcs of unit circles about the points of a grid with step $2^{-18}$ and gives $1.2736805\cdot10^{-6}$ and
+$2.5868669\cdot10^{-7}$.
 \end{enumerate}
-In addition, of $5.0\cdot10^8$ and $5.6\cdot10^8$ random unit segments on the two tilings, $609$ and $127$ had both ends in one colour, against $637$ and $145$ expected.
+In addition, of $6.0\cdot10^8$ and $8.3\cdot10^8$ random unit segments on the two tilings, $708$ and $202$ had both ends in one colour, against $758$ and $215$ expected.
 
 As controls, the first program returned the known rates of eleven small tilings, at three accuracies each. Of $28$ altered copies of the tiling for $784218$ edges it rejected $19$, among them one with a single
 corner moved by $2^{-32}$; seven with changed colours, a blank tile or another unit got other rates, and two harmless changes kept the rate.
@@ -2597,6 +2603,8 @@ vertices or 245,510 edges, 24 November 2026, \url{https://charlesponeill.com/mat
 \url{https://github.com/numbersandcode/Hadwiger-Nelson-tiling-viewer}.
 \bibitem{magic} Magic, Six colors on finite point sets, Electric Math, 21 December 2026,
 \url{https://electricmath.dev/research/discrete-geometry/six-colour-bounds}.
+\bibitem{chen} R.~Chen, Six-colourability of unit-distance graphs with at most 24,320 vertices or 666,773 edges, Zenodo, 21 December 2026,
+\url{https://doi.org/10.5281/zenodo.25472115}.
 \bibitem{buengener} A.~B\"ungener and M.~Kaufmann, Improving the crossing lemma by characterizing dense 2-planar and 3-planar
 graphs, arXiv:2409.01733 (2024).
 \bibitem{fiveplanar} A.~B\"ungener, J.~Franz, M.~Kaufmann and M.~Pfister, A first view on the density of 5-planar graphs,

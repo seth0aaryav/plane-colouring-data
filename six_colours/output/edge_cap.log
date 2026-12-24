@@ -7,3 +7,6 @@ n = 25149: cap 1292305 with k = 3612, n b + cap p = 1.00000548, below 1: False
 vertices_25352.six: b = 2.610930305809e-05, p <= 2.587390700400e-07
 n = 25352: cap 1306493 with k = 3631, n b + cap p = 0.99996383, below 1: True
 n = 25353: cap 1306563 with k = 3631, n b + cap p = 1.00000806, below 1: False
+vertices_25353.six: b = 2.611146821927e-05, p <= 2.586901823000e-07
+n = 25353: cap 1306563 with k = 3631, n b + cap p = 0.99999907, below 1: True
+n = 25354: cap 1306633 with k = 3631, n b + cap p = 1.00004329, below 1: False

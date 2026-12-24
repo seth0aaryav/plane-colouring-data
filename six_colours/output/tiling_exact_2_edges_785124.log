@@ -1,0 +1,19 @@
+poly  0: k=2546 2*area=17107790144076907039 simple-check exact pairs tested=24 intersections=0
+poly  1: k=2578 2*area=17170261301937006152 simple-check exact pairs tested=17 intersections=0
+poly  2: k=2483 2*area=17113939920664751539 simple-check exact pairs tested=31 intersections=0
+poly  3: k=2470 2*area=17107883755902018378 simple-check exact pairs tested=39 intersections=0
+poly  4: k=2443 2*area=17135497970850301586 simple-check exact pairs tested=21 intersections=0
+poly  5: k=2412 2*area=17145747501894588539 simple-check exact pairs tested=30 intersections=0
+poly  6: k=2499 2*area=17167967824301076748 simple-check exact pairs tested=38 intersections=0
+poly  7: k=2545 2*area=17135274713100538774 simple-check exact pairs tested=35 intersections=0
+poly  8: k=2493 2*area=17135906741634210147 simple-check exact pairs tested=17 intersections=0
+poly  9: k=2543 2*area=17094147398029086928 simple-check exact pairs tested=38 intersections=0
+poly 10: k=2393 2*area=17107813005532364677 simple-check exact pairs tested=31 intersections=0
+poly 11: k=2495 2*area=17101660475424171943 simple-check exact pairs tested=30 intersections=0
+(iii) sum of 2*areas = 205523890753347022450  2*cell = 205523890753347022450  equal: True
+(i) all polygons simple and CCW: True   [6.2s]
+copies whose bounding box meets a base polygon bounding box: 28  max|a| 1  max|b| 1
+edges of all those copies: 69523  distinct lines: 44078
+(ii) base edges checked: 29900; pieces with non-zero signed sum or multiplicity != 2: 0; max multiplicity 2; base edges subdivided by other corners (T-junctions): 0
+TILING (exact): PROVEN   [6.5s]
+sanity sample, 3000 random points of the cell: (number of copies containing the point, on a side?) -> {(1, False): 3000}
