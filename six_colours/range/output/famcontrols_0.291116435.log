@@ -1,0 +1,31 @@
+good one: accepted
+refused d one unit too small at the lower end | colour 6, tile 2: corners 10 and 4 too far apart
+refused d one unit too large at the lower end | colour 6, tile 2: corners 10 and 4 too far apart
+refused d one unit too small at the upper end | colour 6, tile 2: corners 10 and 4 too far apart
+refused d one unit too large at the upper end | colour 6, tile 2: corners 10 and 4 too far apart
+refused unit distance one part in 10^20 longer | colour 2: tile 1 and tile 1 shifted by (0,1) come too close
+refused unit distance one part in 10^20 shorter | colour 2, tile 1: corners 30 and 11 too far apart
+refused d fixed at the lower value while the spots grow | colour 6, tile 2: corners 7 and 0 too far apart
+refused d fixed at the upper value | colour 6, tile 2: corners 10 and 4 too far apart
+refused tile 1 gets the colour of tile 0 | colour 1: tile 0 and tile 1 shifted by (-1,0) come too close
+refused tile 3 gets the colour of tile 0 | colour 1: tile 0 and tile 3 shifted by (0,0) come too close
+refused tile 4 gets the colour of tile 0 | colour 1: tile 0 and tile 4 shifted by (0,0) come too close
+refused tile 6 gets the colour of tile 0 | colour 1: tile 0 and tile 6 shifted by (-1,0) come too close
+refused a spot gets colour 1 | colour 1: tile 0 and tile 2 shifted by (0,-1) come too close
+refused a big tile gets the sixth colour | colour 6, tile 0: corners 5 and 0 too far apart
+refused a spot is missing | a side has no partner
+refused a spot is there twice | a side is used twice
+refused one corner of one tile moved by one unit (start) | a side has no partner
+refused one corner of one tile moved by one unit (end) | a side has no partner
+refused period one unit longer | a side has no partner
+refused period one unit higher | a side has no partner
+8 frame corners
+frame corner moved everywhere by one unit in four directions: refused refused refused refused
+frame corner moved everywhere by one unit in four directions: refused refused refused refused
+frame corner moved everywhere by one unit in four directions: refused refused refused refused
+frame corner moved everywhere by one unit in four directions: refused refused refused refused
+frame corner moved everywhere by one unit in four directions: refused refused refused refused
+frame corner moved everywhere by one unit in four directions: refused refused refused refused
+frame corner moved everywhere by one unit in four directions: refused refused refused refused
+frame corner moved everywhere by one unit in four directions: refused refused refused refused
+52 broken copies, 0 accepted

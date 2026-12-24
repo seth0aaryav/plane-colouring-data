@@ -1,0 +1,6 @@
+file vertices_25352.six  chunks 8 finished 8  pairs 84 of 84  missing 0  extra 0  in/out kernels disagree: 0
+symmetry check I(P,Q+s) vs I(Q,P-s): mismatches = 0 of 84
+p = [2.58739070031946592743613509170e-7 +/- 4.11e-37]
+enclosure lower end >= [2.587390700319465927436135e-7 +/- 9.18e-33]   upper end <= [2.587390700319465927436135e-7 +/- 9.18e-33]
+1/p = [3864897.558287311196216362 +/- 3.15e-20]   largest M with M*hi < 1 (hi = upper end): 3864897
+   check M*p < 1: True   (M+1)*p > 1 certain? True

@@ -1,0 +1,137 @@
+d) covered: [58223287/200000000, 3639/12500] by 27 pieces, consecutive pieces share their end value: True
+piece  0 ok  d 0.291119166667..0.291120000000 corners 132 sides 144 tile pairs {'max': 12, 'min': 16, 'far': 179} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.1s
+      slack ('1-5', 'max', 'corner-corner')    3.3947e-07 at (piece,tile,corner,tile,corner,shift,s)=(0, 4, 0, 4, 18, (0, 0), 0.0)
+      slack ('1-5', 'min', 'corner-corner')    3.3164e-07 at (piece,tile,corner,tile,corner,shift,s)=(0, 1, 30, 1, 8, (0, 1), 0.0)
+      slack ('6', 'max', 'corner-corner')      3.3927e-07 at (piece,tile,corner,tile,corner,shift,s)=(0, 7, 0, 7, 6, (0, 0), 0.0)
+      slack ('6', 'min', 'corner-corner')      3.3949e-07 at (piece,tile,corner,tile,corner,shift,s)=(0, 5, 4, 10, 3, (0, -1), 0.0)
+piece  1 ok  d 0.291118611111..0.291119166667 corners 132 sides 144 tile pairs {'max': 12, 'min': 16, 'far': 179} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.1s
+      slack ('1-5', 'max', 'corner-corner')    1.7611e-07 at (piece,tile,corner,tile,corner,shift,s)=(1, 1, 0, 1, 17, (0, 0), 0.0)
+      slack ('1-5', 'min', 'corner-corner')    1.7613e-07 at (piece,tile,corner,tile,corner,shift,s)=(1, 1, 30, 1, 8, (0, 1), 0.0)
+      slack ('6', 'max', 'corner-corner')      1.7604e-07 at (piece,tile,corner,tile,corner,shift,s)=(1, 9, 0, 9, 6, (0, 0), 0.0)
+      slack ('6', 'min', 'corner-corner')      1.7612e-07 at (piece,tile,corner,tile,corner,shift,s)=(1, 5, 4, 10, 3, (0, -1), 0.0)
+piece  2 ok  d 0.291118240741..0.291118611111 corners 132 sides 144 tile pairs {'max': 12, 'min': 16, 'far': 179} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.1s
+      slack ('1-5', 'max', 'corner-corner')    9.9167e-08 at (piece,tile,corner,tile,corner,shift,s)=(2, 1, 0, 1, 17, (0, 0), 0.0)
+      slack ('1-5', 'min', 'corner-corner')    9.4384e-08 at (piece,tile,corner,tile,corner,shift,s)=(2, 6, 0, 6, 21, (-1, 1), 0.0)
+      slack ('6', 'max', 'corner-corner')      9.9050e-08 at (piece,tile,corner,tile,corner,shift,s)=(2, 7, 0, 7, 6, (0, 0), 0.0)
+      slack ('6', 'min', 'corner-corner')      9.9185e-08 at (piece,tile,corner,tile,corner,shift,s)=(2, 5, 4, 10, 3, (0, -1), 0.0)
+piece  3 ok  d 0.291118000000..0.291118240741 corners 132 sides 144 tile pairs {'max': 12, 'min': 16, 'far': 179} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.1s
+      slack ('1-5', 'max', 'corner-corner')    3.7825e-08 at (piece,tile,corner,tile,corner,shift,s)=(3, 1, 0, 1, 17, (0, 0), 0.0)
+      slack ('1-5', 'min', 'corner-corner')    3.5662e-08 at (piece,tile,corner,tile,corner,shift,s)=(3, 1, 30, 1, 8, (0, 1), 0.0)
+      slack ('6', 'max', 'corner-corner')      3.7771e-08 at (piece,tile,corner,tile,corner,shift,s)=(3, 9, 0, 9, 6, (0, 0), 0.0)
+      slack ('6', 'min', 'corner-corner')      3.7832e-08 at (piece,tile,corner,tile,corner,shift,s)=(3, 2, 4, 10, 0, (0, 0), 0.0)
+piece  4 ok  d 0.291117476667..0.291118000000 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.1s
+      slack ('1-5', 'max', 'corner-corner')    1.3096e-07 at (piece,tile,corner,tile,corner,shift,s)=(4, 3, 8, 3, 34, (0, 0), 0.0)
+      slack ('1-5', 'min', 'corner-corner')    1.3096e-07 at (piece,tile,corner,tile,corner,shift,s)=(4, 1, 27, 1, 11, (1, 0), 0.0)
+      slack ('6', 'max', 'corner-corner')      1.3090e-07 at (piece,tile,corner,tile,corner,shift,s)=(4, 9, 0, 9, 6, (0, 0), 0.0)
+      slack ('6', 'min', 'corner-corner')      1.3096e-07 at (piece,tile,corner,tile,corner,shift,s)=(4, 2, 4, 10, 0, (0, 0), 0.0)
+piece  5 ok  d 0.291117127778..0.291117476667 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    7.8402e-08 at (piece,tile,corner,tile,corner,shift,s)=(5, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    7.4859e-08 at (piece,tile,corner,tile,corner,shift,s)=(5, 3, 21, 3, 0, (1, 1), 0.6379617809403739)
+      slack ('6', 'max', 'corner-corner')      7.7829e-08 at (piece,tile,corner,tile,corner,shift,s)=(5, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      7.8478e-08 at (piece,tile,corner,tile,corner,shift,s)=(5, 5, 10, 11, 3, (0, 0), 1.0)
+piece  6 ok  d 0.291116895185..0.291117127778 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    4.7980e-08 at (piece,tile,corner,tile,corner,shift,s)=(6, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    4.7984e-08 at (piece,tile,corner,tile,corner,shift,s)=(6, 1, 27, 1, 11, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      4.7948e-08 at (piece,tile,corner,tile,corner,shift,s)=(6, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      4.7984e-08 at (piece,tile,corner,tile,corner,shift,s)=(6, 5, 4, 10, 3, (-1, 0), 1.0)
+piece  7 ok  d 0.291116740123..0.291116895185 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.3s
+      slack ('1-5', 'max', 'corner-corner')    2.7049e-08 at (piece,tile,corner,tile,corner,shift,s)=(7, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    2.7053e-08 at (piece,tile,corner,tile,corner,shift,s)=(7, 3, 17, 3, 37, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      2.7017e-08 at (piece,tile,corner,tile,corner,shift,s)=(7, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      2.7053e-08 at (piece,tile,corner,tile,corner,shift,s)=(7, 5, 10, 11, 3, (0, 0), 1.0)
+piece  8 ok  d 0.291116636749..0.291116740123 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    2.2121e-08 at (piece,tile,corner,tile,corner,shift,s)=(8, 6, 8, 6, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    2.2125e-08 at (piece,tile,corner,tile,corner,shift,s)=(8, 3, 14, 3, 37, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      2.2089e-08 at (piece,tile,corner,tile,corner,shift,s)=(8, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      2.2125e-08 at (piece,tile,corner,tile,corner,shift,s)=(8, 2, 4, 10, 0, (0, 0), 1.0)
+piece  9 ok  d 0.291116567833..0.291116636749 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    1.3823e-08 at (piece,tile,corner,tile,corner,shift,s)=(9, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    1.3830e-08 at (piece,tile,corner,tile,corner,shift,s)=(9, 1, 27, 1, 11, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      1.3768e-08 at (piece,tile,corner,tile,corner,shift,s)=(9, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      1.3830e-08 at (piece,tile,corner,tile,corner,shift,s)=(9, 2, 4, 10, 0, (0, 0), 1.0)
+piece 10 ok  d 0.291116521889..0.291116567833 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    8.0978e-09 at (piece,tile,corner,tile,corner,shift,s)=(10, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    7.5900e-09 at (piece,tile,corner,tile,corner,shift,s)=(10, 3, 21, 3, 0, (1, 1), 0.69003355546444)
+      slack ('6', 'max', 'corner-corner')      7.7585e-09 at (piece,tile,corner,tile,corner,shift,s)=(10, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      8.1426e-09 at (piece,tile,corner,tile,corner,shift,s)=(10, 2, 10, 11, 0, (1, 1), 1.0)
+piece 11 ok  d 0.291116491259..0.291116521889 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    4.2034e-09 at (piece,tile,corner,tile,corner,shift,s)=(11, 6, 8, 6, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    4.2041e-09 at (piece,tile,corner,tile,corner,shift,s)=(11, 1, 27, 1, 11, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      4.1983e-09 at (piece,tile,corner,tile,corner,shift,s)=(11, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      4.2041e-09 at (piece,tile,corner,tile,corner,shift,s)=(11, 2, 4, 10, 0, (0, 0), 1.0)
+piece 12 ok  d 0.291116481049..0.291116491259 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    4.7941e-09 at (piece,tile,corner,tile,corner,shift,s)=(12, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    4.6739e-09 at (piece,tile,corner,tile,corner,shift,s)=(12, 3, 21, 3, 0, (1, 1), 0.5460482571103416)
+      slack ('6', 'max', 'corner-corner')      4.7398e-09 at (piece,tile,corner,tile,corner,shift,s)=(12, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      4.8013e-09 at (piece,tile,corner,tile,corner,shift,s)=(12, 2, 4, 10, 0, (0, 0), 1.0)
+piece 13 ok  d 0.291116464033..0.291116481049 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    1.1357e-09 at (piece,tile,corner,tile,corner,shift,s)=(13, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    1.1399e-09 at (piece,tile,corner,tile,corner,shift,s)=(13, 3, 24, 3, 41, (1, 1), 1.0)
+      slack ('6', 'max', 'corner-corner')      1.1035e-09 at (piece,tile,corner,tile,corner,shift,s)=(13, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      1.1399e-09 at (piece,tile,corner,tile,corner,shift,s)=(13, 2, 4, 10, 0, (0, 0), 1.0)
+piece 14 ok  d 0.291116452689..0.291116464033 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    1.4516e-09 at (piece,tile,corner,tile,corner,shift,s)=(14, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    1.2892e-09 at (piece,tile,corner,tile,corner,shift,s)=(14, 3, 21, 3, 0, (1, 1), 0.5786775583108176)
+      slack ('6', 'max', 'corner-corner')      1.3973e-09 at (piece,tile,corner,tile,corner,shift,s)=(14, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      1.4588e-09 at (piece,tile,corner,tile,corner,shift,s)=(14, 5, 4, 10, 3, (-1, 0), 1.0)
+piece 15 ok  d 0.291116445126..0.291116452689 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    5.2123e-10 at (piece,tile,corner,tile,corner,shift,s)=(15, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    3.2035e-10 at (piece,tile,corner,tile,corner,shift,s)=(15, 3, 21, 3, 0, (1, 1), 0.5353458361620005)
+      slack ('6', 'max', 'corner-corner')      4.6689e-10 at (piece,tile,corner,tile,corner,shift,s)=(15, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      5.2840e-10 at (piece,tile,corner,tile,corner,shift,s)=(15, 5, 4, 10, 3, (-1, 0), 1.0)
+piece 16 ok  d 0.291116442605..0.291116445126 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    3.8420e-10 at (piece,tile,corner,tile,corner,shift,s)=(16, 6, 8, 6, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    3.1929e-10 at (piece,tile,corner,tile,corner,shift,s)=(16, 3, 21, 3, 0, (1, 1), 0.7026664379178178)
+      slack ('6', 'max', 'corner-corner')      3.7905e-10 at (piece,tile,corner,tile,corner,shift,s)=(16, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      3.8487e-10 at (piece,tile,corner,tile,corner,shift,s)=(16, 2, 10, 11, 0, (1, 1), 1.0)
+piece 17 ok  d 0.291116441302..0.291116442605 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    4.1760e-10 at (piece,tile,corner,tile,corner,shift,s)=(17, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    4.2009e-10 at (piece,tile,corner,tile,corner,shift,s)=(17, 1, 27, 1, 11, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      3.9857e-10 at (piece,tile,corner,tile,corner,shift,s)=(17, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      4.2011e-10 at (piece,tile,corner,tile,corner,shift,s)=(17, 5, 10, 11, 3, (0, 0), 1.0)
+piece 18 ok  d 0.291116440000..0.291116441302 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    1.7854e-10 at (piece,tile,corner,tile,corner,shift,s)=(18, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    1.8104e-10 at (piece,tile,corner,tile,corner,shift,s)=(18, 1, 27, 1, 11, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      1.5951e-10 at (piece,tile,corner,tile,corner,shift,s)=(18, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      1.8105e-10 at (piece,tile,corner,tile,corner,shift,s)=(18, 2, 4, 10, 0, (0, 0), 1.0)
+piece 19 ok  d 0.291116438233..0.291116440000 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    4.1160e-10 at (piece,tile,corner,tile,corner,shift,s)=(19, 6, 8, 6, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    4.1585e-10 at (piece,tile,corner,tile,corner,shift,s)=(19, 6, 40, 6, 24, (1, 1), 1.0)
+      slack ('6', 'max', 'corner-corner')      3.7944e-10 at (piece,tile,corner,tile,corner,shift,s)=(19, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      4.1585e-10 at (piece,tile,corner,tile,corner,shift,s)=(19, 5, 4, 10, 3, (-1, 0), 1.0)
+piece 20 ok  d 0.291116437055..0.291116438233 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    2.7313e-10 at (piece,tile,corner,tile,corner,shift,s)=(20, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    2.5702e-10 at (piece,tile,corner,tile,corner,shift,s)=(20, 3, 21, 3, 0, (1, 1), 0.5696647900023493)
+      slack ('6', 'max', 'corner-corner')      2.4097e-10 at (piece,tile,corner,tile,corner,shift,s)=(20, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      2.7738e-10 at (piece,tile,corner,tile,corner,shift,s)=(20, 2, 10, 11, 0, (1, 1), 1.0)
+piece 21 ok  d 0.291116436270..0.291116437055 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    1.3165e-10 at (piece,tile,corner,tile,corner,shift,s)=(21, 0, 18, 0, 40, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    1.7813e-10 at (piece,tile,corner,tile,corner,shift,s)=(21, 3, 24, 3, 41, (1, 1), 1.0)
+      slack ('6', 'max', 'corner-corner')      1.7758e-10 at (piece,tile,corner,tile,corner,shift,s)=(21, 9, 0, 9, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      1.7813e-10 at (piece,tile,corner,tile,corner,shift,s)=(21, 5, 10, 11, 3, (0, 0), 1.0)
+piece 22 ok  d 0.291116435747..0.291116436270 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    1.2214e-10 at (piece,tile,corner,tile,corner,shift,s)=(22, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    1.2220e-10 at (piece,tile,corner,tile,corner,shift,s)=(22, 3, 14, 3, 37, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      1.2165e-10 at (piece,tile,corner,tile,corner,shift,s)=(22, 9, 0, 9, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      1.2221e-10 at (piece,tile,corner,tile,corner,shift,s)=(22, 5, 10, 11, 3, (0, 0), 1.0)
+piece 23 ok  d 0.291116435398..0.291116435747 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    8.5481e-11 at (piece,tile,corner,tile,corner,shift,s)=(23, 3, 8, 3, 34, (0, 0), 0.0)
+      slack ('1-5', 'min', 'corner-corner')    8.4371e-11 at (piece,tile,corner,tile,corner,shift,s)=(23, 3, 21, 3, 0, (1, 1), 0.373292220867323)
+      slack ('6', 'max', 'corner-corner')      8.1194e-11 at (piece,tile,corner,tile,corner,shift,s)=(23, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      8.5519e-11 at (piece,tile,corner,tile,corner,shift,s)=(23, 5, 10, 11, 3, (0, 0), 0.0)
+piece 24 ok  d 0.291116435165..0.291116435398 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    5.5058e-11 at (piece,tile,corner,tile,corner,shift,s)=(24, 3, 8, 3, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    4.6941e-11 at (piece,tile,corner,tile,corner,shift,s)=(24, 1, 30, 1, 8, (1, 0), 0.0)
+      slack ('6', 'max', 'corner-corner')      5.2012e-11 at (piece,tile,corner,tile,corner,shift,s)=(24, 9, 0, 9, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      5.5460e-11 at (piece,tile,corner,tile,corner,shift,s)=(24, 2, 10, 11, 0, (1, 1), 1.0)
+piece 25 ok  d 0.291116435088..0.291116435165 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    5.2251e-11 at (piece,tile,corner,tile,corner,shift,s)=(25, 6, 8, 6, 34, (0, 0), 1.0)
+      slack ('1-5', 'min', 'corner-corner')    5.2315e-11 at (piece,tile,corner,tile,corner,shift,s)=(25, 3, 17, 3, 37, (1, 0), 1.0)
+      slack ('6', 'max', 'corner-corner')      5.1763e-11 at (piece,tile,corner,tile,corner,shift,s)=(25, 7, 0, 7, 6, (0, 0), 1.0)
+      slack ('6', 'min', 'corner-corner')      5.2315e-11 at (piece,tile,corner,tile,corner,shift,s)=(25, 2, 4, 10, 0, (0, 0), 1.0)
+piece 26 ok  d 0.291116435000..0.291116435088 corners 132 sides 144 tile pairs {'max': 12, 'min': 21, 'far': 190} contacts 20  {(2, 'max', 'own tile'): 2, (2, 'min', 'two tiles'): 2, (6, 'max', 'own tile'): 2, (4, 'max', 'own tile'): 2, (4, 'min', 'two tiles'): 2, (5, 'max', 'own tile'): 2, (5, 'min', 'two tiles'): 2, (3, 'max', 'own tile'): 2, (3, 'min', 'two tiles'): 2, (6, 'min', 'two tiles'): 2}  constraints(mod lattice) 12  0.2s
+      slack ('1-5', 'max', 'corner-corner')    2.9902e-11 at (piece,tile,corner,tile,corner,shift,s)=(26, 4, 0, 4, 18, (0, 0), 0.0)
+      slack ('1-5', 'min', 'corner-corner')    4.1108e-11 at (piece,tile,corner,tile,corner,shift,s)=(26, 3, 21, 3, 0, (1, 1), 0.0)
+      slack ('6', 'max', 'corner-corner')      1.1532e-11 at (piece,tile,corner,tile,corner,shift,s)=(26, 2, 2, 2, 7, (0, 0), 0.0)
+      slack ('6', 'min', 'corner-corner')      1.9124e-11 at (piece,tile,corner,tile,corner,shift,s)=(26, 2, 10, 11, 0, (1, 1), 1.0)
+RESULT: ALL OK

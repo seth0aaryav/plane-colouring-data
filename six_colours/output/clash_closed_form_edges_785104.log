@@ -1,0 +1,6 @@
+file edges_785104.six  chunks 6 finished 6  pairs 84 of 84  missing 0  extra 0  in/out kernels disagree: 0
+symmetry check I(P,Q+s) vs I(Q,P-s): mismatches = 0 of 84
+p = [1.27371608557041569181435960526e-6 +/- 1.53e-36]
+enclosure lower end >= [1.273716085570415691814360e-6 +/- 3.95e-31]   upper end <= [1.273716085570415691814360e-6 +/- 3.95e-31]
+1/p = [785104.3190305351107454654 +/- 4.7e-22]   largest M with M*hi < 1 (hi = upper end): 785104
+   check M*p < 1: True   (M+1)*p > 1 certain? True

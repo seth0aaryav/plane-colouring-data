@@ -1,6 +1,9 @@
 n = 20778: cap 996975 with k = 3196, published 996975, same
 n = 21178: cap 1023160 with k = 3236, published 1023160, same
 n = 21222: cap 1026051 with k = 3240, published 1026051, same
-b = 2.524714868580e-05, p <= 2.824913121400e-07
+vertices_25148.six: b = 2.524714868580e-05, p <= 2.824913121400e-07
 n = 25148: cap 1292235 with k = 3612, n b + cap p = 0.99996046, below 1: True
 n = 25149: cap 1292305 with k = 3612, n b + cap p = 1.00000548, below 1: False
+vertices_25352.six: b = 2.610930305809e-05, p <= 2.587390700400e-07
+n = 25352: cap 1306493 with k = 3631, n b + cap p = 0.99996383, below 1: True
+n = 25353: cap 1306563 with k = 3631, n b + cap p = 1.00000806, below 1: False

@@ -1,4 +1,5 @@
-"""exact_check.py family.fam [pieces] : second exact test of a one-parameter family of periodic polygon colourings, written separately from famcheck.py.  Only Python ints are used for decisions.
+"""exact_check.py family.fam [pieces|all] [lo hi] : second exact test of a one-parameter family of periodic polygon colourings, written separately from famcheck.py.  Only Python ints are used for decisions.
+lo and hi are the ends of the range of d that the pieces have to cover, as fractions (default 29434/100000 and 307/1000).
 
 Conventions
   u = 1-s, v = s, so u,v >= 0 and u+v = 1.
@@ -517,6 +518,7 @@ def run(path, verbose=True, only=None, lo=Fr(29434, 100000), hi=Fr(307, 1000)):
 
 if __name__ == "__main__":
     path = sys.argv[1]
-    only = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else None
-    ok, _ = run(path, only=only)
+    only = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 and sys.argv[2] != "all" else None
+    lo, hi = (Fr(sys.argv[3]), Fr(sys.argv[4])) if len(sys.argv) > 4 else (Fr(29434, 100000), Fr(307, 1000))
+    ok, _ = run(path, only=only, lo=lo, hi=hi)
     sys.exit(0 if ok else 1)

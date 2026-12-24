@@ -1,0 +1,25 @@
+poly  0: k=2536 2*area=17068627549316995780 simple-check exact pairs tested=1 intersections=0
+poly  1: k=304 2*area=919055692481068 simple-check exact pairs tested=6 intersections=0
+poly  2: k=2594 2*area=17057571305750316395 simple-check exact pairs tested=0 intersections=0
+poly  3: k=313 2*area=919378523151296 simple-check exact pairs tested=5 intersections=0
+poly  4: k=2630 2*area=17068844614209749485 simple-check exact pairs tested=0 intersections=0
+poly  5: k=2456 2*area=17046731356802783908 simple-check exact pairs tested=0 intersections=0
+poly  6: k=2557 2*area=17050441339082368321 simple-check exact pairs tested=0 intersections=0
+poly  7: k=2641 2*area=17045725834065489150 simple-check exact pairs tested=0 intersections=0
+poly  8: k=2529 2*area=17052987769965164876 simple-check exact pairs tested=0 intersections=0
+poly  9: k=2605 2*area=17066221527066625411 simple-check exact pairs tested=0 intersections=0
+poly 10: k=2442 2*area=17065813982282062928 simple-check exact pairs tested=0 intersections=0
+poly 11: k=2663 2*area=17063964676773032970 simple-check exact pairs tested=1 intersections=0
+poly 12: k=304 2*area=919236626923680 simple-check exact pairs tested=3 intersections=0
+poly 13: k=2413 2*area=17066354473294570121 simple-check exact pairs tested=0 intersections=0
+poly 14: k=2333 2*area=17061942835112852573 simple-check exact pairs tested=0 intersections=0
+poly 15: k=302 2*area=918679339802626 simple-check exact pairs tested=3 intersections=0
+poly 16: k=303 2*area=918686058927884 simple-check exact pairs tested=6 intersections=0
+poly 17: k=307 2*area=918965665002484 simple-check exact pairs tested=4 intersections=0
+(iii) sum of 2*areas = 204720741265628300956  2*cell = 204720741265628300956  equal: True
+(i) all polygons simple and CCW: True   [4.0s]
+copies whose bounding box meets a base polygon bounding box: 44  max|a| 1  max|b| 1
+edges of all those copies: 81931  distinct lines: 51398
+(ii) base edges checked: 32232; pieces with non-zero signed sum or multiplicity != 2: 0; max multiplicity 2; base edges subdivided by other corners (T-junctions): 0
+TILING (exact): PROVEN   [4.3s]
+sanity sample, 3000 random points of the cell: (number of copies containing the point, on a side?) -> {(1, False): 3000}

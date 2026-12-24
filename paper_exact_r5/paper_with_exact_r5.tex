@@ -87,7 +87,7 @@ off-centre disk of radius $1$, all $31069$ points of the gadget fail to force th
 the pair, and we check the recently announced $440$- and $442$-vertex graphs in exact arithmetic. All data and code are
 public.
 We also give an exactly checked 5-colouring of an open disk of radius $1.08$, so every unit-distance graph in it
-is 5-colourable, and we show that every unit-distance graph with at most $784218$ edges or at most $25148$ vertices is 6-colourable.
+is 5-colourable, and we show that every unit-distance graph with at most $785104$ edges or at most $25352$ vertices is 6-colourable.
 \end{abstract}
 
 \maketitle
@@ -201,7 +201,7 @@ Section~\ref{sec:r5} studies how Parts' radius-$1$ construction could be pushed 
 negative results, an off-centre mirror construction and an open question, and Section~\ref{sec:open} describes what else we tried at radius $1$.
 Sections~\ref{ex:sec:prelim}--\ref{ex:sec:threecircle} prove the exact value of $r_5$, and Section~\ref{sec:r6} gives a
 5-colouring of a disk of radius $1.08$. Section~\ref{sec:six} shows that a unit-distance graph that needs seven colours has more
-than $25148$ vertices and more than $784218$ edges.
+than $25352$ vertices and more than $785104$ edges.
 
 \subsection{The exact value of $r_5$}\label{ex:subsec:exact}
 
@@ -2297,8 +2297,8 @@ that such a graph has more than $6197$ vertices, and Parts~\cite{partssix} raise
 and Fable~\cite{oneill} reached $10689$ vertices or $245510$ edges, Ezra~\cite{ezra} $17002$ vertices, and Magic~\cite{magic} $21222$ vertices or $523769$ edges.
 
 \begin{theorem}\label{thm:six}
-Every finite unit-distance graph with at most $784218$ edges is 6-colourable, and so is every finite unit-distance graph with at most
-$25148$ vertices.
+Every finite unit-distance graph with at most $785104$ edges is 6-colourable, and so is every finite unit-distance graph with at most
+$25352$ vertices.
 \end{theorem}
 
 \subsection{Placing a graph on a tiling}
@@ -2338,7 +2338,7 @@ $\tau_t$; the sign comes from $\nabla_xg(y-x)=-\nabla_yg(y-x)$, and turning both
 $g-h=\ln|z|$ has Laplacian $2\pi\delta_0$, replacing $g$ by $h$ changes the right side by $2\pi|P\cap Q|$, which is $0$ for disjoint interiors.
 \end{proof}
 
-In our tilings every tile has diameter below $1.0135$ and two tiles of one colour are more than $0.994$ apart. So with $g$ for a tile and itself and $h$ for two
+In our tilings every tile has diameter below $1.0135$ and two tiles of one colour are more than $0.9939$ apart. So with $g$ for a tile and itself and $h$ for two
 different tiles, only sides at distance close to $1$ contribute.
 
 \subsection{Moving the borders}
@@ -2354,11 +2354,15 @@ Moving single junctions helped little: in a run of $228$ seconds one of $38$ mov
 
 The step of the numerical integration broke this wall. With step $0.0025$ the search had seen a rate of $1.28083\cdot10^{-6}$ for a tiling whose true rate is
 $1.28987\cdot10^{-6}$. With step $0.0005$ it went on to $1.27769\cdot10^{-6}$, with $0.00025$ to $1.2761\cdot10^{-6}$ in five runs of $11$ to $35$ seconds, and with
-$0.000125$ to $1.27516\cdot10^{-6}$ in five runs of $8$ to $48$ seconds; this is the tiling for $784218$ edges, with $4820$ sides. Half that step gave about $7$ more edges, and
-we stopped there. A period twice as long, with $24$ tiles, reached $1.249\cdot10^{-6}$ in the search, but its borders cross; the tiling
+$0.000125$ to $1.27516\cdot10^{-6}$ in five runs of $8$ to $48$ seconds; this is the tiling for $784218$ edges, with $4820$ sides. Half that step gave about $7$ more edges.
+More points on the borders gave more. With the points along the borders twice as dense the count went to $784268$, and with a point every
+$0.000625$ to $784951$. A point every $0.0001$ at the junctions, with gaps growing by $1.25$ per cent of the distance from them, gave $785022$, and the
+same settings started from the coarser tilings found better minima, up to $785086$. With step $0.0000125$ and a point every $0.00003$ at the junctions
+the search reached the tiling for $785104$ edges, after about eight hours of runs. Most of its corners lie on straight lines; we thinned them out,
+keeping every border within $5\cdot10^{-8}$ of where it was, and $29900$ sides are left. A period twice as long, with $24$ tiles, reached $1.249\cdot10^{-6}$ in the search, but its borders cross; the tiling
 repaired from it has rate $1.30605\cdot10^{-6}$.
 
-For the vertices the search minimises $b+51.4\,p$, since by Lemma~\ref{lem:cap} there are at most $51.4$ edges per vertex. The result has $4890$ sides and keeps six blank tiles per
+For the vertices the search minimises $b+51.55\,p$, since by Lemma~\ref{lem:cap} there are at most $51.55$ edges per vertex. The result has $4890$ sides, and $22338$ with the finer borders; it keeps six blank tiles per
 period, each about $0.023$ long and $0.009$ high, between four tiles of different colours (Figure~\ref{fig:six}). All runs were on a laptop (Apple M3 Pro).
 
 \begin{table}[h]
@@ -2372,20 +2376,23 @@ Magic~\cite{magic} & --- & $0$ & $1.90924\cdot10^{-6}$ & $523769$ & --- \\
 Magic~\cite{magic} & --- & $3.85342\cdot10^{-5}$ & $1.99907\cdot10^{-7}$ & --- & $21222$ \\
 One shape & $2496$ & $0$ & $1.56438\cdot10^{-6}$ & $639234$ & --- \\
 Own shapes & $4732$ & $0$ & $1.28987\cdot10^{-6}$ & $775272$ & --- \\
-Own shapes, finer step & $4820$ & $0$ & $1.27516\cdot10^{-6}$ & $\mathbf{784218}$ & --- \\
-With blank tiles & $4890$ & $2.52472\cdot10^{-5}$ & $2.82492\cdot10^{-7}$ & --- & $\mathbf{25148}$ \\
+Own shapes, finer step & $4820$ & $0$ & $1.27516\cdot10^{-6}$ & $784218$ & --- \\
+With blank tiles & $4890$ & $2.52472\cdot10^{-5}$ & $2.82492\cdot10^{-7}$ & --- & $25148$ \\
+Own shapes, more points & $29900$ & $0$ & $1.27372\cdot10^{-6}$ & $\mathbf{785104}$ & --- \\
+With blank tiles, more points & $22338$ & $2.61094\cdot10^{-5}$ & $2.58740\cdot10^{-7}$ & --- & $\mathbf{25352}$ \\
+For the forest & $32232$ & $2.69343\cdot10^{-5}$ & $2.43744\cdot10^{-7}$ & --- & $25607$ \\
 \bottomrule
 \end{tabular}
-\caption{Tilings with six colours and $12$ large tiles per period; the last four rows are ours. Every unit-distance graph with at most the given number of edges or
-vertices is 6-colourable. The $21222$ vertices of~\cite{magic} use two more arguments about blank vertices and circle centres; Lemma~\ref{lem:cap}
-alone gives $20778$ for that tiling. Rates are rounded up.}
+\caption{Tilings with six colours and $12$ large tiles per period; the last seven rows are ours. Every unit-distance graph with at most the given number of edges or
+vertices is 6-colourable. The $21222$ vertices of~\cite{magic} and our $25607$ use two more arguments about blank vertices and circle centres; Lemma~\ref{lem:cap}
+alone gives $20778$ and $25322$ for those tilings. Rates are rounded up.}
 \label{tab:six}
 \end{table}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_six.pdf}
-\caption{The two tilings of Theorem~\ref{thm:six}. Left: the tiling for $784218$ edges, with one period framed. Right: the tiling for $25148$ vertices at
+\caption{The two tilings of Theorem~\ref{thm:six}. Left: the tiling for $785104$ edges, with one period framed. Right: the tiling for $25352$ vertices at
 a blank tile (white), about $100$ times larger.}
 \label{fig:six}
 \end{figure}
@@ -2395,11 +2402,11 @@ a blank tile (white), about $100$ times larger.}
 The next lemma is the count of~\cite{magic}, after~\cite{oneill}, for our number of vertices.
 
 \begin{lemma}\label{lem:cap}
-If some unit-distance graph with at most $25148$ vertices is not 6-colourable, then there is one with exactly $25148$ vertices and fewer than $1292235$ edges.
+If some unit-distance graph with at most $25352$ vertices is not 6-colourable, then there is one with exactly $25352$ vertices and fewer than $1306493$ edges.
 \end{lemma}
 
 \begin{proof}
-\emph{The graph.} Let $n=25148$. Take a unit-distance graph that is not 6-colourable with the fewest vertices; its degrees are at least $6$. Add all
+\emph{The graph.} Let $n=25352$. Take a unit-distance graph that is not 6-colourable with the fewest vertices; its degrees are at least $6$. Add all
 missing edges between points at distance $1$, and then isolated points up to $n$ vertices. Let $m$ be the number of edges.
 
 \emph{Arcs.} On the unit circle about each vertex that is not isolated, draw the arcs between consecutive neighbours. These are $2m$ arcs, and at most two of them
@@ -2416,30 +2423,34 @@ crossing number at least $6E-\frac{266}9(N-2)$. Averaging over all sets of $k$ v
 \[
 L_k(z)=\Bigl(6z\,\frac{k(k-1)}{n(n-1)}-\frac{266}9(k-2)\Bigr)\frac{n(n-1)(n-2)(n-3)}{k(k-1)(k-2)(k-3)}.
 \]
-This is affine in $z$, so $4L_k(m)\le C(m)$. For $k=3612$ the difference $C(m)-4L_k(m)$ decreases in $m$ and is negative at $m=1292235$, in exact arithmetic. So $m<1292235$.
+This is affine in $z$, so $4L_k(m)\le C(m)$. For $k=3631$ the difference $C(m)-4L_k(m)$ decreases in $m$ and is negative at $m=1306493$, in exact arithmetic. So $m<1306493$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:six}]
-The first tiling has $b=0$ and $p<1.2751546\cdot10^{-6}$, so $784218\,p<1$ and Lemma~\ref{lem:place} applies. The second has $b<2.524715\cdot10^{-5}$ and
-$p<2.824914\cdot10^{-7}$. If the statement for the vertices fails, take the graph of Lemma~\ref{lem:cap}; for it $nb+mp<0.63492+0.36505<1$, and Lemma~\ref{lem:place} gives a contradiction.
+The first tiling has $b=0$ and $p<1.2737161\cdot10^{-6}$, so $785104\,p<1$ and Lemma~\ref{lem:place} applies. The second has $b<2.610931\cdot10^{-5}$ and
+$p<2.587391\cdot10^{-7}$. If the statement for the vertices fails, take the graph of Lemma~\ref{lem:cap}; for it $nb+mp<0.66193+0.33805<1$, and Lemma~\ref{lem:place} gives a contradiction.
 \end{proof}
 
-Neither number can be raised with these tilings and this argument: $784219\,p>1$ for the first, and $25149$ vertices give $1.0000055$ for the second.
+Neither number can be raised with these tilings and this argument: $785105\,p>1$ for the first, and $25353$ vertices give $1.0000081$ for the second.
+With the two further arguments of~\cite{magic}, a forest on the blank vertices and pairs of circle centres, the tiling in the last row of
+Table~\ref{tab:six} gives $25591$ and then $25607$ vertices. Our tiles are tilted, so the column heights used in~\cite{magic} are replaced by the
+parts of our tiles over thin strips. We checked the numbers these arguments need by computer, most of them with two programs, but we do not repeat the arguments,
+so this count rests on~\cite{magic}.
 
 \begin{proof}[Verification]
 Each tiling was checked from its file alone, in which the corners are whole numbers in units of $2^{-32}$:
 \begin{enumerate}
 \item the tiles are simple polygons, every side is covered exactly once from the other side, and the areas add up to $A$ (three programs, in whole numbers);
-\item interval arithmetic on~\eqref{eq:border}, with $1.5\cdot10^8$ and $7.5\cdot10^7$ boxes, gives $1.2751543\cdot10^{-6}<p<1.2751549\cdot10^{-6}$ for the first tiling and
-$2.8249124\cdot10^{-7}<p<2.8249145\cdot10^{-7}$ for the second, in a few seconds; this is enough for Theorem~\ref{thm:six};
-\item a second program evaluates~\eqref{eq:border} in closed form at $256$ bits, with $g$ and with $h$ for each pair of different tiles, and gives $p=1.27515456066\ldots\cdot10^{-6}$ and
-$2.82491312131\ldots\cdot10^{-7}$; the same digits came out with another interval library;
-\item a third program does not use~\eqref{eq:border}: it adds up the arcs of unit circles about the points of a grid with step $2^{-18}$ and gives $1.2751525\cdot10^{-6}$ and
-$2.8249082\cdot10^{-7}$.
+\item interval arithmetic on~\eqref{eq:border}, with $1.0\cdot10^9$ and $3.0\cdot10^8$ boxes, gives $1.27371607\cdot10^{-6}<p<1.27371611\cdot10^{-6}$ for the first tiling and
+$2.5873901\cdot10^{-7}<p<2.5873920\cdot10^{-7}$ for the second, in under a minute; this is enough for Theorem~\ref{thm:six};
+\item a second program evaluates~\eqref{eq:border} in closed form at $256$ bits, with $g$ and with $h$ for each pair of different tiles, and gives $p=1.27371608557\ldots\cdot10^{-6}$ and
+$2.58739070031\ldots\cdot10^{-7}$; the same digits came out with another interval library;
+\item a third program does not use~\eqref{eq:border}: it adds up the arcs of unit circles about the points of a grid with step $2^{-18}$ and gives $1.2737128\cdot10^{-6}$ and
+$2.5873577\cdot10^{-7}$.
 \end{enumerate}
-In addition, of $9.7\cdot10^8$ random unit segments on each tiling, $1208$ and $261$ had both ends in one colour, against $1241$ and $275$ expected.
+In addition, of $5.0\cdot10^8$ and $5.6\cdot10^8$ random unit segments on the two tilings, $609$ and $127$ had both ends in one colour, against $637$ and $145$ expected.
 
-As controls, the first program returned the known rates of eleven small tilings, at three accuracies each. Of $28$ altered copies of the first tiling it rejected $19$, among them one with a single
+As controls, the first program returned the known rates of eleven small tilings, at three accuracies each. Of $28$ altered copies of the tiling for $784218$ edges it rejected $19$, among them one with a single
 corner moved by $2^{-32}$; seven with changed colours, a blank tile or another unit got other rates, and two harmless changes kept the rate.
 
 What remains to be trusted is the interval arithmetic and the compiler and, for the vertices, the crossing number bound of~\cite{buengener,fiveplanar}, which we did not check.
@@ -2452,13 +2463,15 @@ $\sqrt2-1\le d\le1/\sqrt5$ is due to Hoffman and Soifer (see~\cite{hoffmansoifer
 Pokutta~\cite{zero} $0.3064832\le d\le0.6818709$, and Magic~\cite{magic} lowered the left end to $0.3018728$.
 
 \begin{theorem}\label{thm:range}
-For every $d$ with $0.29112\le d\le0.307$ the plane has a 6-colouring in which the first five colours contain no two points at
+For every $d$ with $0.291116435\le d\le0.307$ the plane has a 6-colouring in which the first five colours contain no two points at
 distance $1$ and the sixth contains no two points at distance $d$.
 \end{theorem}
 
 The colourings are periodic tilings (Figure~\ref{fig:range}). For $d\ge0.29434$ a period has five large tiles, one in each of the first five colours, and five small ones
 in the sixth. Eight corners per period leave no room: the widest small tiles are exactly $d$ wide, and facing ones are exactly $d$ apart. This pattern stops at $d=0.294337$, where two unit circles touch in the middle of a border between two large tiles. Two thin
-lenses in the sixth colour, placed there, carry it on to about $0.291117$. The search took about five minutes for both patterns.
+lenses in the sixth colour, placed there, carry it on to about $0.291117$. The search took about five minutes for both patterns. In this pattern four pairs of corners of the sixth colour are at distance $d$ and parallel to each other.
+Below $0.291118$ we also let them turn. Turned by $0.11$ degrees, they carry the pattern on to $0.291116435$, and our search found no $d$ below $0.2911164347$
+for this layout.
 
 \begin{figure}[h]
 \centering
@@ -2469,11 +2482,11 @@ the borders.}
 \end{figure}
 
 \begin{proof}[Verification]
-There are $45$ pieces in $d$, $24$ of the first pattern and $21$ of the second. On each piece the periods are fixed and every corner moves linearly in $d$,
+There are $72$ pieces in $d$, $24$ of the first pattern, $25$ of the second and $23$ where the four pairs are turned. On each piece the periods are fixed and every corner moves linearly in $d$,
 with whole numbers at both ends in a unit below $2\cdot10^{-19}$. The conditions on the distances are then signs of polynomials, which are decided for a whole piece at once from Bernstein coefficients in
 whole numbers. The program confirms that the tiles cover the plane with disjoint interiors, that the forbidden distances occur only between the eight corners and their translates, and that these corners can be given colours of
-tiles they lie on without a conflict. Two more programs with other criteria accept all $45$ pieces. As controls, $52$ altered copies were all rejected, and $1.6\cdot10^7$ random pairs at each of the two distances
-gave no conflict.
+tiles they lie on without a conflict. Two more programs with other criteria accept all $72$ pieces. As controls, $144$ altered copies were all rejected and so was a family that starts at $0.291116434$, and $1.6\cdot10^7$ random pairs at each of the two distances
+(and $1.1\cdot10^7$ more on the new pieces) gave no conflict.
 \end{proof}
 
 \section{Open questions}\label{sec:open}\label{ex:sec:questions}

@@ -1,0 +1,25 @@
+file vertices_25352.six
+D = 4294967296  U = (6463923613, 2503477)  W = (-6150332, 15845257958)  PERM = [0, 1, 2, 3, 4, 5]  N = 18
+poly  0 colour 1 corners 1667  2*area=17070934317809117728  simple=True ccw=True
+poly  1 colour -1 corners 311  2*area=891492000578837  simple=True ccw=True
+poly  2 colour 4 corners 1693  2*area=17070526492265337693  simple=True ccw=True
+poly  3 colour -1 corners 318  2*area=890870250062859  simple=True ccw=True
+poly  4 colour 2 corners 1739  2*area=17071034645712182733  simple=True ccw=True
+poly  5 colour 3 corners 1732  2*area=17061189726251233797  simple=True ccw=True
+poly  6 colour 5 corners 1700  2*area=17066375498669935133  simple=True ccw=True
+poly  7 colour 0 corners 1620  2*area=17080451798074241615  simple=True ccw=True
+poly  8 colour 3 corners 1696  2*area=17067934568916227679  simple=True ccw=True
+poly  9 colour 2 corners 1718  2*area=17082197509410329516  simple=True ccw=True
+poly 10 colour 0 corners 1738  2*area=17068245481432736517  simple=True ccw=True
+poly 11 colour 5 corners 1666  2*area=17059178447435588733  simple=True ccw=True
+poly 12 colour -1 corners 316  2*area=891841450241343  simple=True ccw=True
+poly 13 colour 4 corners 1720  2*area=17066573365542206245  simple=True ccw=True
+poly 14 colour 1 corners 1747  2*area=17075114717570359406  simple=True ccw=True
+poly 15 colour -1 corners 318  2*area=891195794275739  simple=True ccw=True
+poly 16 colour -1 corners 317  2*area=891428824015335  simple=True ccw=True
+poly 17 colour -1 corners 322  2*area=891534605462328  simple=True ccw=True
+sum of 2*area = 204845104932014133236   2*|det(U,W)| = 204845104932014133236   equal: True
+global bounding box size 9802864962 15893457632  shift range |i|<=1 |j|<=1
+sides checked: 22338  sides with bad cover: 0  sides matched by more than one opposite side: 0
+sides shared between two polygon copies of the same colour (identity PERM): 0
+TILING VERIFIED (T1, T2, T3 all hold exactly)

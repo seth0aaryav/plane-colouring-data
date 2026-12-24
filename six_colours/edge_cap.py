@@ -40,10 +40,11 @@ if __name__ == "__main__":
     for n, known in ((20778, 996975), (21178, 1023160), (21222, 1026051)):
         c, k = cap(n)
         print("n = %d: cap %d with k = %d, published %d, %s" % (n, c, k, known, "same" if c == known else "DIFFERENT"))
-    b = F(5171103882103624, 204819322231520184618)  # blank share, exact, from clash_intervals
-    p = F(28249131214, 10**17)  # upper bound for the clash rate, from clash_closed_form.py
-    print("b = %.12e, p <= %.12e" % (b, p))
-    for n in (25148, 25149):
-        c, k = cap(n)
-        t = n * b + c * p
-        print("n = %d: cap %d with k = %d, n b + cap p = %.8f, below 1: %s" % (n, c, k, t, t < 1))
+    # blank share, exact, from clash_intervals; upper bound for the clash rate, from clash_closed_form.py
+    for name, b, p, ns in (("vertices_25148.six", F(5171103882103624, 204819322231520184618), F(28249131214, 10**17), (25148, 25149)),
+                           ("vertices_25352.six", F(5348362924636441, 204845104932014133236), F(25873907004, 10**17), (25352, 25353))):
+        print("%s: b = %.12e, p <= %.12e" % (name, b, p))
+        for n in ns:
+            c, k = cap(n)
+            t = n * b + c * p
+            print("n = %d: cap %d with k = %d, n b + cap p = %.8f, below 1: %s" % (n, c, k, t, t < 1))
